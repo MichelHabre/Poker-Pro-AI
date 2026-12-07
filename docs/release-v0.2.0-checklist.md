@@ -40,9 +40,11 @@ Initial mathematical foundation is complete in three separate prereleases:
   uncertainty, float reports, sampled seven-card validation, enumeration/sampling
   scalability, historical ~95% evaluator bottleneck, unestablished decision latency,
   undecided project license and nonblocking Node.js warnings.
-- [ ] Verify final-head remote push/PR CI on Python 3.11/3.12/3.13, including
-  core-only wheel smoke and exhaustive validation on 3.12. The consolidation PR
-  records final run links/results when complete; local success is not a substitute.
+- [x] Publish the candidate as [PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7)
+  and configure Python 3.11/3.12/3.13 push/PR checks, core-only wheel smoke and
+  exhaustive validation on 3.12. Verify live [final-head CI results](https://github.com/MichelHabre/Poker-Pro-AI/pull/7/checks)
+  before final review; the PR validation follow-up records exact run IDs/outcomes.
+  Configuring/publishing jobs is not a claim of their success or final approval.
 - [ ] Obtain final approval after review and final-head CI; merge with a merge
   commit, verify merged-main CI, then publish an annotated v0.2.0 tag and release
   only within that separate authorization. Verify tag CI/metadata/synchronization

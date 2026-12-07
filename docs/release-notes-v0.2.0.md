@@ -94,9 +94,10 @@ upgrade is bundled. V0.3 requires separate approval.
   [alpha.3 tag CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47945148344).
 - Consolidated [validation/integration review](validation-v0.2.0.md),
   [checklist](release-v0.2.0-checklist.md), [architecture](architecture.md),
-  [roadmap](roadmap.md), [changelog](../CHANGELOG.md). Candidate PR/final-head CI
-  links are retained in the consolidation PR record after publication; final
-  release/main/tag links must be added only after separate approval and execution.
+  [roadmap](roadmap.md), [changelog](../CHANGELOG.md). Candidate [PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7) and
+  [final-head checks](https://github.com/MichelHabre/Poker-Pro-AI/pull/7/checks) retain
+  exact CI run links/results in the PR follow-up. Final release/main/tag links
+  must be added only after separate approval and execution.
 
 All three prereleases and earlier v0.1.0 tag, commits, PR records, derivations,
 references and raw artifacts remain intact. Final publication must use a merge

@@ -224,3 +224,11 @@ scripts/smoke_distribution.py, this report and proposed consolidated release not
 Updated: pyproject.toml, tests/test_architecture.py, CI, AGENTS.md, README.md,
 CHANGELOG.md, docs/roadmap.md, docs/architecture.md, docs/github-workflow.md and
 consolidation checklist. No files under src/ or historical evidence changed.
+
+## Consolidation review and remote evidence
+
+Candidate [PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7) retains the
+[final-head checks](https://github.com/MichelHabre/Poker-Pro-AI/pull/7/checks), exact
+run IDs and validation follow-up after completion. The candidate must pass every
+applicable job before final owner review. This immutable report records local
+measurements and audit results; live final-head CI is not inferred from alpha.3.
