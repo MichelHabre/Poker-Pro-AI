@@ -1,6 +1,7 @@
 # Architecture foundation
 
-Status: V0.2A released; V0.2B probability/equity implementation pending final review.
+Status: V0.2B probability/equity completed as v0.2.0-alpha.2 (Python 0.2.0a2);
+V0.2A remains preserved as v0.2.0-alpha.1. No strategic intelligence is implemented.
 Card/deck/evaluator and showdown-scenario contracts exist. Full typed game-state,
 action and strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system

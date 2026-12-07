@@ -52,6 +52,13 @@ The approved version is **v0.2.0-alpha.1**, marked as a **prerelease**, with equ
 Python package version **0.2.0a1**. The annotated tag must point to the final validated
 main commit, including release preparation, with main and tag CI verified. See the
 [release record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1).
-V0.2B is now authorized through implementation, review, benchmarks, feature push,
-PR and remote CI. Stop before merging or tagging its proposed v0.2.0-alpha.2 /
-0.2.0a2 release. V0.2C remains unapproved; no paid services or history rewriting.
+V0.2B received final approval after review and successful final-head CI at
+`ff3e671fd8b52c3181f5bb148a046648d746012a`.
+[PR #3](https://github.com/MichelHabre/Poker-Pro-AI/pull/3) merged with history
+preserved as `2ff8a64ffe873bdbdbb799b2d1859dd6010b1d55`. Release preparation uses
+a separate feature branch and PR; all applicable checks must pass before its
+history-preserving merge. The approved prerelease is **v0.2.0-alpha.2**, Python
+**0.2.0a2**. Tag only the final validated main commit, then verify tag CI and
+[release metadata](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.2).
+Preserve both earlier tags and all implementation/review evidence. V0.2C remains
+unapproved; no paid services, optimizations or history rewriting are authorized.

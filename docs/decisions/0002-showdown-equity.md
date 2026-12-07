@@ -1,6 +1,6 @@
 # ADR 0002 — Equity before a betting simulator
 
-Date: 2026-12-07. Status: V0.2B implementation pending final approval.
+Date: 2026-12-07. Status: accepted for the approved V0.2B prerelease v0.2.0-alpha.2.
 
 ## Scope and dependency direction
 
@@ -16,7 +16,8 @@ explicit evaluator instance; PokerKit is used only at composition sites in tests
 and scripts through the existing adapter. Neither a default concrete evaluator nor
 a new dependency is introduced. Existing five/seven-card contracts remain unchanged:
 partial boards are completed before any evaluation, never sent as six-card hands.
-The package retains release version 0.2.0a1 until final alpha.2 release approval.
+Final approval authorizes release metadata 0.2.0a2; the mathematical implementation
+and benchmark artifacts are preserved unchanged during release preparation.
 
 ## Probability and range semantics
 

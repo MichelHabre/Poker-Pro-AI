@@ -4,11 +4,16 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — V0.2B (intended v0.2.0-alpha.2 / 0.2.0a2)
+## v0.2.0-alpha.2 — V0.2B (prerelease, 2026-12-07)
 
-Authorized through implementation, validation, review, feature-branch publication
-and remote CI; not approved for merge/tag/release. V0.2C is not started. The released
-package version remains 0.2.0a1. No strategic recommendations or action EV added.
+Final approval granted after mathematical validation, targeted review and remote
+CI. [PR #3](https://github.com/MichelHabre/Poker-Pro-AI/pull/3) merged at
+`2ff8a64ffe873bdbdbb799b2d1859dd6010b1d55`, preserving all four implementation
+commits. A separate release-preparation PR aligns package version **0.2.0a2**
+and documentation; the annotated tag targets final validated main.
+[Release notes and final CI evidence](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.2).
+V0.2C is not started. No strategic recommendations, action EV, GTO convergence or
+trained AI capabilities are claimed. Total paid-service expenditure: **$0**.
 
 - Exact combinatorics, hypergeometric/physical-outs probabilities and budgeted
   without-replacement board-runout enumeration; draw completion is not equity.
@@ -31,6 +36,27 @@ package version remains 0.2.0a1. No strategic recommendations or action EV added
 - Roadmap reconciled: V0.2B probability/equity, V0.2C expected value/pot odds,
   V0.3 simulator/typed game-state contracts. Equity needs terminal cards and an
   evaluator, not betting-state simulation. No new dependencies or paid services.
+
+### Validation, performance and limits
+
+- **168 normal tests** plus the retained exhaustive test: all **2,598,960**
+  five-card hands, exact category counts and complete order of **7,462** values.
+  Python 3.11/3.12/3.13 CI; independent equity enumeration and analytic fixtures.
+- Calibration on seeds 0–19 at 100/1,000/10,000 samples: observed RMSE
+  0.03516430/0.00916348/0.00313254; normal 95% interval coverage 18/20,20/20,20/20.
+  All 60 Hoeffding intervals covered; descriptive evidence, not a coverage guarantee.
+- macOS 15.7.3 arm64, CPython 3.12.16, PokerKit 0.7.8, Apple M4 Max, 36 GiB:
+  one warm 990-outcome river request 0.210411 s; 100k accepted MC samples
+  20.973482 s heads-up and 31.519730 s multiway. Single batches, not latency
+  percentiles. Raw data, cold/memory measurements and methodology are preserved.
+- About **95%** of a separate profiled heads-up run was spent in hand evaluation.
+  **Full decision latency has not been established.** No optimization is included.
+- Static independent range priors conditioned jointly on legality; one common
+  pot without rake/side pots. Exact support can grow exponentially; count budgets
+  are not memory/time guarantees; rejection can exhaust its attempt budget.
+  Sampled seven-card validation is not exhaustive; range-model error is unmeasured.
+- [Future candidates](docs/future-optimizations.md): seven-card evaluator performance,
+  rejection efficiency, exact-enumeration scalability and byte-memory budgeting.
 
 ## v0.2.0-alpha.1 — V0.2A (prerelease, 2026-12-07)
 
