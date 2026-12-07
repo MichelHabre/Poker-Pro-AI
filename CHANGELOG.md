@@ -4,11 +4,14 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — V0.2A (intended v0.2.0-alpha.1 prerelease)
+## v0.2.0-alpha.1 — V0.2A (prerelease, 2026-12-07)
 
-Implemented and provisionally approved; formal review/PR publication and remote CI
-are the current gate. Final merge, tag and release require owner approval. No
-strategic intelligence is implemented. V0.2B remains unapproved.
+Final approval granted after formal review and passing remote CI. Implementation
+[PR #1](https://github.com/MichelHabre/Poker-Pro-AI/pull/1) merged as `6d62be2` with
+complete history preserved. Release metadata is `0.2.0a1` (PEP 440); the annotated
+Git tag is `v0.2.0-alpha.1`. No strategic intelligence is implemented. V0.2B remains
+unapproved. [Release notes and final CI evidence](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1).
+Total paid-service expenditure: **$0**.
 
 ### Added
 
@@ -33,7 +36,8 @@ strategic intelligence is implemented. V0.2B remains unapproved.
 Initial implementation: 106 normal tests passed on macOS Python 3.11.18, 3.12.16,
 and 3.13.18, strict mypy passed, and all five-card hands matched the independent
 full-key reference. Final review count is 107 normal tests plus one slow test;
-remote check results are linked from the review PR before final approval.
+remote review checks passed on Python 3.11/3.12/3.13, including exhaustive
+validation on 3.12. Merged-main and tag CI evidence is linked in the release notes.
 
 Historical warm microbenchmarks on macOS 15.7.3 arm64, CPython 3.12.16, five batches
 of 2,000 operations: PP five-card evaluation **6.37 µs/hand**, seven-card evaluation

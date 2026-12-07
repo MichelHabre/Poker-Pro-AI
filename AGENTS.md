@@ -1,7 +1,7 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Work only within the approved milestone. V0.1 is released; V0.2A authorizes cards, decks and hand evaluation only.
+- Work only within the approved milestone. V0.1 and V0.2A are approved; V0.2A includes cards, decks and hand evaluation only.
   Obtain explicit approval before V0.2B or any other later milestone.
 - No website, neural network, or large-scale training in V0.2A.
 - Use free local tools; justify every new dependency. No paid services.
@@ -57,5 +57,5 @@
 - Never merge, create/publish a version tag or release, or advance to the next
   milestone without the applicable explicit approval. PR publication alone does
   not authorize these later actions. See docs/github-workflow.md.
-- V0.2A is provisionally approved for review/PR publication only. Its intended
-  future version is v0.2.0-alpha.1 (prerelease); do not tag/release/merge yet.
+- V0.2A final approval includes merge and publication as v0.2.0-alpha.1
+  (prerelease). V0.2B and later development remain unapproved.

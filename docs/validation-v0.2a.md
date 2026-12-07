@@ -222,3 +222,15 @@ still matches. Remote checks at the final PR head are required before merge; see
 the [review PR](https://github.com/MichelHabre/Poker-Pro-AI/pull/1) and permanent
 [GitHub workflow](github-workflow.md). Intended version: **v0.2.0-alpha.1** prerelease,
 subject to final approval; current package metadata stays 0.1.0.
+
+## Release approval follow-up — 2026-12-07
+
+The earlier review/pending statements above describe the historical validation
+snapshot, not current authorization. The owner granted final V0.2A merge/publication
+approval. Approved PR #1 head `5908dbb` merged as `6d62be2`, preserving all commits.
+Release preparation aligns package version 0.2.0a1 with annotated semantic Git tag
+v0.2.0-alpha.1. The tag targets the final validated main commit. The
+[official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1)
+records merged-main/tag CI links, final commit, validation and limitations.
+Production card/deck/evaluation source and historical benchmark inputs are unchanged.
+Total paid-service expenditure: **$0**. V0.2B has not begun and remains unapproved.

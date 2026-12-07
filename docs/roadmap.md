@@ -1,13 +1,14 @@
 # Proposed roadmap
 
-V0.1 is released and V0.2A is authorized for cards, decks and hand evaluation.
+V0.1 and V0.2A are released; V0.2A is the v0.2.0-alpha.1 prerelease for cards,
+decks and hand evaluation.
 V0.2B and every later milestone require explicit approval;
 there are no delivery dates or promised strength levels.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
 | V0.1 | Repository, package boundaries, tooling, research and dependency review | Installed-package architecture tests and strict typing pass; limitations recorded |
-| V0.2A | Standard cards/decks and five/seven-card hand evaluation behind a library-neutral port | Exhaustive five-card distribution and independent ranking checks, sampled seven-card reference checks, reproducibility and measured benchmarks; provisionally approved; formal review PR and final-head CI required before merge/release |
+| V0.2A | Standard cards/decks and five/seven-card hand evaluation behind a library-neutral port | Exhaustive five-card distribution and independent ranking checks, sampled seven-card reference checks, reproducibility and measured benchmarks; completed formal review, exact validation and remote CI; approved prerelease v0.2.0-alpha.1 |
 | V0.2B (proposed) | Specify NLHE scope, typed observations/actions, simulator adapter trial | Independently checked betting/payout fixtures, deterministic replay, no hidden-card leakage; separately decide simulator adoption |
 | V0.3 | Exact combinatorics on small cases and bounded Monte Carlo equity | Enumeration references, ties/multiway handling, confidence intervals, reproducible seeds |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
@@ -25,9 +26,12 @@ service integration, scraping, large-scale data collection or training.
 
 V0.2A excludes equity estimation, expected-value strategy, betting/game-state logic,
 CFR, opponent modeling, neural networks, training, recognition, APIs and interfaces.
-PokerKit evaluation adoption does not approve its full game simulator. Keep the
-V0.1 tag and main branch unchanged during review; feature branch/PR publication is authorized, but do not merge or tag/release
-without final approval. The intended prerelease is v0.2.0-alpha.1. The package version remains 0.1.0 until a release decision.
+PokerKit evaluation adoption does not approve its full game simulator. V0.2A received
+final approval and implementation PR #1 merged as `6d62be2`. The approved prerelease
+is v0.2.0-alpha.1 (package version 0.2.0a1). See the
+[release notes](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1)
+for validation, final release commit and CI evidence. V0.1's tag is immutable.
+No V0.2B work is authorized.
 
 Every milestone/submilestone follows the permanent [GitHub workflow](github-workflow.md):
 dedicated feature branch, incremental commits, reviewed PR, passing final-head CI,
