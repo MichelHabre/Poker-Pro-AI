@@ -38,3 +38,24 @@
 - Update relevant docs and decision records when architecture changes. Do not
   commit secrets, private hands, unlicensed papers/data, or large generated outputs.
 - Preserve user changes. Do not publish, push, or select a project license implicitly.
+
+## Permanent GitHub milestone workflow
+- Preserve every major milestone and development submilestone on GitHub. Use a
+  dedicated descriptive feature branch; never develop directly on main.
+- Make descriptive incremental commits. Push only within the user's authorized
+  publication scope and open a GitHub pull request targeting main when complete.
+- Require successful automated CI on the final reviewed revision before merge.
+  Investigate failures; never bypass checks or treat older green runs as current.
+- Preserve commit history with a merge commit. Do not squash, rebase published
+  history, force-push, or delete/modify any previously published version tag.
+- Maintain CHANGELOG.md and update README.md and docs/roadmap.md for each milestone.
+  Keep proposed, implemented, reviewed, merged and released status distinct.
+- After explicit final approval, preserve approved milestones/submilestones with
+  annotated semantic version tags and GitHub releases. Release notes must include
+  implementation summary, validation results, measured performance/environment and
+  known limitations. Mark prereleases appropriately; never invent results.
+- Never merge, create/publish a version tag or release, or advance to the next
+  milestone without the applicable explicit approval. PR publication alone does
+  not authorize these later actions. See docs/github-workflow.md.
+- V0.2A is provisionally approved for review/PR publication only. Its intended
+  future version is v0.2.0-alpha.1 (prerelease); do not tag/release/merge yet.

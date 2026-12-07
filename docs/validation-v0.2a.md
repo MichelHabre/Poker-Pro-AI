@@ -2,7 +2,8 @@
 
 Date: 2026-12-07. Status: implemented locally on
 `feature/v0.2a-hand-evaluation`, awaiting review. V0.1 main and tag are preserved;
-no V0.2B work, merge, new version tag or remote feature push is authorized here.
+V0.2B, merge and a new version tag/release remain unauthorized. The owner has
+subsequently authorized feature branch and PR publication for formal review.
 The existing package version is intentionally retained until release approval.
 
 ## Scope and usage
@@ -208,3 +209,16 @@ The following files comprise this implementation and its review evidence:
 - `tests/test_deck.py`
 - `tests/test_evaluation.py`
 - `tests/test_exhaustive.py`
+
+## Formal review follow-up
+
+The [critical review](review-v0.2a.md) found no confirmed production correctness
+bug. It added an automated isolated core-only import check and strengthened the
+exhaustive test to verify total backend ordering of every one of the 7,462
+comparison values. Final suite: **107 normal tests plus 1 slow test**. Original
+106-test timing rows above describe the implementation run, not the enlarged suite.
+Production source remains unchanged, so the stored benchmark source fingerprint
+still matches. Remote checks at the final PR head are required before merge; see
+the [review PR](https://github.com/MichelHabre/Poker-Pro-AI/pulls) and permanent
+[GitHub workflow](github-workflow.md). Intended version: **v0.2.0-alpha.1** prerelease,
+subject to final approval; current package metadata stays 0.1.0.

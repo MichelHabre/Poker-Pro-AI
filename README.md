@@ -120,9 +120,9 @@ The [research directory](research/README.md) organizes paper notes, dataset prov
 | Technology | Role | Status |
 |---|---|---|
 | Python | Core development | Requires 3.11+; locally validated on 3.12.16 |
-| pytest | Automated testing | 106 normal checks plus one separately marked exhaustive test |
+| pytest | Automated testing | 107 normal checks plus one separately marked exhaustive test |
 | mypy | Static type checking | Active; strict checks on core and adapter modules |
-| GitHub Actions | Continuous integration | V0.1 passed on Linux 3.11/3.13; feature workflow adds 3.12 and exhaustive validation (not yet run remotely) |
+| GitHub Actions | Continuous integration | V0.1 passed on Linux 3.11/3.13; V0.2A workflow covers 3.11/3.12/3.13 with exhaustive validation on 3.12; see PR checks |
 | PokerKit | Poker simulation and hand evaluation | 0.7.8 adopted for hand evaluation behind an adapter; simulator adoption remains pending |
 | NumPy | Numerical computing | Future candidate; not selected or installed as a project dependency |
 | OpenSpiel | Game-theoretic algorithms | Future candidate; not selected or installed as a project dependency |
@@ -134,13 +134,13 @@ Mandatory runtime dependencies remain empty; the optional `evaluation` extra pin
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 is released and V0.2A is authorized. V0.2A implementation is complete locally pending review; V0.2B and all later work require approval.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 is released and V0.2A is authorized. V0.2A implementation is provisionally approved and submitted for formal review; V0.2B and all later work require approval.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure
   - Development standards, testing infrastructure, and static typing
   - Research organization and preliminary PokerKit evaluation
-- [ ] **V0.2A — Cards, Decks and Hand Evaluation (pending review)**
+- [ ] **V0.2A — Cards, Decks and Hand Evaluation (final approval pending)**
   - Standard 52-card representation, parsing, deck operations and 1,326/169 starting-hand partition
   - Library-neutral five/seven-card evaluation through PokerKit
   - Exhaustive five-card validation, independent seven-card checks, and measured benchmarks
@@ -226,17 +226,22 @@ Existing documentation remains available:
 - [V0.1 validation record](docs/validation.md)
 - [V0.2A validation, usage and benchmarks](docs/validation-v0.2a.md)
 - [Permanent engineering instructions](AGENTS.md)
+- [GitHub milestone workflow](docs/github-workflow.md)
+- [Changelog](CHANGELOG.md)
+- [V0.2A critical review](docs/review-v0.2a.md)
 - [Research workspace](research/README.md)
 
 ## Current Development Status
 
-The latest approved release is **v0.1.0**. V0.2A is implemented on `feature/v0.2a-hand-evaluation` and awaits review; no new version tag is published. Package metadata remains 0.1.0 until a release decision.
+The latest approved release is **v0.1.0**. V0.2A is implemented on `feature/v0.2a-hand-evaluation` and is provisionally approved for a review PR; final merge/release approval remains pending. The intended prerelease is **v0.2.0-alpha.1**, not yet tagged or released. Package metadata remains 0.1.0 until a release decision.
 
-- 106 normal tests passed locally on Python 3.11.18, 3.12.16 and 3.13.18 on macOS arm64.
+- Initial 106 normal tests passed on macOS Python 3.11.18/3.12.16/3.13.18. The formal review adds an optional-dependency regression check: **107 normal tests plus one slow test** in the final suite.
 - The slow test independently checked all 2,598,960 five-card hands and matched the exact distribution on Python 3.12.16.
 - 10,000 seeded seven-card hands matched an independent best-of-21 reference; 10,000 suit relabelings preserved strength.
-- Strict typing and dependency validation passed. V0.1 CI passed on Linux Python 3.11/3.13; this feature branch has not been pushed or run remotely.
+- Strict typing and dependency validation passed. Remote feature checks cover Linux Python 3.11/3.12/3.13; confirm their final status in the [review PR](https://github.com/MichelHabre/Poker-Pro-AI/pulls) before merging.
 - V0.2B remains unapproved. No website, neural network, CFR, strategic model, API or training run exists.
+
+All **7,462** distinct comparison values were validated. Review checks also verify their complete ordering against PokerKit. Historical warm measurements on macOS arm64 / Python 3.12.16 were **6.37 µs/five-card hand** and **96.27 µs/seven-card hand**, using five batches of 2,000 hands. These are median batch means, not per-request latency percentiles or large-scale simulation throughput. Cold startup, memory and concurrency remain unmeasured.
 
 See the [V0.2A validation report](docs/validation-v0.2a.md) for commands, measurements and limits. Sampled seven-card checks are not exhaustive validation of all seven-card sets, and evaluator correctness is not evidence of strategic strength.
 

@@ -7,7 +7,7 @@ there are no delivery dates or promised strength levels.
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
 | V0.1 | Repository, package boundaries, tooling, research and dependency review | Installed-package architecture tests and strict typing pass; limitations recorded |
-| V0.2A | Standard cards/decks and five/seven-card hand evaluation behind a library-neutral port | Exhaustive five-card distribution and independent ranking checks, sampled seven-card reference checks, reproducibility and measured benchmarks; local feature branch pending review |
+| V0.2A | Standard cards/decks and five/seven-card hand evaluation behind a library-neutral port | Exhaustive five-card distribution and independent ranking checks, sampled seven-card reference checks, reproducibility and measured benchmarks; provisionally approved; formal review PR and final-head CI required before merge/release |
 | V0.2B (proposed) | Specify NLHE scope, typed observations/actions, simulator adapter trial | Independently checked betting/payout fixtures, deterministic replay, no hidden-card leakage; separately decide simulator adoption |
 | V0.3 | Exact combinatorics on small cases and bounded Monte Carlo equity | Enumeration references, ties/multiway handling, confidence intervals, reproducible seeds |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
@@ -26,5 +26,11 @@ service integration, scraping, large-scale data collection or training.
 V0.2A excludes equity estimation, expected-value strategy, betting/game-state logic,
 CFR, opponent modeling, neural networks, training, recognition, APIs and interfaces.
 PokerKit evaluation adoption does not approve its full game simulator. Keep the
-V0.1 tag and main branch unchanged during review; do not merge, publish or tag a new
-release without approval. The package version remains 0.1.0 until a release decision.
+V0.1 tag and main branch unchanged during review; feature branch/PR publication is authorized, but do not merge or tag/release
+without final approval. The intended prerelease is v0.2.0-alpha.1. The package version remains 0.1.0 until a release decision.
+
+Every milestone/submilestone follows the permanent [GitHub workflow](github-workflow.md):
+dedicated feature branch, incremental commits, reviewed PR, passing final-head CI,
+history-preserving merge after approval, immutable annotated semantic version tag,
+GitHub release with validation/measurements/limits, and changelog/README/roadmap updates.
+See [CHANGELOG.md](../CHANGELOG.md) and the [V0.2A review](review-v0.2a.md).
