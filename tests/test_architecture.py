@@ -88,7 +88,13 @@ class ConstantEvaluator:
         return EvaluatedHand(HandValue(HandCategory.HIGH_CARD,(14,)),tuple(cards)[:5])
 scenario=EquityScenario((Card(50),Card(51)),
     (WeightedRange.known((Card(5),Card(6))),),tuple(Card(i) for i in range(5)))
-assert EquityEngine(ConstantEvaluator()).exact(scenario).equity.denominator == 2
+source = EquityEngine(ConstantEvaluator()).exact(scenario)
+assert source.equity.denominator == 2
+from poker_pro_ai.core.expected_value import ChipDistribution
+from poker_pro_ai.core.decision_math import TerminalCall
+from poker_pro_ai.core.equity_value import value_equity
+assert ChipDistribution([(-1,0.5),(1,0.5)]).mean == 0
+assert value_equity(source, TerminalCall(150,50).equity_model).net_value == 50
 '''
     subprocess.run([sys.executable, '-I', '-S', '-c', code], check=True,
                    capture_output=True, text=True)
