@@ -4,6 +4,31 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — v0.2.0 Mathematical Foundation candidate
+
+Consolidation development/validation and PR publication authorized; final merge,
+tag and regular-release publication require separate approval. Package metadata
+is 0.2.0 on the candidate branch; latest published release remains alpha.3.
+
+- Consolidates completed V0.2A cards/decks/evaluation, V0.2B probability/equity and
+  V0.2C expected value/decision mathematics; all separate prereleases preserved.
+- Retains all 297 existing normal tests and adds eight cross-module regressions
+  for blockers/decks, dead-card runouts, independent evaluator injection, joint
+  conditioning, fractional ties, exact/estimated EV provenance, uncertainty and
+  incomplete-sample rejection: **305 normal tests plus one exhaustive test**.
+- Prepares version/installed assertions 0.2.0, isolated core-only/optional wheel
+  smoke validation and full research-script typing. MANIFEST.in preserves reference
+  tests, reports, scripts, dependency configuration and notices in the source archive.
+- Adds consolidated [validation](docs/validation-v0.2.0.md) and
+  [proposed regular-release notes](docs/release-notes-v0.2.0.md); updates the checklist,
+  README, instructions, architecture and roadmap. Historical evidence stays intact.
+- No production mathematical code, algorithm, dependency pin or public contract
+  changed; no confirmed production defect found in the scoped integration review.
+  No optimizations, simulator, strategies, training, license selection or PyPI publish.
+- Historical benchmark fingerprints and methodology reviewed; no new speed claims.
+  Precomputed integration excludes equity computation; ~95% historical evaluator
+  bottleneck and unestablished full decision latency remain. Paid expenditure: **$0**.
+
 ## v0.2.0-alpha.3 — V0.2C (prerelease, 2026-12-07)
 
 Final technical approval granted after review and successful remote CI at

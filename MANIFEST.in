@@ -1,0 +1,7 @@
+# Preserve reproducible validation inputs and notices in the source distribution.
+include AGENTS.md CHANGELOG.md THIRD_PARTY_NOTICES.md requirements-dev.txt
+recursive-include docs *.md *.json
+recursive-include research *.md
+recursive-include scripts *.py
+recursive-include tests *.py
+include .github/workflows/ci.yml

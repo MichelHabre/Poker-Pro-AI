@@ -1,8 +1,9 @@
 # Architecture foundation
 
 Status: V0.2A/B/C mathematical foundation completed in separate alpha.1/alpha.2/
-alpha.3 prereleases; current Python package version 0.2.0a3. No strategic
-intelligence is implemented; consolidated v0.2.0 and V0.3 require approval.
+alpha.3 prereleases. Consolidated 0.2.0 candidate validation/PR is authorized,
+with package metadata 0.2.0; merge/tag/publication and V0.3 require separate approval.
+No strategic intelligence is implemented.
 Card/deck/evaluator and showdown-scenario contracts exist. Full typed game-state,
 action and strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system
@@ -109,3 +110,12 @@ side pots. See [ADR 0003](decisions/0003-decision-mathematics.md) and the
 [V0.2C validation report](validation-v0.2c.md). V0.2C publication received final approval;
 consolidated v0.2.0 and V0.3 require separate approval. No previous evaluator,
 probability, range or equity implementation is changed.
+
+## Consolidation compatibility boundary
+
+V0.2.0 candidate adds integration regressions and distribution validation, not new
+mathematics. All production modules and public contracts are unchanged from
+alpha.3. Core-only wheel installation requires no PokerKit; the optional evaluation
+extra retains its pin and adapter port. The source manifest includes validation
+references, scripts, documentation and notices so a source archive retains the
+reproducibility inputs. See [consolidated validation](validation-v0.2.0.md).

@@ -79,3 +79,12 @@ PR/run/report/artifact links. Never change earlier tags or introduce optimizatio
 V0.2A/B/C are complete mathematical submilestones, each preserved as a separate
 prerelease. The [v0.2.0 consolidation checklist](release-v0.2.0-checklist.md) is a
 proposal only; consolidated release/tag and V0.3 need separate explicit approval.
+
+
+## Consolidated V0.2.0 candidate gate
+
+After alpha.3 at 4c1fe83, owner authorization covers consolidation validation,
+packaging, documentation and PR publication on release/v0.2.0-mathematical-foundation.
+Prepare Python package 0.2.0 and proposed regular GitHub release notes; preserve
+all prior tags/PRs/reports/artifacts. Do not merge, create/push v0.2.0 or publish
+until separate final approval. No new mathematical features, optimizations or V0.3.
