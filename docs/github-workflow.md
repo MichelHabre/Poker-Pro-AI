@@ -64,12 +64,18 @@ Preserve both earlier tags and all implementation/review evidence. V0.2C has sub
 evaluator/equity optimizations or history rewriting are authorized.
 
 
-## Current development gate — V0.2C
+## Current publication gate — V0.2C
 
-V0.2B was published at e24894f51f0496be85981f1c9483dd5c38ea125f; both final-main
-and tag CI passed. V0.2C is now authorized through implementation, validation,
-benchmarks, critical review, feature push, PR and remote CI on Python 3.11–3.13
-with retained exhaustive validation. Use feature/v0.2c-expected-value; preserve all
-incremental commits, reports and tags. Stop before merge/tag/release. Intended
-prerelease after final approval: v0.2.0-alpha.3 / Python 0.2.0a3; current metadata
-stays 0.2.0a2. A consolidated v0.2.0 or V0.3 requires separate approval.
+V0.2B was published at e24894f51f0496be85981f1c9483dd5c38ea125f; its tag remains
+immutable. V0.2C received final technical approval at approved head
+390f046ee94a0979aa665b9b0ad4dd0cf09729db, with all six branch/PR checks successful.
+[PR #5](https://github.com/MichelHabre/Poker-Pro-AI/pull/5) merged as
+`d14975477847814d04dd7caf29b41149d22c665f` with all five incremental commits intact.
+Final approval authorizes a separately validated release-preparation PR, merge
+commit, final-main validation, annotated v0.2.0-alpha.3 tag, tag CI on Python
+3.11–3.13, and official GitHub prerelease (Python 0.2.0a3). Release notes retain all
+PR/run/report/artifact links. Never change earlier tags or introduce optimizations.
+
+V0.2A/B/C are complete mathematical submilestones, each preserved as a separate
+prerelease. The [v0.2.0 consolidation checklist](release-v0.2.0-checklist.md) is a
+proposal only; consolidated release/tag and V0.3 need separate explicit approval.

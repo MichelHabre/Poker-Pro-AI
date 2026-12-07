@@ -1,7 +1,8 @@
 # Architecture foundation
 
-Status: V0.2B probability/equity completed as v0.2.0-alpha.2 (Python 0.2.0a2);
-V0.2A remains preserved as v0.2.0-alpha.1. No strategic intelligence is implemented.
+Status: V0.2A/B/C mathematical foundation completed in separate alpha.1/alpha.2/
+alpha.3 prereleases; current Python package version 0.2.0a3. No strategic
+intelligence is implemented; consolidated v0.2.0 and V0.3 require approval.
 Card/deck/evaluator and showdown-scenario contracts exist. Full typed game-state,
 action and strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system
@@ -105,6 +106,6 @@ The decision reference starts now; prior contributions are sunk. Caller-supplied
 conditional called equity and response probabilities are separate from check equity
 and behavioral inference. Common-pot valuation does not model unequal-contribution
 side pots. See [ADR 0003](decisions/0003-decision-mathematics.md) and the
-[V0.2C validation report](validation-v0.2c.md). Implementation/PR publication is
-authorized; merging/release and V0.3 require separate approval. No previous evaluator,
+[V0.2C validation report](validation-v0.2c.md). V0.2C publication received final approval;
+consolidated v0.2.0 and V0.3 require separate approval. No previous evaluator,
 probability, range or equity implementation is changed.

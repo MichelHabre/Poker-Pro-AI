@@ -3,7 +3,7 @@
 **An intelligent poker decision engine research project pursuing mathematics, game theory, and eventually machine learning.**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/Version-0.2.0--alpha.2-blue)
+![Version](https://img.shields.io/badge/Version-0.2.0--alpha.3-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Field](https://img.shields.io/badge/Field-Artificial%20Intelligence-purple)
 ![Tests](https://img.shields.io/badge/Validation-See%20Report-brightgreen)
@@ -18,7 +18,7 @@ Poker Pro AI aims to combine mathematical reasoning, game-theoretic optimization
 
 The project's long-term ambition is to develop a strategically competitive, computationally efficient, and explainable poker intelligence system. These are research objectives, not demonstrated capabilities.
 
-**V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C adds unreleased, assumption-dependent EV and decision mathematics on its review branch. No playable betting engine, strategy, trained model, API service, or user interface has been implemented.**
+**V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. No playable betting engine, strategy, trained model, API service, or user interface has been implemented.**
 
 > The objective is to evaluate decisions with incomplete information, rather than predict the winning cards. Optimality must be established for a specified game and method; it is not assumed.
 
@@ -120,7 +120,7 @@ The [research directory](research/README.md) organizes paper notes, dataset prov
 | Technology | Role | Status |
 |---|---|---|
 | Python | Core development | Requires 3.11+; V0.2B locally validated on 3.11/3.12/3.13 |
-| pytest | Automated testing | 297 passing normal tests on the V0.2C branch, plus one separately marked exhaustive test |
+| pytest | Automated testing | 297 passing normal tests plus one separately marked exhaustive test |
 | mypy | Static type checking | Active; strict checks on core and adapter modules |
 | GitHub Actions | Continuous integration | Python 3.11/3.12/3.13 checks; exhaustive validation on 3.12; final-main and tag evidence in release notes |
 | PokerKit | Poker simulation and hand evaluation | 0.7.8 adopted for hand evaluation behind an adapter; simulator adoption remains pending |
@@ -134,7 +134,7 @@ Mandatory runtime dependencies remain empty; the optional `evaluation` extra pin
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1, V0.2A and V0.2B are completed and approved for release. V0.2C implementation/review/PR publication is authorized; merge/release and V0.3 require separate approval.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. A consolidated v0.2.0 and V0.3 require separate approval.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure
@@ -148,7 +148,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
   - Exact combinatorics, hypergeometric/physical draw-completion events
   - Exact and reproducible Monte Carlo common-pot equity, including multiway ties
   - Static weighted ranges, correct joint conditioning, budgets, uncertainty and measured calibration
-- [ ] **V0.2C — Expected Value and Decision Mathematics (implemented, pending final approval)**
+- [x] **V0.2C — Expected Value and Decision Mathematics (v0.2.0-alpha.3 prerelease)**
   - Exact discrete net EV, variance, pot odds and explicit terminal call/bet/check models
   - Pairwise stack metrics, sensitivity, indifference boundaries and affine equity uncertainty
   - Independent cashflow references, validation and measured mathematical workloads
@@ -173,6 +173,8 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
   - Opponent modeling, advanced interfaces, and performance optimization subject to further design
 
 V0.7–V1.0 milestones and release criteria have not been defined in the existing roadmap. A professional-level release remains a long-term objective without a promised date or strength level.
+
+All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [proposed consolidated v0.2.0 checklist](docs/release-v0.2.0-checklist.md) requires regression, documentation, integration and compatibility review; no v0.2.0 publication is authorized.
 
 ## Performance and Validation
 
@@ -241,18 +243,19 @@ Existing documentation remains available:
 - [Future optimization candidates (record only)](docs/future-optimizations.md)
 - [V0.2C validation, references and benchmarks](docs/validation-v0.2c.md)
 - [Decision mathematics and assumptions](docs/decisions/0003-decision-mathematics.md)
+- [Proposed consolidated v0.2.0 release checklist](docs/release-v0.2.0-checklist.md)
 - [Research workspace](research/README.md)
 
 ## Current Development Status
 
-The latest approved prerelease is [**v0.2.0-alpha.2 — Probability & Equity Intelligence**](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.2), Python package version **0.2.0a2**. [PR #3](https://github.com/MichelHabre/Poker-Pro-AI/pull/3) merged as `2ff8a64` with all four implementation commits preserved. Release preparation uses a separate reviewed PR; final-main and tag CI evidence is linked in the release notes. Earlier v0.1.0 and v0.2.0-alpha.1 tags remain unchanged.
+The latest approved prerelease is [**v0.2.0-alpha.3 — Expected Value & Decision Mathematics**](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.3), Python package version **0.2.0a3**. [PR #5](https://github.com/MichelHabre/Poker-Pro-AI/pull/5) merged as `d149754`, preserving all five implementation commits. Release preparation uses a separate validated PR; final-main and tag CI evidence is linked in the release notes. Earlier v0.1.0, v0.2.0-alpha.1 and v0.2.0-alpha.2 tags remain unchanged.
 
 - V0.2B release evidence: **168 normal tests** plus one slow test. Python 3.11/3.12/3.13 compatibility is covered locally and in remote CI; strict typing and dependency checks pass.
 - Retained exhaustive validation covers all **2,598,960** five-card hands, exact category counts, all **7,462** comparison values and their complete ordering. Independent sampled seven-card checks include 10,000 hands and 10,000 suit relabelings; they are not exhaustive seven-card validation.
 - Exact combinatorics, hypergeometric probabilities and board runouts; static weighted ranges; joint conditioning on legal disjoint holdings; exact and Monte Carlo showdown equity with fractional multiway ties, explicit budgets and sampling uncertainty. Draw completion and showdown equity are distinct from strategic action value.
 - Independent test-only equity enumeration and analytic fixtures validate common-pot shares, including all 990 known-opponent flop runouts (907/990 hero equity), joint-range collision conditioning and multiway ties.
 - Calibration used preselected seeds 0–19 at 100/1,000/10,000 samples. Observed RMSE was 0.03516430/0.00916348/0.00313254; approximate normal 95% interval coverage was 18/20,20/20,20/20 and Hoeffding coverage 20/20 at each size. This is descriptive evidence, not a calibration guarantee or a measure of range-model error.
-- V0.2C is implemented on `feature/v0.2c-expected-value`, pending final approval and unreleased: **297 normal tests plus one exhaustive test**. Package metadata stays 0.2.0a2; intended version after approval is v0.2.0-alpha.3 / 0.2.0a3.
+- V0.2C is completed: **297 normal tests plus one exhaustive test**, strict production/script typing, independent cashflow and affine uncertainty checks; Python 3.11–3.13 compatibility. Sampling uncertainty and source provenance remain explicit.
 - No strategic action model, professional-level strategy, demonstrated GTO convergence, trained AI, betting simulator, website, API or training run is included. Total paid-service expenditure: **$0**.
 
 Measured V0.2B workload environment: macOS 15.7.3 arm64, CPython 3.12.16, PokerKit 0.7.8, Apple M4 Max (Mac16,6), 36 GiB RAM, seed 20261207. Warmup was 100 samples followed by one timed batch at each size; scenarios were preconstructed and engine preparation was included. At 100,000 accepted samples, heads-up unknown-river equity took **20.973482 s**, multiway known-turn **31.519730 s**, weighted river **21.296187 s**, and overlapping ranges **31.796916 s**. These are single workload measurements, not per-request latency percentiles or training throughput. Separate small-workload cold requests took 0.140–0.456 s; traced Python allocation peaks were about 7–551 kB, not RSS or unrestricted-request memory limits.
@@ -261,7 +264,7 @@ Approximately **95%** of cumulative engine time in a separate 1,000-sample profi
 
 See the preserved [V0.2B validation/review report](docs/validation-v0.2b.md), [raw workload data](docs/benchmarks/v0.2b-macos-python312.json), [calibration observations](docs/benchmarks/v0.2b-calibration-python312.json), and historical [V0.2A report](docs/validation-v0.2a.md). PokerKit 0.7.8 remains an optional hand-evaluation adapter behind the library-neutral port; the core has no mandatory third-party dependency. Evaluator correctness and equity accuracy do not establish strategic strength.
 
-V0.2C [mathematical workloads](docs/validation-v0.2c.md) use exact rational expectations relative to the current decision (committed chips are sunk), explicit terminal assumptions and supplied behavior probabilities. On the documented M4 Max/CPython 3.12.16 environment, median batch means were **2.48 µs** for terminal call EV, **7.18 µs** for hypothetical bet EV, **183.10 µs** per 101-point sensitivity grid, and **8.92/13.61 µs** for integration over precomputed exact/estimated equity. Five timed batches retain raw measurements and separate allocation peaks. These figures exclude equity computation and do not establish full decision latency or strategic strength. Sampling uncertainty is propagated through fixed affine models; opponent-model uncertainty is not estimated. V0.3 is not authorized.
+V0.2C [mathematical workloads](docs/validation-v0.2c.md) use exact rational expectations relative to the current decision (committed chips are sunk), explicit terminal assumptions and supplied behavior probabilities. On the documented M4 Max/CPython 3.12.16 environment, median batch means were **2.48 µs** for terminal call EV, **7.18 µs** for hypothetical bet EV, **183.10 µs** per 101-point sensitivity grid, and **8.92/13.61 µs** for integration over precomputed exact/estimated equity. Five timed batches retain raw measurements and separate allocation peaks. These figures exclude equity computation and do not establish full decision latency or strategic strength. Sampling uncertainty is propagated through fixed affine models; opponent-model uncertainty is not estimated. V0.3 is not authorized. Existing nonblocking GitHub Actions Node.js 20 deprecation warnings remain; the runner forces these actions to Node.js 24. No workflow dependency upgrade or production optimization was included in release preparation.
 
 ## Responsible Use
 
