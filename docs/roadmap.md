@@ -1,15 +1,15 @@
 # Proposed roadmap
 
-V0.1 and V0.2A are released; V0.2A is the v0.2.0-alpha.1 prerelease for cards,
-decks and hand evaluation.
-V0.2B probability and equity is authorized; V0.2C and later milestones require approval;
+V0.1, V0.2A and V0.2B are completed. V0.2B is the v0.2.0-alpha.2 prerelease
+(Python 0.2.0a2) for probability and showdown equity, built on V0.2A cards, decks
+and hand evaluation. V0.2C and later milestones require separate approval;
 there are no delivery dates or promised strength levels.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
 | V0.1 | Repository, package boundaries, tooling, research and dependency review | Installed-package architecture tests and strict typing pass; limitations recorded |
 | V0.2A | Standard cards/decks and five/seven-card hand evaluation behind a library-neutral port | Exhaustive five-card distribution and independent ranking checks, sampled seven-card reference checks, reproducibility and measured benchmarks; completed formal review, exact validation and remote CI; approved prerelease v0.2.0-alpha.1 |
-| V0.2B | Probability and showdown equity, exact/Monte Carlo, weighted static ranges | Exact mathematical fixtures, independent enumeration, conditioned joint sampling, uncertainty/calibration, resource caps and measured performance; PR and final approval required |
+| V0.2B | Probability and showdown equity, exact/Monte Carlo, weighted static ranges | Exact mathematical fixtures, independent enumeration, conditioned joint sampling, uncertainty/calibration, resource caps and measured performance; final approval granted, PR #3 merged preserving all four commits; approved prerelease v0.2.0-alpha.2 |
 | V0.2C (proposed) | Expected value and pot odds | Independently derived formulas, explicit assumptions and validation; no work authorized yet |
 | V0.3 (proposed) | Simulator and typed game-state/action contracts | Independently checked betting/payout fixtures, deterministic replay, hidden-information isolation and simulator adoption decision |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
@@ -32,7 +32,7 @@ final approval and implementation PR #1 merged as `6d62be2`. The approved prerel
 is v0.2.0-alpha.1 (package version 0.2.0a1). See the
 [release notes](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1)
 for validation, final release commit and CI evidence. V0.1's tag is immutable.
-V0.2B is now authorized independently of the full betting simulator: a showdown
+V0.2B was implemented independently of the full betting simulator: a showdown
 scenario needs only card exclusion, static ranges, uniform board runouts and the
 existing HandEvaluator port. It does not need betting state, legal actions or payouts.
 No V0.2C work is authorized.
@@ -42,3 +42,10 @@ dedicated feature branch, incremental commits, reviewed PR, passing final-head C
 history-preserving merge after approval, immutable annotated semantic version tag,
 GitHub release with validation/measurements/limits, and changelog/README/roadmap updates.
 See [CHANGELOG.md](../CHANGELOG.md) and the [V0.2A review](review-v0.2a.md).
+
+V0.2B [release notes](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.2),
+[validation/review evidence](validation-v0.2b.md) and preserved raw benchmark artifacts
+document the completed mathematical milestone. No strategic intelligence is claimed.
+[Future optimization candidates](future-optimizations.md) record evaluator performance,
+rejection efficiency, exact-enumeration scalability and memory budgeting; none is
+implemented or authorized by this release preparation.

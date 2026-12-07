@@ -1,6 +1,7 @@
 # V0.2B — Probability and Equity Intelligence
 
-Status: implementation/validation on `feature/v0.2b-probability-equity`, not merged
+Historical pre-approval status (superseded by the release follow-up below):
+implementation/validation on `feature/v0.2b-probability-equity`, not merged
 or released. Intended version after final approval: v0.2.0-alpha.2 / 0.2.0a2.
 The latest release remains v0.2.0-alpha.1; its tag and main are preserved. The owner
 authorized local implementation through benchmarks, review, push, PR and remote CI.
@@ -248,3 +249,32 @@ introduced: **total paid-service expenditure $0**. Stop before merge or release.
 - `tests/test_equity.py`
 - `tests/test_probability.py`
 - `tests/test_ranges.py`
+
+## Release approval follow-up — 2026-12-07
+
+The preceding implementation/review record is retained as historical evidence; its
+stop-before-merge gate was superseded by explicit final owner approval. Approved
+head `ff3e671fd8b52c3181f5bb148a046648d746012a` passed remote Python 3.11/3.12/3.13
+[PR CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47935547845).
+[PR #3](https://github.com/MichelHabre/Poker-Pro-AI/pull/3) merged as
+`2ff8a64ffe873bdbdbb799b2d1859dd6010b1d55`, retaining all four incremental commits.
+[Implementation merged-main CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47937283347)
+validates that revision separately. Release preparation changes metadata/docs and
+the installed-version assertion only; production, reference and measurement code,
+and both raw JSON artifacts, remain byte-for-byte unchanged.
+
+The approved version is v0.2.0-alpha.2 / 0.2.0a2. The
+[official prerelease record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.2)
+contains the final release-preparation PR, validated release commit, merged-main
+and tag CI links and final test count. **Full decision latency has not been
+established.** [Future optimization candidates](future-optimizations.md) are
+recorded only; no optimization or V0.2C work is included. Earlier tags/reports
+remain unchanged. Total paid-service expenditure: **$0**.
+
+Release-preparation local recheck (macOS arm64, CPython 3.12.16): **168 normal
+tests passed in 9.79 s**; **one exhaustive slow test passed in 24.50 s**, matching
+all category counts and 7,462 ordered values. Strict mypy passed for 13 production
+modules and both scripts; dependency consistency, relative documentation links and
+`git diff --check` passed. A byte comparison against approved head ff3e671 verified
+all 23 production/reference/script/raw-artifact files unchanged. Performance tables
+remain the original historical measurements; no benchmark was rerun or invented.

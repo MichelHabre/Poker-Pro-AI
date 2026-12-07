@@ -3,7 +3,7 @@
 **An intelligent poker decision engine research project pursuing mathematics, game theory, and eventually machine learning.**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/Version-0.2.0--alpha.1-blue)
+![Version](https://img.shields.io/badge/Version-0.2.0--alpha.2-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Field](https://img.shields.io/badge/Field-Artificial%20Intelligence-purple)
 ![Tests](https://img.shields.io/badge/Validation-See%20Report-brightgreen)
@@ -18,7 +18,7 @@ Poker Pro AI aims to combine mathematical reasoning, game-theoretic optimization
 
 The project's long-term ambition is to develop a strategically competitive, computationally efficient, and explainable poker intelligence system. These are research objectives, not demonstrated capabilities.
 
-**V0.2A is released as the v0.2.0-alpha.1 prerelease, adding standard cards, deterministic decks, and five/seven-card hand evaluation. The unreleased V0.2B feature adds probability and exact/Monte Carlo showdown equity. No playable betting engine, strategy, trained model, API service, or user interface has been implemented.**
+**V0.2B is completed as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. No playable betting engine, strategy, trained model, API service, or user interface has been implemented.**
 
 > The objective is to evaluate decisions with incomplete information, rather than predict the winning cards. Optimality must be established for a specified game and method; it is not assumed.
 
@@ -76,7 +76,7 @@ The core is standard-library-only. See the existing [architecture specification]
 
 ## Core Intelligence
 
-Long-term capabilities; V0.2A implements cards/decks/high-hand evaluation; unreleased V0.2B adds mathematical probabilities and showdown equity. Strategic systems remain future work. Training and input/output components sit outside the core.
+Long-term capabilities; V0.2A implements cards/decks/high-hand evaluation; V0.2B adds mathematical probabilities and showdown equity. Strategic systems remain future work. Training and input/output components sit outside the core.
 
 | Component | Intended purpose |
 |---|---|
@@ -120,9 +120,9 @@ The [research directory](research/README.md) organizes paper notes, dataset prov
 | Technology | Role | Status |
 |---|---|---|
 | Python | Core development | Requires 3.11+; V0.2B locally validated on 3.11/3.12/3.13 |
-| pytest | Automated testing | 168 normal checks plus one separately marked exhaustive test (V0.2B review branch) |
+| pytest | Automated testing | 168 passing normal tests plus one separately marked exhaustive test |
 | mypy | Static type checking | Active; strict checks on core and adapter modules |
-| GitHub Actions | Continuous integration | V0.1 passed on Linux 3.11/3.13; V0.2B uses 3.11/3.12/3.13 and exhaustive validation on 3.12; final feature CI required before merge |
+| GitHub Actions | Continuous integration | Python 3.11/3.12/3.13 checks; exhaustive validation on 3.12; final-main and tag evidence in release notes |
 | PokerKit | Poker simulation and hand evaluation | 0.7.8 adopted for hand evaluation behind an adapter; simulator adoption remains pending |
 | NumPy | Numerical computing | Future candidate; not selected or installed as a project dependency |
 | OpenSpiel | Game-theoretic algorithms | Future candidate; not selected or installed as a project dependency |
@@ -134,7 +134,7 @@ Mandatory runtime dependencies remain empty; the optional `evaluation` extra pin
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and V0.2A are released. V0.2A completed formal review and release. V0.2B is implemented under authorization and awaiting final approval; V0.2C and later work require separate approval.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1, V0.2A and V0.2B are completed and approved for release. V0.2C and later work require separate approval.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure
@@ -144,7 +144,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
   - Standard 52-card representation, parsing, deck operations and 1,326/169 starting-hand partition
   - Library-neutral five/seven-card evaluation through PokerKit
   - Exhaustive five-card validation, independent seven-card checks, and measured benchmarks
-- [ ] **V0.2B — Probability and Equity (implemented, final approval pending)**
+- [x] **V0.2B — Probability and Equity (v0.2.0-alpha.2 prerelease)**
   - Exact combinatorics, hypergeometric/physical draw-completion events
   - Exact and reproducible Monte Carlo common-pot equity, including multiway ties
   - Static weighted ranges, correct joint conditioning, budgets, uncertainty and measured calibration
@@ -174,7 +174,7 @@ V0.7–V1.0 milestones and release criteria have not been defined in the existin
 
 ## Performance and Validation
 
-Poker Pro AI prioritizes measurable performance over unverified claims. No strategic performance results are available. [V0.2B validation](docs/validation-v0.2b.md) records exact equity, sampling calibration and local performance: about 0.210 s for 990 unknown-opponent river outcomes; 100,000 Monte Carlo samples took about 21 s heads-up and 32 s multiway on the measured M4 Max workload. These are single local warm measurements, not inference guarantees. V0.2A evaluator microbenchmarks and correctness evidence are in the [validation report](docs/validation-v0.2a.md).
+Poker Pro AI prioritizes measurable performance over unverified claims. No strategic performance results are available. [V0.2B validation](docs/validation-v0.2b.md) records exact equity, sampling calibration and local performance: about 0.210 s for 990 unknown-opponent river outcomes; 100,000 Monte Carlo samples took about 21 s heads-up and 32 s multiway on the measured M4 Max workload. These are single local warm measurements, not inference guarantees. A separate profile spent approximately **95%** of engine time in hand evaluation. **Full decision latency has not been established.** V0.2A evaluator microbenchmarks and correctness evidence are in the [validation report](docs/validation-v0.2a.md).
 
 Candidate evaluation measures include:
 
@@ -235,22 +235,25 @@ Existing documentation remains available:
 - [V0.2A critical review](docs/review-v0.2a.md)
 - [V0.2B validation, formulas and benchmarks](docs/validation-v0.2b.md)
 - [Equity architecture and sampling model](docs/decisions/0002-showdown-equity.md)
+- [Future optimization candidates (record only)](docs/future-optimizations.md)
 - [Research workspace](research/README.md)
 
 ## Current Development Status
 
-The latest release is [**v0.2.0-alpha.1 — Cards, Decks & Hand Evaluation**](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1), an approved **prerelease**. Implementation [PR #1](https://github.com/MichelHabre/Poker-Pro-AI/pull/1) was merged with full history preserved. Python package metadata uses the equivalent PEP 440 version **0.2.0a1**. The earlier v0.1.0 tag remains unchanged.
+The latest approved prerelease is [**v0.2.0-alpha.2 — Probability & Equity Intelligence**](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.2), Python package version **0.2.0a2**. [PR #3](https://github.com/MichelHabre/Poker-Pro-AI/pull/3) merged as `2ff8a64` with all four implementation commits preserved. Release preparation uses a separate reviewed PR; final-main and tag CI evidence is linked in the release notes. Earlier v0.1.0 and v0.2.0-alpha.1 tags remain unchanged.
 
-- Initial 106 normal tests passed on macOS Python 3.11.18/3.12.16/3.13.18. The formal review adds an optional-dependency regression check: **107 normal tests plus one slow test** for the V0.2A release.
-- The slow test independently checked all 2,598,960 five-card hands and matched the exact distribution on Python 3.12.16.
-- 10,000 seeded seven-card hands matched an independent best-of-21 reference; 10,000 suit relabelings preserved strength.
-- Strict typing and dependency validation passed. Remote checks passed on Linux Python 3.11/3.12/3.13, including exhaustive validation on 3.12. See the [release notes](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1) for merged-main and tag CI links.
-- V0.2B is implemented on `feature/v0.2b-probability-equity`, pending final approval and unreleased. Current suite: **168 normal tests + one exhaustive slow test**. Package metadata remains 0.2.0a1 until release approval; intended next version is v0.2.0-alpha.2 / 0.2.0a2.
-- No V0.2C work, website, neural network, CFR, strategic action model, API or training run exists.
+- **168 normal tests** plus one slow test. Python 3.11/3.12/3.13 compatibility is covered locally and in remote CI; strict typing and dependency checks pass.
+- Retained exhaustive validation covers all **2,598,960** five-card hands, exact category counts, all **7,462** comparison values and their complete ordering. Independent sampled seven-card checks include 10,000 hands and 10,000 suit relabelings; they are not exhaustive seven-card validation.
+- Exact combinatorics, hypergeometric probabilities and board runouts; static weighted ranges; joint conditioning on legal disjoint holdings; exact and Monte Carlo showdown equity with fractional multiway ties, explicit budgets and sampling uncertainty. Draw completion and showdown equity are distinct from strategic action value.
+- Independent test-only equity enumeration and analytic fixtures validate common-pot shares, including all 990 known-opponent flop runouts (907/990 hero equity), joint-range collision conditioning and multiway ties.
+- Calibration used preselected seeds 0–19 at 100/1,000/10,000 samples. Observed RMSE was 0.03516430/0.00916348/0.00313254; approximate normal 95% interval coverage was 18/20,20/20,20/20 and Hoeffding coverage 20/20 at each size. This is descriptive evidence, not a calibration guarantee or a measure of range-model error.
+- No V0.2C, strategic action model, professional-level strategy, demonstrated GTO convergence, trained AI, betting simulator, website, API or training run is included. Total paid-service expenditure: **$0**.
 
-All **7,462** distinct comparison values were validated. Review checks also verify their complete ordering against PokerKit. Total paid-service expenditure: **$0**. Historical warm measurements on macOS arm64 / Python 3.12.16 were **6.37 µs/five-card hand** and **96.27 µs/seven-card hand**, using five batches of 2,000 hands. These are median batch means, not per-request latency percentiles or large-scale simulation throughput. Cold startup, memory and concurrency remain unmeasured.
+Measured V0.2B workload environment: macOS 15.7.3 arm64, CPython 3.12.16, PokerKit 0.7.8, Apple M4 Max (Mac16,6), 36 GiB RAM, seed 20261207. Warmup was 100 samples followed by one timed batch at each size; scenarios were preconstructed and engine preparation was included. At 100,000 accepted samples, heads-up unknown-river equity took **20.973482 s**, multiway known-turn **31.519730 s**, weighted river **21.296187 s**, and overlapping ranges **31.796916 s**. These are single workload measurements, not per-request latency percentiles or training throughput. Separate small-workload cold requests took 0.140–0.456 s; traced Python allocation peaks were about 7–551 kB, not RSS or unrestricted-request memory limits.
 
-See the [V0.2A validation report](docs/validation-v0.2a.md) for commands, measurements and limits. Sampled seven-card checks are not exhaustive validation of all seven-card sets, and evaluator correctness is not evidence of strategic strength.
+Approximately **95%** of cumulative engine time in a separate 1,000-sample profile was spent in evaluation. **Full decision latency has not been established.** [Future optimization candidates](docs/future-optimizations.md) record seven-card evaluation, rejection sampling, exact-enumeration scaling and memory budgeting without changing the validated implementation. Exact count budgets do not bound bytes or wall time; rejection can exhaust its attempt cap. Static range assumptions, one common pot, no rake/side pots and unmeasured range-model error remain limitations.
+
+See the preserved [V0.2B validation/review report](docs/validation-v0.2b.md), [raw workload data](docs/benchmarks/v0.2b-macos-python312.json), [calibration observations](docs/benchmarks/v0.2b-calibration-python312.json), and historical [V0.2A report](docs/validation-v0.2a.md). PokerKit 0.7.8 remains an optional hand-evaluation adapter behind the library-neutral port; the core has no mandatory third-party dependency. Evaluator correctness and equity accuracy do not establish strategic strength.
 
 ## Responsible Use
 

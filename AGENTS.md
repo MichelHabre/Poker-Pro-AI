@@ -1,8 +1,10 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Work only within the approved milestone. V0.2A is released; V0.2B authorizes probability, static ranges and showdown
-  equity only. Obtain explicit approval before V0.2C or any later milestone.
+- Work only within the approved milestone. V0.2B is completed as the
+  v0.2.0-alpha.2 prerelease (Python 0.2.0a2). Its final approval authorizes
+  history-preserving merge, release preparation and publication only. Obtain
+  explicit approval before V0.2C or any later milestone.
 - No website, neural network, or large-scale training in V0.2B.
 - Use free local tools; justify every new dependency. No paid services.
 - Interactive deployments require authorization from the environment owner.
@@ -57,9 +59,12 @@
 - Never merge, create/publish a version tag or release, or advance to the next
   milestone without the applicable explicit approval. PR publication alone does
   not authorize these later actions. See docs/github-workflow.md.
-- V0.2B authorizes implementation, validation, benchmarks, critical review and
-  feature-branch/PR publication. Stop before merging or tagging. Intended version
-  after final approval: v0.2.0-alpha.2 / Python 0.2.0a2. V0.2C remains unapproved.
+- V0.2B final approval authorizes PR #3 merge and a separately validated release-
+  preparation PR, then an annotated v0.2.0-alpha.2 tag and GitHub prerelease at
+  validated main. Verify merged-main and tag CI. Preserve all four implementation
+  commits, reports and raw artifacts. V0.2C remains unapproved.
+- Record future optimization candidates without implementing them during release
+  preparation. See docs/future-optimizations.md; preserve validated mathematics.
 - Equity is expected fractional share of one common pot, excluding rake and side
   pots. Condition independent range priors jointly on disjoint legal holdings;
   never sequentially renormalize later players and call that the same model.
