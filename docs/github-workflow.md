@@ -60,5 +60,16 @@ a separate feature branch and PR; all applicable checks must pass before its
 history-preserving merge. The approved prerelease is **v0.2.0-alpha.2**, Python
 **0.2.0a2**. Tag only the final validated main commit, then verify tag CI and
 [release metadata](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.2).
-Preserve both earlier tags and all implementation/review evidence. V0.2C remains
-unapproved; no paid services, optimizations or history rewriting are authorized.
+Preserve both earlier tags and all implementation/review evidence. V0.2C has subsequent implementation authorization (below); no paid services,
+evaluator/equity optimizations or history rewriting are authorized.
+
+
+## Current development gate — V0.2C
+
+V0.2B was published at e24894f51f0496be85981f1c9483dd5c38ea125f; both final-main
+and tag CI passed. V0.2C is now authorized through implementation, validation,
+benchmarks, critical review, feature push, PR and remote CI on Python 3.11–3.13
+with retained exhaustive validation. Use feature/v0.2c-expected-value; preserve all
+incremental commits, reports and tags. Stop before merge/tag/release. Intended
+prerelease after final approval: v0.2.0-alpha.3 / Python 0.2.0a3; current metadata
+stays 0.2.0a2. A consolidated v0.2.0 or V0.3 requires separate approval.
