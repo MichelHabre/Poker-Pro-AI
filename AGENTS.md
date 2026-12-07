@@ -1,16 +1,15 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Work only within the approved milestone. V0.2A/B/C are published in separate
-  alpha.1/alpha.2/alpha.3 prereleases. Consolidated V0.2.0 candidate development,
-  full regression, integration review, packaging, documentation, branch/PR push
-  and remote CI are authorized on release/v0.2.0-mathematical-foundation.
-- Prepare package version 0.2.0 and proposed regular-release notes; stop before
-  merging, tagging or publication until separate final approval. No new mathematics
-  or optimization belongs to consolidation. If a confirmed production defect is
-  found, document impact and report its correction before proceeding to publication.
-- Preserve all historical tags/reports/artifacts. Follow the consolidation checklist
-  in docs/release-v0.2.0-checklist.md; it does not authorize final publication.
+- Work only within the approved milestone. V0.2.0 Mathematical Foundation has
+  final technical/publication approval. Authorization covers history-preserving
+  PR #7 merge, a separately validated documentation PR, final-main CI, annotated
+  v0.2.0 tag, tag CI and a regular GitHub release (not prerelease).
+- Python package version is 0.2.0. PP remains a pre-1.0 research project. Do not
+  publish to PyPI, select a license, change production algorithms, add mathematics
+  or optimize during publication. Preserve all prior prereleases/tags and evidence.
+- V0.2A/B/C are separately preserved mathematical submilestones. Publication
+  evidence belongs in the official release record and docs/release-v0.2.0-checklist.md.
 - V0.3, full betting/payout simulation, strategy selection/optimization, behavioral
   prediction, training, neural networks, websites and APIs remain unauthorized.
 - Use free local tools; justify every new dependency. No paid services.

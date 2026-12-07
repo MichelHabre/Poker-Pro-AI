@@ -1,9 +1,11 @@
-# Proposed consolidated v0.2.0 release checklist
+# V0.2.0 publication checklist
 
-Status: candidate development/validation and PR publication authorized after alpha.3.
-Local consolidation checks below are complete; final-head remote CI is a separate
-gate. **Do not merge, create/push a v0.2.0 tag/release or begin V0.3 without final
-owner approval.** See [consolidated validation](validation-v0.2.0.md).
+Status: final technical/publication approval granted after independent review and
+successful final-head CI. PR #7 merged with history preserved. This checklist
+records verified pre-tag steps and the required post-commit gates; the
+[official release record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0)
+is the completion evidence for final-main/tag CI, tag target and publication metadata.
+PP remains pre-1.0; V0.3 and PyPI publication are unauthorized.
 
 Initial mathematical foundation is complete in three separate prereleases:
 
@@ -15,7 +17,7 @@ Initial mathematical foundation is complete in three separate prereleases:
 
 - [x] Obtain candidate-scope approval; use release/v0.2.0-mathematical-foundation,
   preserving prior prereleases, annotated tags, commits, PRs and raw evidence.
-  Final-publication approval remains separate.
+  Final-publication approval is now granted.
 - [x] Run complete normal regression on Python 3.11.18/3.12.16/3.13.18:
   **305 passed each** (297 retained plus eight integration cases), strict production
   typing (16 modules), all five research/validation scripts and dependency consistency.
@@ -31,7 +33,7 @@ Initial mathematical foundation is complete in three separate prereleases:
   Validate core-only and optional clean wheels on all three interpreters and rebuild
   from the source archive; preserve tests/references/docs/notices via MANIFEST.in.
 - [x] Update README, changelog, AGENTS, roadmap, architecture, workflow and candidate
-  report/notes for consistent pending-publication status. Preserve prior reports,
+  report/notes for consistent final-publication status. Preserve prior reports,
   derivations, references, benchmark artifacts and separate prerelease history.
 - [x] Audit historical source/script fingerprints, methodology, environments/counts,
   timings and derivations. Separate primitive mathematics, precomputed integration
@@ -43,12 +45,26 @@ Initial mathematical foundation is complete in three separate prereleases:
 - [x] Publish the candidate as [PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7)
   and configure Python 3.11/3.12/3.13 push/PR checks, core-only wheel smoke and
   exhaustive validation on 3.12. Verify live [final-head CI results](https://github.com/MichelHabre/Poker-Pro-AI/pull/7/checks)
-  before final review; the PR validation follow-up records exact run IDs/outcomes.
-  Configuring/publishing jobs is not a claim of their success or final approval.
-- [ ] Obtain final approval after review and final-head CI; merge with a merge
-  commit, verify merged-main CI, then publish an annotated v0.2.0 tag and release
-  only within that separate authorization. Verify tag CI/metadata/synchronization
-  and clean tree; report paid-service expenditure. V0.3 remains a separate gate.
+  at approved head; the PR validation follow-up records exact run IDs/outcomes.
+- [x] Obtain final technical/publication approval at approved head
+  46fb87878642c98ba2c6ec942a3c2df24f58ea80. All six push/PR checks succeeded.
+- [x] Merge [PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7) using merge
+  commit d51f4d29818dd17fe998e964d15bcfb6d473d71d, preserving all four incremental
+  commits; synchronize local main. Historical tags and release absence verified.
+- [x] Verify implementation merged-main CI on Python 3.11–3.13:
+  [run 47948977751](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47948977751).
 
-This checklist does not authorize new mathematics, performance optimizations, new
-dependencies, paid services, simulator work, final merge or consolidated publication.
+## Final publication gates and evidence
+
+Use a separate documentation-only PR for this finalization; verify its exact-head
+CI before history-preserving merge. The release record must identify that PR/commit,
+final validated main, Python 3.11–3.13 main/tag CI and installed version 0.2.0.
+Only after main CI passes, create/push annotated v0.2.0 at that commit. Only after
+tag CI passes, publish **v0.2.0 — Mathematical Foundation** as a regular GitHub
+release (prerelease=false), then verify synchronization and a clean tree. These
+post-commit steps are evidenced in the release record rather than asserted from
+this pre-tag source snapshot. No old tag may move; no PyPI publication or V0.3.
+
+All historical prereleases, tags, commits, PRs, derivations, references and artifacts
+must remain preserved. No algorithms, mathematics, optimization, dependency pin or
+license selection belongs to this docs-only publication phase. Paid expenditure: $0.

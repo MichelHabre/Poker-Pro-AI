@@ -1,5 +1,6 @@
 # V0.2.0 candidate — consolidated mathematical validation
 
+Historical pre-publication snapshot (superseded by the approval follow-up below).
 Date: 2026-12-07. Status: consolidation development/validation and PR publication
 only, on `release/v0.2.0-mathematical-foundation`. Base: validated alpha.3 commit
 `4c1fe83f2a738a83ddd82bdd78673586c5e86380`. Package metadata is **0.2.0**;
@@ -232,3 +233,31 @@ Candidate [PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7) retains th
 run IDs and validation follow-up after completion. The candidate must pass every
 applicable job before final owner review. This immutable report records local
 measurements and audit results; live final-head CI is not inferred from alpha.3.
+
+## Final publication approval — 2026-12-07
+
+Final technical approval superseded the candidate's stop-before-merge gate.
+Approved head 46fb87878642c98ba2c6ec942a3c2df24f58ea80 passed all six checks:
+[PR CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47948131282) and
+[branch CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47948126852).
+[PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7) merged as
+`d51f4d29818dd17fe998e964d15bcfb6d473d71d`, preserving all four commits.
+Its [merged-main CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47948977751)
+passed Python 3.11–3.13, including exhaustive validation on 3.12.
+
+A separate documentation-only PR finalizes publication status. Production code,
+public contracts, independent references, original reports/ADRs, benchmark scripts
+and raw artifacts remain unchanged. The original consolidation snapshot above is
+preserved, not reclassified as new measurements. Package version remains 0.2.0.
+The [official regular-release record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0)
+records the final documentation PR, validated release commit and main/tag CI results
+completed after this documentation revision. GitHub prerelease=false; no PyPI upload.
+No trained strategy, professional-level strategic performance or GTO convergence is
+established. V0.3 is not authorized. Total paid-service expenditure: **$0**.
+
+Publication-docs local recheck: CPython 3.12.16/macOS arm64, **305 normal tests
+passed in 9.90 s**; **one exhaustive test passed in 23.88 s**, covering every
+five-card hand, exact counts and all 7,462 ordered values. Strict typing passed
+16 production modules and five scripts; dependency consistency, relative links
+and whitespace passed. All 43 production/script/test/raw-artifact files are
+byte-identical to approved head 46fb878. No benchmark was rerun or replaced.
