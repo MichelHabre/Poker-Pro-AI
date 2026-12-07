@@ -6,7 +6,7 @@ Uncertainty in ranges, folding frequencies, pots or costs is not estimated here.
 
 from dataclasses import dataclass
 from fractions import Fraction
-from math import isfinite
+from math import isclose, isfinite
 
 from poker_pro_ai.core.equity import EquityResult, MonteCarloUncertainty
 from poker_pro_ai.core.expected_value import AffineValue, probability
@@ -46,12 +46,22 @@ def _finite(value: float, name: str) -> float:
     return value
 
 
-def _validate_uncertainty(u: MonteCarloUncertainty, equity: Fraction) -> None:
+def _validate_uncertainty(u: MonteCarloUncertainty, equity: Fraction, outcomes: int) -> None:
     if not 0 < _finite(u.confidence, "confidence") < 1:
         raise ValueError("Confidence must be strictly between zero and one")
     for value in (u.sample_variance, u.standard_error):
         if value is not None and _finite(value, "sampling moment") < 0:
             raise ValueError("Sampling moments must be nonnegative")
+    if outcomes == 1:
+        if u.sample_variance is not None or u.standard_error is not None or u.normal_interval is not None:
+            raise ValueError("One sample has no empirical variance, SE or normal interval")
+    else:
+        if u.sample_variance is None or u.standard_error is None:
+            raise ValueError("Multiple samples require empirical variance and SE")
+        if not isclose(u.standard_error, (u.sample_variance/outcomes)**0.5, rel_tol=1e-12, abs_tol=0.0):
+            raise ValueError("Standard error must match variance and accepted sample count")
+        if u.standard_error == 0 and u.normal_interval is not None:
+            raise ValueError("Observed zero variance cannot supply a normal interval")
     for interval in (u.normal_interval, u.hoeffding_interval):
         if interval is not None:
             lo, hi = interval
@@ -70,7 +80,7 @@ def _validate_source(result: EquityResult, allow_incomplete: bool) -> None:
     shares = tuple(probability(p) for p in result.player_equities)
     if sum(events) != 1 or len(shares) < 2 or sum(shares) != 1 or shares[0] != equity:
         raise ValueError("EquityResult probability/share conservation failed")
-    if not events[0] <= equity <= events[0]+events[1]:
+    if not events[0]+events[1]/len(shares) <= equity <= events[0]+events[1]/2:
         raise ValueError("Fractional equity is inconsistent with win/tie probabilities")
     if nonnegative_integer(result.outcomes, "outcomes") == 0:
         raise ValueError("Equity needs at least one evaluated outcome")
@@ -89,7 +99,7 @@ def _validate_source(result: EquityResult, allow_incomplete: bool) -> None:
             raise ValueError("Sampling completion flag conflicts with sample counts")
         if probability(s.rejection_rate) != Fraction(s.attempts-s.accepted, s.attempts):
             raise ValueError("Inconsistent rejection rate")
-        _validate_uncertainty(u, equity)
+        _validate_uncertainty(u, equity, result.outcomes)
     else:
         raise ValueError("Unsupported equity method; do not relabel an estimate as exact")
 

@@ -165,3 +165,25 @@ def test_large_exact_values_and_floating_reporting_limit(exact: EquityResult, es
     assert value_equity(exact, model).net_value == F(5*10**500, 12)
     with pytest.raises(ValueError, match='reporting capacity'):
         value_equity(estimate, model)
+
+
+@pytest.mark.parametrize('change', [
+    {'sample_variance': None}, {'standard_error': None}, {'standard_error': 0.0},
+    {'sample_variance': 0.0, 'standard_error': 0.0, 'normal_interval': (0.0, 1.0)}])
+def test_incoherent_sampling_moments_rejected(estimate: EquityResult, change: dict) -> None:
+    u = replace(estimate.uncertainty, **change)
+    with pytest.raises(ValueError):
+        value_equity(replace(estimate, uncertainty=u), check_to_showdown(100))
+
+
+def test_fractional_tie_bounds_for_forged_results(exact: EquityResult) -> None:
+    # A tie cannot award the entire pot or zero share to a tied hero.
+    for equity in (F(1, 6), F(2, 3)):
+        with pytest.raises(ValueError, match='Fractional equity'):
+            value_equity(replace(exact, equity=equity, player_equities=(equity, 1-equity)), check_to_showdown(100))
+
+
+def test_n_one_cannot_claim_sample_variance(estimate: EquityResult) -> None:
+    sampling = replace(estimate.sampling, accepted=1, requested=1, attempts=1, rejection_rate=F(0))
+    with pytest.raises(ValueError, match='One sample'):
+        value_equity(replace(estimate, outcomes=1, sampling=sampling), check_to_showdown(100))
