@@ -1,13 +1,16 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Work only within the approved milestone. V0.2A, V0.2B and V0.2C complete the
-  initial mathematical foundation in separate prereleases alpha.1, alpha.2 and
-  alpha.3. V0.2C final approval authorizes history-preserving PR #5 merge,
-  separately validated release preparation and publication of v0.2.0-alpha.3
-  (Python 0.2.0a3). No production optimizations belong to publication.
-- A consolidated v0.2.0 tag/release requires separate approval. The checklist in
-  docs/release-v0.2.0-checklist.md is a proposal, not publication authorization.
+- Work only within the approved milestone. V0.2A/B/C are published in separate
+  alpha.1/alpha.2/alpha.3 prereleases. Consolidated V0.2.0 candidate development,
+  full regression, integration review, packaging, documentation, branch/PR push
+  and remote CI are authorized on release/v0.2.0-mathematical-foundation.
+- Prepare package version 0.2.0 and proposed regular-release notes; stop before
+  merging, tagging or publication until separate final approval. No new mathematics
+  or optimization belongs to consolidation. If a confirmed production defect is
+  found, document impact and report its correction before proceeding to publication.
+- Preserve all historical tags/reports/artifacts. Follow the consolidation checklist
+  in docs/release-v0.2.0-checklist.md; it does not authorize final publication.
 - V0.3, full betting/payout simulation, strategy selection/optimization, behavioral
   prediction, training, neural networks, websites and APIs remain unauthorized.
 - Use free local tools; justify every new dependency. No paid services.
