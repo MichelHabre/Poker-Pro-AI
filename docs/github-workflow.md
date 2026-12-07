@@ -45,8 +45,11 @@ paid services. Public-repository GitHub Actions may be used within free allowanc
 
 V0.1 is preserved by published annotated tag `v0.1.0`, targeting `71c769a`; the
 subsequent history-preserving merge is `baad57b`. This historical tag is immutable.
-V0.2A implementation commit `2c2ca4e` is provisionally approved for a review PR and
-remote validation. Stop before merging or tagging. The intended release version is
-**v0.2.0-alpha.1**, marked as a **prerelease**; Python package metadata would use
-**0.2.0a1** when release preparation is authorized. Current metadata remains 0.1.0.
-No GitHub release is created by this review/publication task. V0.2B is not approved.
+V0.2A implementation commit `2c2ca4e` completed critical review at `5908dbb`.
+Final approval authorized merge and publication. PR #1 merged with commit `6d62be2`;
+release preparation uses a separate branch/PR to align metadata and documentation.
+The approved version is **v0.2.0-alpha.1**, marked as a **prerelease**, with equivalent
+Python package version **0.2.0a1**. The annotated tag must point to the final validated
+main commit, including release preparation, with main and tag CI verified. See the
+[release record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1).
+V0.2B remains unapproved.

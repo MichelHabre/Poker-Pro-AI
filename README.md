@@ -3,7 +3,7 @@
 **An intelligent poker decision engine research project pursuing mathematics, game theory, and eventually machine learning.**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/Version-0.1.0-blue)
+![Version](https://img.shields.io/badge/Version-0.2.0--alpha.1-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Field](https://img.shields.io/badge/Field-Artificial%20Intelligence-purple)
 ![Tests](https://img.shields.io/badge/Validation-See%20Report-brightgreen)
@@ -18,7 +18,7 @@ Poker Pro AI aims to combine mathematical reasoning, game-theoretic optimization
 
 The project's long-term ambition is to develop a strategically competitive, computationally efficient, and explainable poker intelligence system. These are research objectives, not demonstrated capabilities.
 
-**V0.1 is released. The V0.2A review branch adds standard cards, deterministic decks, and five/seven-card hand evaluation. No playable game engine, equity estimator, strategy, trained model, API service, or user interface has been implemented.**
+**V0.2A is released as the v0.2.0-alpha.1 prerelease, adding standard cards, deterministic decks, and five/seven-card hand evaluation. No playable game engine, equity estimator, strategy, trained model, API service, or user interface has been implemented.**
 
 > The objective is to evaluate decisions with incomplete information, rather than predict the winning cards. Optimality must be established for a specified game and method; it is not assumed.
 
@@ -134,13 +134,13 @@ Mandatory runtime dependencies remain empty; the optional `evaluation` extra pin
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 is released and V0.2A is authorized. V0.2A implementation is provisionally approved and submitted for formal review; V0.2B and all later work require approval.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and V0.2A are released. V0.2A completed formal review and mathematical validation; V0.2B and all later work require approval.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure
   - Development standards, testing infrastructure, and static typing
   - Research organization and preliminary PokerKit evaluation
-- [ ] **V0.2A — Cards, Decks and Hand Evaluation (final approval pending)**
+- [x] **V0.2A — Cards, Decks and Hand Evaluation (v0.2.0-alpha.1 prerelease)**
   - Standard 52-card representation, parsing, deck operations and 1,326/169 starting-hand partition
   - Library-neutral five/seven-card evaluation through PokerKit
   - Exhaustive five-card validation, independent seven-card checks, and measured benchmarks
@@ -233,15 +233,15 @@ Existing documentation remains available:
 
 ## Current Development Status
 
-The latest approved release is **v0.1.0**. V0.2A is implemented on `feature/v0.2a-hand-evaluation` and is provisionally approved for a review PR; final merge/release approval remains pending. The intended prerelease is **v0.2.0-alpha.1**, not yet tagged or released. Package metadata remains 0.1.0 until a release decision.
+The latest release is [**v0.2.0-alpha.1 — Cards, Decks & Hand Evaluation**](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1), an approved **prerelease**. Implementation [PR #1](https://github.com/MichelHabre/Poker-Pro-AI/pull/1) was merged with full history preserved. Python package metadata uses the equivalent PEP 440 version **0.2.0a1**. The earlier v0.1.0 tag remains unchanged.
 
 - Initial 106 normal tests passed on macOS Python 3.11.18/3.12.16/3.13.18. The formal review adds an optional-dependency regression check: **107 normal tests plus one slow test** in the final suite.
 - The slow test independently checked all 2,598,960 five-card hands and matched the exact distribution on Python 3.12.16.
 - 10,000 seeded seven-card hands matched an independent best-of-21 reference; 10,000 suit relabelings preserved strength.
-- Strict typing and dependency validation passed. Remote feature checks cover Linux Python 3.11/3.12/3.13; confirm their final status in the [review PR](https://github.com/MichelHabre/Poker-Pro-AI/pull/1) before merging.
+- Strict typing and dependency validation passed. Remote checks passed on Linux Python 3.11/3.12/3.13, including exhaustive validation on 3.12. See the [release notes](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1) for merged-main and tag CI links.
 - V0.2B remains unapproved. No website, neural network, CFR, strategic model, API or training run exists.
 
-All **7,462** distinct comparison values were validated. Review checks also verify their complete ordering against PokerKit. Historical warm measurements on macOS arm64 / Python 3.12.16 were **6.37 µs/five-card hand** and **96.27 µs/seven-card hand**, using five batches of 2,000 hands. These are median batch means, not per-request latency percentiles or large-scale simulation throughput. Cold startup, memory and concurrency remain unmeasured.
+All **7,462** distinct comparison values were validated. Review checks also verify their complete ordering against PokerKit. Total paid-service expenditure: **$0**. Historical warm measurements on macOS arm64 / Python 3.12.16 were **6.37 µs/five-card hand** and **96.27 µs/seven-card hand**, using five batches of 2,000 hands. These are median batch means, not per-request latency percentiles or large-scale simulation throughput. Cold startup, memory and concurrency remain unmeasured.
 
 See the [V0.2A validation report](docs/validation-v0.2a.md) for commands, measurements and limits. Sampled seven-card checks are not exhaustive validation of all seven-card sets, and evaluator correctness is not evidence of strategic strength.
 
