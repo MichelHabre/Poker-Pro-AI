@@ -1,12 +1,14 @@
 # Proposed roadmap
 
-Only V0.1 is authorized. Each later milestone is a proposal requiring approval;
+V0.1 is released and V0.2A is authorized for cards, decks and hand evaluation.
+V0.2B and every later milestone require explicit approval;
 there are no delivery dates or promised strength levels.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
 | V0.1 | Repository, package boundaries, tooling, research and dependency review | Installed-package architecture tests and strict typing pass; limitations recorded |
-| V0.2 | Specify NLHE scope, typed observations/actions, simulator adapter trial | Independently checked rule fixtures, deterministic replay, no hidden-card leakage; adopt/reject PokerKit decision |
+| V0.2A | Standard cards/decks and five/seven-card hand evaluation behind a library-neutral port | Exhaustive five-card distribution and independent ranking checks, sampled seven-card reference checks, reproducibility and measured benchmarks; local feature branch pending review |
+| V0.2B (proposed) | Specify NLHE scope, typed observations/actions, simulator adapter trial | Independently checked betting/payout fixtures, deterministic replay, no hidden-card leakage; separately decide simulator adoption |
 | V0.3 | Exact combinatorics on small cases and bounded Monte Carlo equity | Enumeration references, ties/multiway handling, confidence intervals, reproducible seeds |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
 | V0.5 | Bounded NLHE abstraction and local self-play experiments | Documented abstraction error, resource limits, held-out evaluation; no claim of full-game equilibrium |
@@ -20,3 +22,9 @@ before implementation; do not silently treat multiway play as heads-up zero-sum.
 
 V0.1 does not include poker rules, strategic recommendations, neural models, remote
 service integration, scraping, large-scale data collection or training.
+
+V0.2A excludes equity estimation, expected-value strategy, betting/game-state logic,
+CFR, opponent modeling, neural networks, training, recognition, APIs and interfaces.
+PokerKit evaluation adoption does not approve its full game simulator. Keep the
+V0.1 tag and main branch unchanged during review; do not merge, publish or tag a new
+release without approval. The package version remains 0.1.0 until a release decision.

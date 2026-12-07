@@ -6,7 +6,7 @@
 ![Version](https://img.shields.io/badge/Version-0.1.0-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Field](https://img.shields.io/badge/Field-Artificial%20Intelligence-purple)
-![Tests](https://img.shields.io/badge/Initial%20Tests-11%20Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Validation-See%20Report-brightgreen)
 
 ---
 
@@ -18,7 +18,7 @@ Poker Pro AI aims to combine mathematical reasoning, game-theoretic optimization
 
 The project's long-term ambition is to develop a strategically competitive, computationally efficient, and explainable poker intelligence system. These are research objectives, not demonstrated capabilities.
 
-**V0.1 contains architectural scaffolding and development tooling only. No playable engine, mathematical poker algorithms, strategy, trained model, API service, or user interface has been implemented.**
+**V0.1 is released. The V0.2A review branch adds standard cards, deterministic decks, and five/seven-card hand evaluation. No playable game engine, equity estimator, strategy, trained model, API service, or user interface has been implemented.**
 
 > The objective is to evaluate decisions with incomplete information, rather than predict the winning cards. Optimality must be established for a specified game and method; it is not assumed.
 
@@ -39,7 +39,7 @@ Large-scale self-play and machine learning remain later research possibilities; 
 
 ## System Architecture
 
-Poker Pro AI follows a modular architecture that separates strategic intelligence from data acquisition, training infrastructure, and user interfaces. The packages exist; their functional components remain future work.
+Poker Pro AI follows a modular architecture that separates strategic intelligence from data acquisition, training infrastructure, and user interfaces. The packages exist; V0.2A implements card/deck primitives and a hand-evaluation adapter. Strategic and application components remain future work.
 
 The following diagram is a **conceptual future data flow**, not a diagram of implemented capabilities or Python import dependencies. Opponent modeling and trained strategies are later research options.
 
@@ -76,7 +76,7 @@ The core is standard-library-only. See the existing [architecture specification]
 
 ## Core Intelligence
 
-Proposed capabilities; none are implemented in V0.1. Training and input/output components sit outside the core.
+Long-term capabilities; V0.2A implements only cards, decks and high-hand evaluation, not these strategic systems. Training and input/output components sit outside the core.
 
 | Component | Intended purpose |
 |---|---|
@@ -120,27 +120,31 @@ The [research directory](research/README.md) organizes paper notes, dataset prov
 | Technology | Role | Status |
 |---|---|---|
 | Python | Core development | Requires 3.11+; locally validated on 3.12.16 |
-| pytest | Automated testing | Active; 11 foundation checks |
-| mypy | Static type checking | Active; strict checks on package scaffolding |
-| GitHub Actions | Continuous integration | Configured for Python 3.11/3.13 on Linux; not yet executed |
-| PokerKit | Poker simulation and hand evaluation | Conditionally recommended; not installed or independently validated |
+| pytest | Automated testing | 106 normal checks plus one separately marked exhaustive test |
+| mypy | Static type checking | Active; strict checks on core and adapter modules |
+| GitHub Actions | Continuous integration | V0.1 passed on Linux 3.11/3.13; feature workflow adds 3.12 and exhaustive validation (not yet run remotely) |
+| PokerKit | Poker simulation and hand evaluation | 0.7.8 adopted for hand evaluation behind an adapter; simulator adoption remains pending |
 | NumPy | Numerical computing | Future candidate; not selected or installed as a project dependency |
 | OpenSpiel | Game-theoretic algorithms | Future candidate; not selected or installed as a project dependency |
 | PyTorch | Machine learning | Future candidate; not selected or installed as a project dependency |
 | FastAPI | Engine API | Future candidate; not selected or installed as a project dependency |
 | Next.js | User interfaces | Future candidate; no website work authorized |
 
-Runtime dependencies are currently empty. Prefer validated existing functionality over rebuilding it; PokerKit adoption is subject to the [existing evaluation and adoption gate](docs/decisions/0001-pokerkit.md). Avoid paid services and unnecessary dependencies.
+Mandatory runtime dependencies remain empty; the optional `evaluation` extra pins PokerKit 0.7.8, also included in development requirements. Prefer validated existing functionality over rebuilding it; PokerKit adoption is subject to the [existing evaluation and adoption gate](docs/decisions/0001-pokerkit.md). Avoid paid services and unnecessary dependencies.
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. Only V0.1 is approved. All later milestones are proposals requiring explicit approval; no V0.2A work has begun.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 is released and V0.2A is authorized. V0.2A implementation is complete locally pending review; V0.2B and all later work require approval.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure
   - Development standards, testing infrastructure, and static typing
   - Research organization and preliminary PokerKit evaluation
-- [ ] **V0.2 — Game Contracts and Simulator Evaluation**
+- [ ] **V0.2A — Cards, Decks and Hand Evaluation (pending review)**
+  - Standard 52-card representation, parsing, deck operations and 1,326/169 starting-hand partition
+  - Library-neutral five/seven-card evaluation through PokerKit
+  - Exhaustive five-card validation, independent seven-card checks, and measured benchmarks
+- [ ] **V0.2B — Game Contracts and Simulator Evaluation (proposed)**
   - Specify NLHE scope and typed observations/actions
   - Trial a simulator adapter with independent rule fixtures
   - Validate replay and hidden-information isolation; decide whether to adopt PokerKit
@@ -169,7 +173,7 @@ V0.7–V1.0 milestones and release criteria have not been defined in the existin
 
 ## Performance and Validation
 
-Poker Pro AI prioritizes measurable performance over unverified claims. No poker performance results are available in V0.1.
+Poker Pro AI prioritizes measurable performance over unverified claims. No strategic performance results are available. V0.2A evaluator microbenchmarks and correctness evidence are in the [validation report](docs/validation-v0.2a.md).
 
 Candidate evaluation measures include:
 
@@ -207,6 +211,7 @@ source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m pip install --no-build-isolation --no-deps -e .
 python -m pytest
+python -m pytest -m slow -s  # all 2,598,960 five-card hands
 python -m mypy
 python -m pip check
 ```
@@ -218,22 +223,22 @@ Existing documentation remains available:
 - [Architecture](docs/architecture.md)
 - [Development roadmap](docs/roadmap.md)
 - [PokerKit decision record](docs/decisions/0001-pokerkit.md)
-- [Validation record](docs/validation.md)
+- [V0.1 validation record](docs/validation.md)
+- [V0.2A validation, usage and benchmarks](docs/validation-v0.2a.md)
 - [Permanent engineering instructions](AGENTS.md)
 - [Research workspace](research/README.md)
 
 ## Current Development Status
 
-The project is currently at Version 0.1.0.
+The latest approved release is **v0.1.0**. V0.2A is implemented on `feature/v0.2a-hand-evaluation` and awaits review; no new version tag is published. Package metadata remains 0.1.0 until a release decision.
 
-- Architectural foundation completed.
-- 11 automated foundation tests passed on Python 3.12.16 on macOS.
-- Strict static type checking passed on six scaffold modules.
-- Dependency validation passed.
-- CI is configured; Python 3.11/3.13 and Linux execution are not yet verified.
-- Game contracts and simulator evaluation are the next proposed milestone, pending approval.
+- 106 normal tests passed locally on Python 3.11.18, 3.12.16 and 3.13.18 on macOS arm64.
+- The slow test independently checked all 2,598,960 five-card hands and matched the exact distribution on Python 3.12.16.
+- 10,000 seeded seven-card hands matched an independent best-of-21 reference; 10,000 suit relabelings preserved strength.
+- Strict typing and dependency validation passed. V0.1 CI passed on Linux Python 3.11/3.13; this feature branch has not been pushed or run remotely.
+- V0.2B remains unapproved. No website, neural network, CFR, strategic model, API or training run exists.
 
-The test badge is a static snapshot, not a live CI result. The checks cover packaging, imports, and architectural boundaries; they do not establish poker correctness. No trained strategic model or professional-level performance benchmark is available. No website, neural network, or training run exists.
+See the [V0.2A validation report](docs/validation-v0.2a.md) for commands, measurements and limits. Sampled seven-card checks are not exhaustive validation of all seven-card sets, and evaluator correctness is not evidence of strategic strength.
 
 ## Responsible Use
 

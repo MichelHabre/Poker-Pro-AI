@@ -11,6 +11,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+evaluation = ["pokerkit==0.7.8"]
 dev = ["pytest==8.4.2", "mypy==1.18.2"]
 
 [tool.setuptools.packages.find]
@@ -21,7 +22,8 @@ poker_pro_ai = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-config --strict-markers"
+addopts = "-ra --strict-config --strict-markers -m 'not slow'"
+markers = ["slow: exhaustive mathematical validation (run explicitly with -m slow)"]
 xfail_strict = true
 filterwarnings = ["error"]
 

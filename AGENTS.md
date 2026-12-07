@@ -1,9 +1,9 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Work only within the approved milestone. V0.1 is repository and architecture
-  foundation; obtain explicit approval before implementing later milestones.
-- No website, neural network, or large-scale training in V0.1.
+- Work only within the approved milestone. V0.1 is released; V0.2A authorizes cards, decks and hand evaluation only.
+  Obtain explicit approval before V0.2B or any other later milestone.
+- No website, neural network, or large-scale training in V0.2A.
 - Use free local tools; justify every new dependency. No paid services.
 - Interactive deployments require authorization from the environment owner.
 - Never fabricate probabilities, strategic strength, convergence, or benchmarks.

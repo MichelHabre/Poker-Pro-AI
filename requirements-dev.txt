@@ -9,3 +9,4 @@ Pygments==2.21.0
 pytest==8.4.2
 setuptools==80.9.0
 typing_extensions==4.16.0
+pokerkit==0.7.8
