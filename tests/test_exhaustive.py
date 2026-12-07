@@ -6,9 +6,10 @@ from math import comb
 from time import perf_counter
 
 import pytest
+from pokerkit import StandardHighHand
 
 from poker_pro_ai.adapters.pokerkit_evaluator import PokerKitEvaluator
-from poker_pro_ai.core.cards import standard_cards
+from poker_pro_ai.core.cards import standard_cards, serialize_cards
 from tests.reference.high_poker import five
 
 EXPECTED = {8:40, 7:624, 6:3744, 5:5108, 4:10200, 3:54912,
@@ -36,17 +37,24 @@ def test_distribution_derivation() -> None:
 def test_exhaustive_five_card_distribution() -> None:
     evaluator = PokerKitEvaluator()
     counts = Counter()
-    distinct = set()
+    distinct = {}
     start = perf_counter()
     for i, cards in enumerate(combinations(standard_cards(),5),1):
         value = evaluator.evaluate(cards).value
         key = (int(value.category), value.kickers)
         assert key == five(cards), cards
         counts[int(value.category)] += 1
-        distinct.add(key)
+        if key not in distinct:
+            distinct[key] = cards
         if i % 500000 == 0:
             print(f'Validated {i:,} hands in {perf_counter()-start:.2f}s', flush=True)
     assert counts == EXPECTED
     assert sum(counts.values()) == 2598960
     assert len(distinct) == 7462
+    # Distribution equality alone cannot prove ordering. Verify that every distinct
+    # independently established rank key has the same total order in PokerKit.
+    indices = [StandardHighHand(serialize_cards(distinct[key])).entry.index
+               for key in sorted(distinct)]
+    assert len(set(indices)) == 7462
+    assert indices == sorted(indices)
     print(f'Exhaustive counts={dict(sorted(counts.items()))}; distinct values={len(distinct)}; seconds={perf_counter()-start:.6f}',flush=True)
