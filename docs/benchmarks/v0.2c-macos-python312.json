@@ -1,0 +1,207 @@
+{
+  "environment": {
+    "platform": "macOS-15.7.3-arm64-arm-64bit",
+    "python": "3.12.16 (main, Oct 26 2026, 13:59:40) [Clang 23.1.3 ]",
+    "executable": "/Users/michelhabre/Documents/ChatGPT/Poker-Pro-AI/.venv/bin/python",
+    "machine": "arm64",
+    "cpu": "Apple M4 Max",
+    "hardware": "Mac16,6",
+    "physical_memory_bytes": "38654705664",
+    "pokerkit": "0.7.8",
+    "pytest": "8.4.2",
+    "mypy": "1.18.2"
+  },
+  "source_base_revision": "4a13199058b9343bc584ac22ca535a51c7e6c0a8",
+  "dirty_at_measurement": "?? docs/benchmarks/v0.2c-macos-python312.json\n?? scripts/benchmark_decision_math.py",
+  "source_sha256": {
+    "src/poker_pro_ai/__init__.py": "e935b035033d2701654b7f35da2cd5ec9ac8383022e74b48a13c6294df26e1c0",
+    "src/poker_pro_ai/adapters/__init__.py": "0a670b3cdf23ccb7d6c386ebe42ba3e3f45de872a1b242240053fe81dd37af39",
+    "src/poker_pro_ai/adapters/pokerkit_evaluator.py": "39cf40a68816a0f2f7a9c160d0afb2e46cf1d9a0914e08420fb46e5a9de13217",
+    "src/poker_pro_ai/api/__init__.py": "eef458c68b3f325110d8192253a5d512a7cb68012598d5a14550675062974e81",
+    "src/poker_pro_ai/core/__init__.py": "9fa3eb5badd2fcae42cbe58aa678c0c5a24c2eb7a5533c99fadb41af54b19cbe",
+    "src/poker_pro_ai/core/cards.py": "2866496edb8f7e9d713f40f172ae0554851fd1f434141722a5f7b72eee72eaeb",
+    "src/poker_pro_ai/core/decision_math.py": "f8f4bec84472af6adcb5a6608f3179a5cf227b05e261fa046663437e227f9dae",
+    "src/poker_pro_ai/core/deck.py": "e3ee969f12ae574a3a94847d65da0b65a161eefb4722e5daba64991c7d993e9d",
+    "src/poker_pro_ai/core/equity.py": "ccdeef4faa2d7a8dca5f2334ef6e4dfaf6fc3ba6351284bfd6630586bf3255a0",
+    "src/poker_pro_ai/core/equity_value.py": "39cf087fe2011b3a4289e5eb65ba55ee6b550ff7fe0a2fc88468b29d428eb803",
+    "src/poker_pro_ai/core/evaluation.py": "9e0757b19429f46540acf2fb73c8c80d2402420208d3c2eb777e344477fb064a",
+    "src/poker_pro_ai/core/expected_value.py": "c24c2d3c13c3e214ace1dec866e7a3c0d9e5b57b1fbf558db67e99ba4ee8fed5",
+    "src/poker_pro_ai/core/probability.py": "b989931ec6ec655840e74aa88e20026c8bdd553f4f80f01669849aa3aaf0b442",
+    "src/poker_pro_ai/core/ranges.py": "b5629f371d726cbb963a7d14a920b1803b6506b4958a8845b172de71245e2b06",
+    "src/poker_pro_ai/interfaces/__init__.py": "f171b606cb77b05d3e4d0118f4dd280ff1f167312d16e22eb89232b0e3eb8323",
+    "src/poker_pro_ai/training/__init__.py": "4337e23424c18ef33a8380c5227bb45f32b122a4ea216483436b5350381dab23",
+    "scripts/benchmark_decision_math.py": "26ac76829d6e5fc3081239fe0e1af22b94791d6dbf5d4fa79a18a93eaf91531b"
+  },
+  "methodology": "5 default batches after 100 warmup calls each; median batch mean, not latency percentiles. Empty harness not subtracted. Preconstructed probabilities, scenarios and model for integration; call/bet rows include model creation; distribution rows include validation/construction. Sensitivity has 101 preconstructed input fractions per operation. Separate tracemalloc (no RSS) and cProfile runs. No concurrent CPU-heavy validation.",
+  "precomputation_excluded_from_ev": {
+    "exact_equity": "5/12",
+    "exact_outcomes": 3,
+    "exact_seconds": 0.0007279590354301035,
+    "estimated_equity": "827/2000",
+    "samples": 1000,
+    "seed": 20261207,
+    "estimated_seconds": 0.2140720000024885
+  },
+  "workloads": {
+    "empty_harness": {
+      "operations_per_batch": 10000,
+      "repeats": 5,
+      "warmup_operations": 100,
+      "batch_seconds": [
+        0.00014887499855831265,
+        0.00015695899492129683,
+        0.00015474995598196983,
+        0.00014837499475106597,
+        0.0001657500397413969
+      ],
+      "median_batch_seconds": 0.00015474995598196983,
+      "median_batch_mean_microseconds": 0.015474995598196985,
+      "operations_per_second": 64620373.792966485,
+      "separate_memory_operations": 1000,
+      "peak_traced_python_bytes": 120
+    },
+    "discrete_mean": {
+      "operations_per_batch": 10000,
+      "repeats": 5,
+      "warmup_operations": 100,
+      "batch_seconds": [
+        0.0380168340052478,
+        0.03736641601426527,
+        0.03755400003865361,
+        0.037963040987960994,
+        0.03783887502504513
+      ],
+      "median_batch_seconds": 0.03783887502504513,
+      "median_batch_mean_microseconds": 3.7838875025045127,
+      "operations_per_second": 264278.47004915215,
+      "separate_memory_operations": 1000,
+      "peak_traced_python_bytes": 952
+    },
+    "discrete_variance": {
+      "operations_per_batch": 10000,
+      "repeats": 5,
+      "warmup_operations": 100,
+      "batch_seconds": [
+        0.06259924999903888,
+        0.06203270796686411,
+        0.06212345900712535,
+        0.06295449996832758,
+        0.06311604101210833
+      ],
+      "median_batch_seconds": 0.06259924999903888,
+      "median_batch_mean_microseconds": 6.2599249999038875,
+      "operations_per_second": 159746.32284178384,
+      "separate_memory_operations": 1000,
+      "peak_traced_python_bytes": 1152
+    },
+    "pot_odds_and_threshold": {
+      "operations_per_batch": 10000,
+      "repeats": 5,
+      "warmup_operations": 100,
+      "batch_seconds": [
+        0.00846933398861438,
+        0.008451082976534963,
+        0.008467040956020355,
+        0.008491458022035658,
+        0.007931125001050532
+      ],
+      "median_batch_seconds": 0.008467040956020355,
+      "median_batch_mean_microseconds": 0.8467040956020355,
+      "operations_per_second": 1181050.1510435778,
+      "separate_memory_operations": 1000,
+      "peak_traced_python_bytes": 216
+    },
+    "terminal_call": {
+      "operations_per_batch": 10000,
+      "repeats": 5,
+      "warmup_operations": 100,
+      "batch_seconds": [
+        0.023925041954498738,
+        0.024593584006652236,
+        0.024839832971338183,
+        0.02484908397309482,
+        0.024796375015284866
+      ],
+      "median_batch_seconds": 0.024796375015284866,
+      "median_batch_mean_microseconds": 2.4796375015284866,
+      "operations_per_second": 403284.75407537783,
+      "separate_memory_operations": 1000,
+      "peak_traced_python_bytes": 776
+    },
+    "hypothetical_bet": {
+      "operations_per_batch": 10000,
+      "repeats": 5,
+      "warmup_operations": 100,
+      "batch_seconds": [
+        0.07179916702443734,
+        0.07195266598137096,
+        0.07116587500786409,
+        0.07078854204155505,
+        0.07291183300549164
+      ],
+      "median_batch_seconds": 0.07179916702443734,
+      "median_batch_mean_microseconds": 7.179916702443734,
+      "operations_per_second": 139277.3818197143,
+      "separate_memory_operations": 1000,
+      "peak_traced_python_bytes": 968
+    },
+    "sensitivity_101_points": {
+      "operations_per_batch": 100,
+      "repeats": 5,
+      "warmup_operations": 100,
+      "batch_seconds": [
+        0.017982999968808144,
+        0.018310415965970606,
+        0.018396792002022266,
+        0.018247625033836812,
+        0.018405415990855545
+      ],
+      "median_batch_seconds": 0.018310415965970606,
+      "median_batch_mean_microseconds": 183.10415965970606,
+      "operations_per_second": 5461.372378751373,
+      "separate_memory_operations": 100,
+      "peak_traced_python_bytes": 16944
+    },
+    "integrate_precomputed_exact": {
+      "operations_per_batch": 10000,
+      "repeats": 5,
+      "warmup_operations": 100,
+      "batch_seconds": [
+        0.08922033396083862,
+        0.08918529201764613,
+        0.08823279204079881,
+        0.08657475002110004,
+        0.09003024996491149
+      ],
+      "median_batch_seconds": 0.08918529201764613,
+      "median_batch_mean_microseconds": 8.918529201764613,
+      "operations_per_second": 112126.11153441542,
+      "separate_memory_operations": 1000,
+      "peak_traced_python_bytes": 1104
+    },
+    "integrate_precomputed_estimated": {
+      "operations_per_batch": 10000,
+      "repeats": 5,
+      "warmup_operations": 100,
+      "batch_seconds": [
+        0.13779758400050923,
+        0.13613104197429493,
+        0.13409225002396852,
+        0.1369337499490939,
+        0.13553937495453283
+      ],
+      "median_batch_seconds": 0.13613104197429493,
+      "median_batch_mean_microseconds": 13.613104197429493,
+      "operations_per_second": 73458.63114665837,
+      "separate_memory_operations": 1000,
+      "peak_traced_python_bytes": 1128
+    }
+  },
+  "separate_estimated_integration_profile_1000_operations": "         423001 function calls in 0.058 seconds\n\n   Ordered by: cumulative time\n   List reduced from 44 to 15 due to restriction <15>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n     1000    0.002    0.000    0.059    0.000 /Users/michelhabre/Documents/ChatGPT/Poker-Pro-AI/src/poker_pro_ai/core/equity_value.py:107(value_equity)\n     1000    0.004    0.000    0.046    0.000 /Users/michelhabre/Documents/ChatGPT/Poker-Pro-AI/src/poker_pro_ai/core/equity_value.py:72(_validate_source)\n     8000    0.002    0.000    0.024    0.000 /Users/michelhabre/Documents/ChatGPT/Poker-Pro-AI/src/poker_pro_ai/core/expected_value.py:25(probability)\n     8000    0.003    0.000    0.017    0.000 /Users/michelhabre/Documents/ChatGPT/Poker-Pro-AI/src/poker_pro_ai/core/ranges.py:23(rational_weight)\n    95000    0.007    0.000    0.012    0.000 {built-in method builtins.isinstance}\n    18000    0.004    0.000    0.010    0.000 /Users/michelhabre/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py:933(_richcmp)\n     9000    0.002    0.000    0.010    0.000 /Users/michelhabre/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py:613(forward)\n     4000    0.000    0.000    0.009    0.000 /Users/michelhabre/Documents/ChatGPT/Poker-Pro-AI/src/poker_pro_ai/core/equity_value.py:78(<genexpr>)\n    13000    0.005    0.000    0.008    0.000 /Users/michelhabre/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py:186(__new__)\n     2000    0.001    0.000    0.006    0.000 {built-in method builtins.sum}\n     3000    0.000    0.000    0.006    0.000 /Users/michelhabre/Documents/ChatGPT/Poker-Pro-AI/src/poker_pro_ai/core/equity_value.py:80(<genexpr>)\n     1000    0.000    0.000    0.005    0.000 /Users/michelhabre/Documents/ChatGPT/Poker-Pro-AI/src/poker_pro_ai/core/expected_value.py:116(at)\n     8000    0.001    0.000    0.005    0.000 /Users/michelhabre/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py:955(__lt__)\n     8000    0.003    0.000    0.005    0.000 /Users/michelhabre/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py:710(_add)\n     8000    0.001    0.000    0.005    0.000 /Users/michelhabre/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py:959(__gt__)\n\n\n",
+  "limitations": [
+    "No professional strategy, full decision latency or large-scale throughput claim",
+    "Precomputed equity integration timing excludes all evaluator/equity computation",
+    "Historical V0.2B profile: approximately 95% of engine time in evaluation; algorithms unchanged",
+    "Traced memory covers discarded small EV results, not RSS/equity-engine memory or retained grids"
+  ]
+}
