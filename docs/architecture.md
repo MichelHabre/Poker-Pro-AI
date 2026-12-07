@@ -91,3 +91,20 @@ sampling correctness, and [V0.2B validation](validation-v0.2b.md) for measured r
 The approved sequence is V0.2B probability/equity, V0.2C expected value/pot odds,
 then V0.3 simulator and typed game-state contracts. Equity before simulation is
 possible because final board/holdings comparison does not depend on betting history.
+
+## V0.2C expected-value boundary
+
+`core.expected_value` owns exact discrete integer-chip outcome distributions and
+rational affine probability models. `core.decision_math` defines explicit terminal
+call/bet/check assumptions and two-player metrics; no betting legality or strategy.
+`core.equity_value` consumes precomputed EquityResult through a source-preserving
+view, without invoking an evaluator. Fractional shares, exact versus sampled method,
+incomplete status and fixed-coefficient sampling uncertainty remain explicit.
+
+The decision reference starts now; prior contributions are sunk. Caller-supplied
+conditional called equity and response probabilities are separate from check equity
+and behavioral inference. Common-pot valuation does not model unequal-contribution
+side pots. See [ADR 0003](decisions/0003-decision-mathematics.md) and the
+[V0.2C validation report](validation-v0.2c.md). Implementation/PR publication is
+authorized; merging/release and V0.3 require separate approval. No previous evaluator,
+probability, range or equity implementation is changed.

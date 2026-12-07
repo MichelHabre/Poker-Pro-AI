@@ -4,6 +4,37 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.2C (intended v0.2.0-alpha.3 / 0.2.0a3)
+
+Authorized through implementation, validation, critical review, feature push, PR
+and remote CI only. Stop before merge/tag/release or V0.3. Package version remains
+0.2.0a2; the validated V0.2B release and all historical tags remain unchanged.
+
+- Exact discrete net-chip expectations and population variance, approximate standard
+  deviation, strict probability conservation without silent normalization.
+- Current-decision reference with sunk committed chips; explicit current/resulting
+  pot, additional call cost, pot odds, break-even equity, terminal call/fold/check.
+- Explicit heads-up terminal fold/call bet models with conditional called equity,
+  response conservation and comparison to a separately supplied reference.
+- Pairwise stack/SPR/bet/BB metrics; exact affine sensitivity, interval images and
+  feasible/infeasible/nonunique indifference boundaries; no action optimization.
+- Existing EquityResult integration using fractional shares, preserving provenance,
+  incomplete-result rejection by default, affine sampling variance/SE/intervals.
+  Behavioral/range-model uncertainty is separate and unestimated.
+- Independent ticket/cashflow reference, boundary checks, multiway tie integration,
+  unit scaling, invalid-input and uncertainty regressions; **297 normal tests**
+  plus retained exhaustive five-card validation. No prior tests removed.
+- [Validation and review](docs/validation-v0.2c.md), [ADR 0003](docs/decisions/0003-decision-mathematics.md)
+  and [raw benchmark artifact](docs/benchmarks/v0.2c-macos-python312.json) preserve
+  formulas, hardware/software, five-batch timings and separate traced memory.
+  Measured M4 Max/Python 3.12.16 terminal call 2.48 µs, hypothetical bet 7.18 µs,
+  precomputed exact/estimated integration 8.92/13.61 µs (median batch means).
+- Review hardened new source metadata checks for moment/count and fractional tie
+  consistency, with regression tests. Released evaluator/equity code is unchanged.
+- Historical approximately 95% evaluator profiling bottleneck remains; full decision
+  latency is unestablished. No strategies, simulator, optimization, dependencies or
+  paid services added. Total paid-service expenditure: **$0**.
+
 ## v0.2.0-alpha.2 — V0.2B (prerelease, 2026-12-07)
 
 Final approval granted after mathematical validation, targeted review and remote
