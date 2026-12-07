@@ -1,11 +1,13 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Work only within the approved milestone. V0.2B is completed as the
-  v0.2.0-alpha.2 prerelease (Python 0.2.0a2). Its final approval authorizes
-  history-preserving merge, release preparation and publication only. Obtain
-  explicit approval before V0.2C or any later milestone.
-- No website, neural network, or large-scale training in V0.2B.
+- Work only within the approved milestone. V0.2B is released as v0.2.0-alpha.2.
+  V0.2C authorizes expected-value mathematics, pot odds, explicit terminal models,
+  stack metrics, equity integration, sensitivity analysis, validation, benchmarks,
+  critical review and feature-branch/PR publication. Stop before merge/tag/release.
+  Intended release after final approval: v0.2.0-alpha.3 / Python 0.2.0a3.
+- V0.3, full betting/payout simulation, strategy selection/optimization, behavioral
+  prediction, training, neural networks, websites and APIs remain unauthorized.
 - Use free local tools; justify every new dependency. No paid services.
 - Interactive deployments require authorization from the environment owner.
 - Never fabricate probabilities, strategic strength, convergence, or benchmarks.
@@ -59,10 +61,17 @@
 - Never merge, create/publish a version tag or release, or advance to the next
   milestone without the applicable explicit approval. PR publication alone does
   not authorize these later actions. See docs/github-workflow.md.
-- V0.2B final approval authorizes PR #3 merge and a separately validated release-
-  preparation PR, then an annotated v0.2.0-alpha.2 tag and GitHub prerelease at
-  validated main. Verify merged-main and tag CI. Preserve all four implementation
-  commits, reports and raw artifacts. V0.2C remains unapproved.
+- Preserve V0.2B release e24894f, all earlier tags, reports and benchmark artifacts.
+  V0.2C final-head PR CI must pass Python 3.11–3.13 and the retained exhaustive
+  test before review. Publication does not authorize merging or a release tag.
+- V0.2C net chip changes use the current decision point; previously committed
+  chips are sunk. Chip inputs are integers; rational EVs may be fractional.
+  Reject malformed probability mass instead of normalizing it. Terminal call/bet
+  models require explicit assumptions; called equity is conditional on calling,
+  check-to-showdown EV is not assumed zero, and no responses are inferred.
+- Preserve fractional pot shares, source method/completion/assumptions and affine
+  sampling uncertainty. Reject incomplete equity by default; do not treat common-
+  pot equity as unequal-contribution/side-pot payouts or behavioral certainty.
 - Record future optimization candidates without implementing them during release
   preparation. See docs/future-optimizations.md; preserve validated mathematics.
 - Equity is expected fractional share of one common pot, excluding rake and side
