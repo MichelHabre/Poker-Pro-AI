@@ -2,15 +2,16 @@
 
 V0.1 and V0.2A are released; V0.2A is the v0.2.0-alpha.1 prerelease for cards,
 decks and hand evaluation.
-V0.2B and every later milestone require explicit approval;
+V0.2B probability and equity is authorized; V0.2C and later milestones require approval;
 there are no delivery dates or promised strength levels.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
 | V0.1 | Repository, package boundaries, tooling, research and dependency review | Installed-package architecture tests and strict typing pass; limitations recorded |
 | V0.2A | Standard cards/decks and five/seven-card hand evaluation behind a library-neutral port | Exhaustive five-card distribution and independent ranking checks, sampled seven-card reference checks, reproducibility and measured benchmarks; completed formal review, exact validation and remote CI; approved prerelease v0.2.0-alpha.1 |
-| V0.2B (proposed) | Specify NLHE scope, typed observations/actions, simulator adapter trial | Independently checked betting/payout fixtures, deterministic replay, no hidden-card leakage; separately decide simulator adoption |
-| V0.3 | Exact combinatorics on small cases and bounded Monte Carlo equity | Enumeration references, ties/multiway handling, confidence intervals, reproducible seeds |
+| V0.2B | Probability and showdown equity, exact/Monte Carlo, weighted static ranges | Exact mathematical fixtures, independent enumeration, conditioned joint sampling, uncertainty/calibration, resource caps and measured performance; PR and final approval required |
+| V0.2C (proposed) | Expected value and pot odds | Independently derived formulas, explicit assumptions and validation; no work authorized yet |
+| V0.3 (proposed) | Simulator and typed game-state/action contracts | Independently checked betting/payout fixtures, deterministic replay, hidden-information isolation and simulator adoption decision |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
 | V0.5 | Bounded NLHE abstraction and local self-play experiments | Documented abstraction error, resource limits, held-out evaluation; no claim of full-game equilibrium |
 | V0.6 | Offline hand-analysis API and authorized training client | Versioned serialization, validation, integration tests and authorization constraints |
@@ -31,7 +32,10 @@ final approval and implementation PR #1 merged as `6d62be2`. The approved prerel
 is v0.2.0-alpha.1 (package version 0.2.0a1). See the
 [release notes](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.1)
 for validation, final release commit and CI evidence. V0.1's tag is immutable.
-No V0.2B work is authorized.
+V0.2B is now authorized independently of the full betting simulator: a showdown
+scenario needs only card exclusion, static ranges, uniform board runouts and the
+existing HandEvaluator port. It does not need betting state, legal actions or payouts.
+No V0.2C work is authorized.
 
 Every milestone/submilestone follows the permanent [GitHub workflow](github-workflow.md):
 dedicated feature branch, incremental commits, reviewed PR, passing final-head CI,
