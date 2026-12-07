@@ -4,6 +4,34 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.2B (intended v0.2.0-alpha.2 / 0.2.0a2)
+
+Authorized through implementation, validation, review, feature-branch publication
+and remote CI; not approved for merge/tag/release. V0.2C is not started. The released
+package version remains 0.2.0a1. No strategic recommendations or action EV added.
+
+- Exact combinatorics, hypergeometric/physical-outs probabilities and budgeted
+  without-replacement board-runout enumeration; draw completion is not equity.
+- Immutable normalized weighted physical ranges and mandatory per-class versus
+  per-combination expansion semantics; blockers, finite rational/decimal weights
+  and empty/invalid support rejection.
+- Injected-evaluator exact common-pot equity, hero win/tie/loss and every player's
+  fractional shares, for preflop/flop/turn/river, known/unknown/weighted opponents,
+  dead cards and feasible multiway scenarios. Explicit exact outcome/node budgets.
+- Private seeded/injected RNG Monte Carlo with correct jointly conditioned priors,
+  independent rejection or bounded joint-weight sampling, attempt caps and explicit
+  incomplete-result exceptions. No biased sequential renormalization.
+- Fractional-share variance, SE, approximate normal CI and distribution-free
+  Hoeffding interval; explicit n=1 and zero-observed-variance handling.
+- Independent small-state showdown oracle, exact fixtures, conservation/symmetry,
+  blocker/collision, global RNG isolation and deterministic accuracy checks.
+- Local measured 1k/10k/100k workloads, separate cold/memory/profile runs, and
+  20-seed calibration at 100/1k/10k samples. Existing V0.2A exhaustive validation
+  remains enabled. See [V0.2B report](docs/validation-v0.2b.md).
+- Roadmap reconciled: V0.2B probability/equity, V0.2C expected value/pot odds,
+  V0.3 simulator/typed game-state contracts. Equity needs terminal cards and an
+  evaluator, not betting-state simulation. No new dependencies or paid services.
+
 ## v0.2.0-alpha.1 — V0.2A (prerelease, 2026-12-07)
 
 Final approval granted after formal review and passing remote CI. Implementation

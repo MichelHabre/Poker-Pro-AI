@@ -17,6 +17,7 @@ jobs:
       - run: python -m pip install --no-build-isolation --no-deps -e .
       - run: python -m pytest
       - run: python -m mypy
+      - run: python -m mypy scripts/benchmark_equity.py scripts/calibrate_equity.py
       - name: Exhaustive five-card validation
         if: matrix.python-version == '3.12'
         run: python -m pytest -m slow -s
