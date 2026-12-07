@@ -1,0 +1,68 @@
+# Changelog
+
+Record every major milestone and development submilestone here. A proposed version
+is not a published release. Published tags are immutable; preserve incremental
+commits and merge history. See [GitHub workflow](docs/github-workflow.md).
+
+## Unreleased — V0.2A (intended v0.2.0-alpha.1 prerelease)
+
+Implemented and provisionally approved; formal review/PR publication and remote CI
+are the current gate. Final merge, tag and release require owner approval. No
+strategic intelligence is implemented. V0.2B remains unapproved.
+
+### Added
+
+- Immutable 52-card integer representation, strict rank/suit parsing and
+  serialization, duplicate rejection, 1,326 starting combinations and 169 classes.
+- Finite simulation decks with known-card exclusion, atomic removal/draw failure,
+  private seeded randomness and injected RNG support.
+- Library-neutral hand-evaluation protocol and comparison values; optional pinned
+  PokerKit 0.7.8 adapter for five/seven-card high-poker evaluation and best-five
+  selection. MIT notice retained; no mandatory core dependency added.
+- Independent test-only rank classifier, exact combinatorial derivations and slow
+  exhaustive validation of 2,598,960 five-card hands, all nine category counts and
+  7,462 distinct comparison values. Review additionally checks total backend order.
+- 10,000 sampled seven-card reference checks, 10,000 suit relabelings, kicker/tie
+  fixtures, deck invariants and input validation. The review adds automated
+  core imports without optional dependencies: **107 normal tests + 1 slow test**.
+- CI matrix for Python 3.11/3.12/3.13, with exhaustive validation on 3.12.
+- Permanent PR/CI/history-preserving merge, annotated-tag and GitHub-release policy.
+
+### Validation and performance
+
+Initial implementation: 106 normal tests passed on macOS Python 3.11.18, 3.12.16,
+and 3.13.18, strict mypy passed, and all five-card hands matched the independent
+full-key reference. Final review count is 107 normal tests plus one slow test;
+remote check results are linked from the review PR before final approval.
+
+Historical warm microbenchmarks on macOS 15.7.3 arm64, CPython 3.12.16, five batches
+of 2,000 operations: PP five-card evaluation **6.37 µs/hand**, seven-card evaluation
+**96.27 µs/hand**, fresh seeded deck plus draw seven **18.61 µs/op** (median batch
+means). Production code is unchanged during review. See [validation and raw data](docs/validation-v0.2a.md)
+and [critical review](docs/review-v0.2a.md).
+
+### Limitations
+
+Seven-card validation is sampled, not exhaustive. The reference shares PP card
+values and best-of-21 enumeration, but does not call PokerKit or production ranking
+logic. Six-card evaluation, equity/EV, payouts, betting, strategic recommendations,
+CFR, neural models, training and interfaces are absent. No memory, cold-start,
+concurrency or large-scale training performance claim is made. Current result
+records are trusted evaluator outputs, not untrusted-input validators.
+
+## v0.1.0 — V0.1 architectural foundation (published 2026-12-07)
+
+- Initialized the src-layout package, layer boundaries, strict typing, pytest,
+  pinned development requirements and GitHub Actions.
+- Added architecture/coding instructions, objectives, roadmap, PokerKit evaluation
+  and research organization; enhanced the README and conceptual Mermaid diagram.
+- Local foundation: **11 tests passed** on macOS Python 3.12.16; typing and
+  dependency checks passed. Published CI passed on Linux Python 3.11 and 3.13.
+- Preserved local commits `d4306df`, `71c769a` and earlier GitHub history through
+  merge commit `baad57b`. Published annotated tag `v0.1.0` targets `71c769a`.
+- No game rules, evaluation engine, strategy, neural network, website or training
+  were implemented in this milestone. No strategic benchmarks existed.
+
+[Release tag](https://github.com/MichelHabre/Poker-Pro-AI/tree/v0.1.0) ·
+[main CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47890125950) ·
+[tag CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47890126932)

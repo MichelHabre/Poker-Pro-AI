@@ -1,0 +1,70 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 13:59:40) [Clang 23.1.3 ]",
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "pokerkit": "0.7.8",
+  "seed": 20261207,
+  "hands_per_batch": 2000,
+  "repeats": 5,
+  "warmup_batches": 1,
+  "base_revision": "baad57b32bc850ace8d99ee8354f1bb5a6c8f699",
+  "source_sha256": "1fb51229e2f7b04ad504dd4f24ca966a51f683f19fbe1c8d3197b2853098f36b",
+  "input_sha256": "0d79f46acbc9c7e8485cf001e14b16ac72e98a30c7ebe8d1f15ee336c4e06b54",
+  "results": {
+    "pp_five": {
+      "batch_seconds": [
+        0.01274083403404802,
+        0.012232957989908755,
+        0.012641125009395182,
+        0.012752708978950977,
+        0.012750249996315688
+      ],
+      "median_microseconds_per_operation": 6.37041701702401,
+      "median_operations_per_second": 156975.5947417015
+    },
+    "pp_seven": {
+      "batch_seconds": [
+        0.19063862500479445,
+        0.1905305830296129,
+        0.19489591696765274,
+        0.19315295800333843,
+        0.1925499169738032
+      ],
+      "median_microseconds_per_operation": 96.2749584869016,
+      "median_operations_per_second": 10386.91696902733
+    },
+    "pokerkit_five_preconverted": {
+      "batch_seconds": [
+        0.00265645794570446,
+        0.0026090420433320105,
+        0.0026273750117979944,
+        0.0026588329928927124,
+        0.0026419589994475245
+      ],
+      "median_microseconds_per_operation": 1.3209794997237623,
+      "median_operations_per_second": 757014.0189224101
+    },
+    "pokerkit_seven_preconverted": {
+      "batch_seconds": [
+        0.16061874997103587,
+        0.16168679198017344,
+        0.16113879199838266,
+        0.16034070804016665,
+        0.1621866659843363
+      ],
+      "median_microseconds_per_operation": 80.56939599919133,
+      "median_operations_per_second": 12411.660626201505
+    },
+    "fresh_deck_seeded_shuffle_draw_seven": {
+      "batch_seconds": [
+        0.036430499982088804,
+        0.037222541985102,
+        0.03743137500714511,
+        0.036705208010971546,
+        0.0374732919735834
+      ],
+      "median_microseconds_per_operation": 18.611270992551,
+      "median_operations_per_second": 53730.88170067705
+    }
+  }
+}

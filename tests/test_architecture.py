@@ -61,3 +61,23 @@ def test_installed_distribution() -> None:
 def test_layer_imports(layer: str) -> None:
     """All declared boundaries are importable from the package installation."""
     assert import_module(f"poker_pro_ai.{layer}").__doc__
+
+
+def test_core_imports_without_optional_dependencies() -> None:
+    """Exercise the core without site-packages, including PokerKit, on sys.path."""
+    import subprocess
+
+    code = f'''
+import sys
+from importlib.util import find_spec
+sys.path.insert(0, {str(PACKAGE.parent)!r})
+assert find_spec("pokerkit") is None
+from poker_pro_ai.core.cards import Card, starting_classes
+from poker_pro_ai.core.deck import Deck
+from poker_pro_ai.core.evaluation import HandEvaluator
+assert Card.parse("As").code == 51
+assert len(starting_classes()) == 169
+assert len(Deck(seed=17)) == 52
+'''
+    subprocess.run([sys.executable, '-I', '-S', '-c', code], check=True,
+                   capture_output=True, text=True)
