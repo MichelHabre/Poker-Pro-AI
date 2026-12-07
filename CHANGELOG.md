@@ -4,11 +4,18 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — V0.2C (intended v0.2.0-alpha.3 / 0.2.0a3)
+## v0.2.0-alpha.3 — V0.2C (prerelease, 2026-12-07)
 
-Authorized through implementation, validation, critical review, feature push, PR
-and remote CI only. Stop before merge/tag/release or V0.3. Package version remains
-0.2.0a2; the validated V0.2B release and all historical tags remain unchanged.
+Final technical approval granted after review and successful remote CI at
+`390f046ee94a0979aa665b9b0ad4dd0cf09729db`.
+[PR #5](https://github.com/MichelHabre/Poker-Pro-AI/pull/5) merged as
+`d14975477847814d04dd7caf29b41149d22c665f`, preserving all five implementation
+commits. A separate validated release-preparation PR aligns package **0.2.0a3**
+and documentation; the annotated alpha.3 tag targets final validated main.
+[Release notes and final CI evidence](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.3).
+V0.2A/B/C complete the initial mathematical foundation in separate prereleases.
+The [consolidated v0.2.0 checklist](docs/release-v0.2.0-checklist.md) is proposed only;
+v0.2.0 publication and V0.3 require separate approval. Earlier releases are unchanged.
 
 - Exact discrete net-chip expectations and population variance, approximate standard
   deviation, strict probability conservation without silent normalization.
@@ -34,6 +41,12 @@ and remote CI only. Stop before merge/tag/release or V0.3. Package version remai
 - Historical approximately 95% evaluator profiling bottleneck remains; full decision
   latency is unestablished. No strategies, simulator, optimization, dependencies or
   paid services added. Total paid-service expenditure: **$0**.
+
+Release limitations remain explicit: assumption-dependent terminal mathematics, no
+complete betting simulator or unequal-contribution/side-pot payout model, no learned
+behavior and unmeasured behavioral uncertainty, approximate float uncertainty
+reports. Integration benchmarks **exclude equity computation**. Existing nonblocking
+Node.js action deprecation warnings remain; no optimization was implemented.
 
 ## v0.2.0-alpha.2 — V0.2B (prerelease, 2026-12-07)
 

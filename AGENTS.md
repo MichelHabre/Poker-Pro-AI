@@ -1,11 +1,13 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Work only within the approved milestone. V0.2B is released as v0.2.0-alpha.2.
-  V0.2C authorizes expected-value mathematics, pot odds, explicit terminal models,
-  stack metrics, equity integration, sensitivity analysis, validation, benchmarks,
-  critical review and feature-branch/PR publication. Stop before merge/tag/release.
-  Intended release after final approval: v0.2.0-alpha.3 / Python 0.2.0a3.
+- Work only within the approved milestone. V0.2A, V0.2B and V0.2C complete the
+  initial mathematical foundation in separate prereleases alpha.1, alpha.2 and
+  alpha.3. V0.2C final approval authorizes history-preserving PR #5 merge,
+  separately validated release preparation and publication of v0.2.0-alpha.3
+  (Python 0.2.0a3). No production optimizations belong to publication.
+- A consolidated v0.2.0 tag/release requires separate approval. The checklist in
+  docs/release-v0.2.0-checklist.md is a proposal, not publication authorization.
 - V0.3, full betting/payout simulation, strategy selection/optimization, behavioral
   prediction, training, neural networks, websites and APIs remain unauthorized.
 - Use free local tools; justify every new dependency. No paid services.
@@ -62,8 +64,9 @@
   milestone without the applicable explicit approval. PR publication alone does
   not authorize these later actions. See docs/github-workflow.md.
 - Preserve V0.2B release e24894f, all earlier tags, reports and benchmark artifacts.
-  V0.2C final-head PR CI must pass Python 3.11–3.13 and the retained exhaustive
-  test before review. Publication does not authorize merging or a release tag.
+  Approved V0.2C head 390f046 passed all six branch/PR checks; preserve all five
+  incremental commits. Require successful final-main CI before tagging, then
+  Python 3.11–3.13 tag CI before publishing the approved prerelease.
 - V0.2C net chip changes use the current decision point; previously committed
   chips are sunk. Chip inputs are integers; rational EVs may be fractional.
   Reject malformed probability mass instead of normalizing it. Terminal call/bet

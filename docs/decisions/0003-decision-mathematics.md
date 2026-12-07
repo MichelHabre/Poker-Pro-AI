@@ -1,5 +1,6 @@
 # ADR 0003 — Decision-point expected values, not a poker policy
 
+Historical pre-approval snapshot (superseded by the release follow-up below).
 Date: 2026-12-07. Status: V0.2C authorized implementation, pending final review.
 Intended prerelease after approval: v0.2.0-alpha.3 / Python 0.2.0a3. Current package
 metadata stays 0.2.0a2. No merge, tag, release or V0.3 is authorized.
@@ -131,3 +132,21 @@ from the cost of obtaining equity. Retain the historical approximately 95% evalu
 profiling bottleneck; no evaluator/equity optimization is implemented. Full decision
 latency, professional strategic strength, GTO convergence and trained AI capabilities
 remain unestablished. See the V0.2C validation report for measurements and review.
+
+## Release approval follow-up — 2026-12-07
+
+The earlier approval gates describe the preserved implementation/review snapshot.
+Final technical approval authorized [PR #5](https://github.com/MichelHabre/Poker-Pro-AI/pull/5)
+merge at d14975477847814d04dd7caf29b41149d22c665f, retaining all five commits.
+Approved head 390f046ee94a0979aa665b9b0ad4dd0cf09729db passed all six branch/PR
+checks. Release preparation changes metadata to 0.2.0a3, the installed-version
+assertion and documentation only; mathematical production/reference/measurement
+code and all raw benchmark artifacts remain unchanged.
+
+The [official v0.2.0-alpha.3 prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.3)
+retains release-preparation PR, final commit, merged-main/tag CI and validation
+links. V0.2A/B/C complete the initial mathematical foundation in separate preserved
+prereleases, without establishing strategic strength or full decision latency.
+Integration benchmarks exclude equity computation. A consolidated v0.2.0 release
+and V0.3 require separate approval; no optimization is included. Total paid-service
+expenditure: **$0**.
