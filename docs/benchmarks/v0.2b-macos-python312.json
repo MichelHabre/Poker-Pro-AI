@@ -1,0 +1,616 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 13:59:40) [Clang 23.1.3 ]",
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "hardware": {
+    "cpu": "Apple M4 Max",
+    "model": "Mac16,6",
+    "memory_bytes": 38654705664
+  },
+  "pokerkit": "0.7.8",
+  "seed": 20261207,
+  "base_revision": "312b8596635644612d68a54faac91814509f2269",
+  "source_sha256": "b99778fe7ffa141f6a08d39949f37101fe7d723f6d8bc45acc4444ec52e481d9",
+  "script_sha256": "8ae642ffe77e739f07b968c7219a942fa068e76fff41709cce2d653a761d93ba",
+  "counts": [
+    1000,
+    10000,
+    100000
+  ],
+  "repetitions": 1,
+  "warmup_samples": 100,
+  "workloads": [
+    {
+      "case": "exact_river_unknown",
+      "cold_process_seconds": 0.3453144999803044,
+      "cold_request": {
+        "seconds": 0.21256037498824298,
+        "outcomes_or_accepted": 990,
+        "requested": 1000,
+        "complete": true,
+        "attempts": 0,
+        "accepted_or_outcomes_per_second": 4657.500251656774,
+        "rejection_rate": null,
+        "equity_fraction": "31/36",
+        "equity": 0.8611111111111112,
+        "exact_reference_fraction": null,
+        "absolute_error": null,
+        "sample_variance": null,
+        "standard_error": null,
+        "normal_interval": null
+      },
+      "peak_traced_python_bytes_at_1000_or_exact": 550456,
+      "warm": [
+        {
+          "seconds": 0.21041112497914582,
+          "outcomes_or_accepted": 990,
+          "requested": 0,
+          "complete": true,
+          "attempts": 0,
+          "accepted_or_outcomes_per_second": 4705.07441133695,
+          "rejection_rate": null,
+          "equity_fraction": "31/36",
+          "equity": 0.8611111111111112,
+          "exact_reference_fraction": "31/36",
+          "absolute_error": 0.0,
+          "sample_variance": null,
+          "standard_error": null,
+          "normal_interval": null
+        }
+      ]
+    },
+    {
+      "case": "exact_turn_known",
+      "cold_process_seconds": 0.14123766700504348,
+      "cold_request": {
+        "seconds": 0.009334291971754283,
+        "outcomes_or_accepted": 44,
+        "requested": 1000,
+        "complete": true,
+        "attempts": 0,
+        "accepted_or_outcomes_per_second": 4713.801553791622,
+        "rejection_rate": null,
+        "equity_fraction": "21/22",
+        "equity": 0.9545454545454546,
+        "exact_reference_fraction": null,
+        "absolute_error": null,
+        "sample_variance": null,
+        "standard_error": null,
+        "normal_interval": null
+      },
+      "peak_traced_python_bytes_at_1000_or_exact": 7576,
+      "warm": [
+        {
+          "seconds": 0.009025832987390459,
+          "outcomes_or_accepted": 44,
+          "requested": 0,
+          "complete": true,
+          "attempts": 0,
+          "accepted_or_outcomes_per_second": 4874.896318319894,
+          "rejection_rate": null,
+          "equity_fraction": "21/22",
+          "equity": 0.9545454545454546,
+          "exact_reference_fraction": "21/22",
+          "absolute_error": 0.0,
+          "sample_variance": null,
+          "standard_error": null,
+          "normal_interval": null
+        }
+      ]
+    },
+    {
+      "case": "exact_flop_known",
+      "cold_process_seconds": 0.3346061250194907,
+      "cold_request": {
+        "seconds": 0.20404600002802908,
+        "outcomes_or_accepted": 990,
+        "requested": 1000,
+        "complete": true,
+        "attempts": 0,
+        "accepted_or_outcomes_per_second": 4851.847131842855,
+        "rejection_rate": null,
+        "equity_fraction": "907/990",
+        "equity": 0.9161616161616162,
+        "exact_reference_fraction": null,
+        "absolute_error": null,
+        "sample_variance": null,
+        "standard_error": null,
+        "normal_interval": null
+      },
+      "peak_traced_python_bytes_at_1000_or_exact": 7180,
+      "warm": [
+        {
+          "seconds": 0.2016905000200495,
+          "outcomes_or_accepted": 990,
+          "requested": 0,
+          "complete": true,
+          "attempts": 0,
+          "accepted_or_outcomes_per_second": 4908.5108118705975,
+          "rejection_rate": null,
+          "equity_fraction": "907/990",
+          "equity": 0.9161616161616162,
+          "exact_reference_fraction": "907/990",
+          "absolute_error": 0.0,
+          "sample_variance": null,
+          "standard_error": null,
+          "normal_interval": null
+        }
+      ]
+    },
+    {
+      "case": "heads_up_unknown_river",
+      "cold_process_seconds": 0.34744504099944606,
+      "cold_request": {
+        "seconds": 0.2158373750280589,
+        "outcomes_or_accepted": 1000,
+        "requested": 1000,
+        "complete": true,
+        "attempts": 1000,
+        "accepted_or_outcomes_per_second": 4633.117873445226,
+        "rejection_rate": 0.0,
+        "equity_fraction": "853/1000",
+        "equity": 0.853,
+        "exact_reference_fraction": null,
+        "absolute_error": null,
+        "sample_variance": 0.12551651651651652,
+        "standard_error": 0.011203415395160376,
+        "normal_interval": [
+          0.8310417093216441,
+          0.8749582906783558
+        ]
+      },
+      "peak_traced_python_bytes_at_1000_or_exact": 398208,
+      "warm": [
+        {
+          "seconds": 0.21424724999815226,
+          "outcomes_or_accepted": 1000,
+          "requested": 1000,
+          "complete": true,
+          "attempts": 1000,
+          "accepted_or_outcomes_per_second": 4667.504483761749,
+          "rejection_rate": 0.0,
+          "equity_fraction": "853/1000",
+          "equity": 0.853,
+          "exact_reference_fraction": "31/36",
+          "absolute_error": 0.00811111111111111,
+          "sample_variance": 0.12551651651651652,
+          "standard_error": 0.011203415395160376,
+          "normal_interval": [
+            0.8310417093216441,
+            0.8749582906783558
+          ]
+        },
+        {
+          "seconds": 2.1002108329557814,
+          "outcomes_or_accepted": 10000,
+          "requested": 10000,
+          "complete": true,
+          "attempts": 10000,
+          "accepted_or_outcomes_per_second": 4761.426730632687,
+          "rejection_rate": 0.0,
+          "equity_fraction": "3451/4000",
+          "equity": 0.86275,
+          "exact_reference_fraction": "31/36",
+          "absolute_error": 0.001638888888888889,
+          "sample_variance": 0.11824926242624262,
+          "standard_error": 0.0034387390483466844,
+          "normal_interval": [
+            0.8560101953130089,
+            0.8694898046869911
+          ]
+        },
+        {
+          "seconds": 20.973481875029393,
+          "outcomes_or_accepted": 100000,
+          "requested": 100000,
+          "complete": true,
+          "attempts": 100000,
+          "accepted_or_outcomes_per_second": 4767.925545021592,
+          "rejection_rate": 0.0,
+          "equity_fraction": "8617/10000",
+          "equity": 0.8617,
+          "exact_reference_fraction": "31/36",
+          "absolute_error": 0.0005888888888888889,
+          "sample_variance": 0.11892929929299292,
+          "standard_error": 0.0010905471071576548,
+          "normal_interval": [
+            0.8595625669465267,
+            0.8638374330534734
+          ]
+        }
+      ]
+    },
+    {
+      "case": "multiway_known_turn",
+      "cold_process_seconds": 0.45268716698046774,
+      "cold_request": {
+        "seconds": 0.3176174589898437,
+        "outcomes_or_accepted": 1000,
+        "requested": 1000,
+        "complete": true,
+        "attempts": 1000,
+        "accepted_or_outcomes_per_second": 3148.441534607128,
+        "rejection_rate": 0.0,
+        "equity_fraction": "911/1000",
+        "equity": 0.911,
+        "exact_reference_fraction": null,
+        "absolute_error": null,
+        "sample_variance": 0.08116016016016016,
+        "standard_error": 0.009008893392651518,
+        "normal_interval": [
+          0.8933428934098422,
+          0.9286571065901579
+        ]
+      },
+      "peak_traced_python_bytes_at_1000_or_exact": 10264,
+      "warm": [
+        {
+          "seconds": 0.31721404095878825,
+          "outcomes_or_accepted": 1000,
+          "requested": 1000,
+          "complete": true,
+          "attempts": 1000,
+          "accepted_or_outcomes_per_second": 3152.445575793153,
+          "rejection_rate": 0.0,
+          "equity_fraction": "911/1000",
+          "equity": 0.911,
+          "exact_reference_fraction": "19/21",
+          "absolute_error": 0.006238095238095238,
+          "sample_variance": 0.08116016016016016,
+          "standard_error": 0.009008893392651518,
+          "normal_interval": [
+            0.8933428934098422,
+            0.9286571065901579
+          ]
+        },
+        {
+          "seconds": 3.1501940420130268,
+          "outcomes_or_accepted": 10000,
+          "requested": 10000,
+          "complete": true,
+          "attempts": 10000,
+          "accepted_or_outcomes_per_second": 3174.4076290645994,
+          "rejection_rate": 0.0,
+          "equity_fraction": "1127/1250",
+          "equity": 0.9016,
+          "exact_reference_fraction": "19/21",
+          "absolute_error": 0.003161904761904762,
+          "sample_variance": 0.08872631263126313,
+          "standard_error": 0.0029786962354571025,
+          "normal_interval": [
+            0.895761862657619,
+            0.9074381373423809
+          ]
+        },
+        {
+          "seconds": 31.51973033300601,
+          "outcomes_or_accepted": 100000,
+          "requested": 100000,
+          "complete": true,
+          "attempts": 100000,
+          "accepted_or_outcomes_per_second": 3172.61597556514,
+          "rejection_rate": 0.0,
+          "equity_fraction": "90493/100000",
+          "equity": 0.90493,
+          "exact_reference_fraction": "19/21",
+          "absolute_error": 0.0001680952380952381,
+          "sample_variance": 0.08603255542555426,
+          "standard_error": 0.0009275373600322214,
+          "normal_interval": [
+            0.9031120601800215,
+            0.9067479398199785
+          ]
+        }
+      ]
+    },
+    {
+      "case": "weighted_river",
+      "cold_process_seconds": 0.3490987499826588,
+      "cold_request": {
+        "seconds": 0.21359704196220264,
+        "outcomes_or_accepted": 1000,
+        "requested": 1000,
+        "complete": true,
+        "attempts": 1000,
+        "accepted_or_outcomes_per_second": 4681.712774734757,
+        "rejection_rate": 0.0,
+        "equity_fraction": "827/2000",
+        "equity": 0.4135,
+        "exact_reference_fraction": null,
+        "absolute_error": null,
+        "sample_variance": 0.11238013013013012,
+        "standard_error": 0.010600949491914868,
+        "normal_interval": [
+          0.3927225207939187,
+          0.4342774792060813
+        ]
+      },
+      "peak_traced_python_bytes_at_1000_or_exact": 10200,
+      "warm": [
+        {
+          "seconds": 0.2125019590021111,
+          "outcomes_or_accepted": 1000,
+          "requested": 1000,
+          "complete": true,
+          "attempts": 1000,
+          "accepted_or_outcomes_per_second": 4705.838970595398,
+          "rejection_rate": 0.0,
+          "equity_fraction": "827/2000",
+          "equity": 0.4135,
+          "exact_reference_fraction": "5/12",
+          "absolute_error": 0.0031666666666666666,
+          "sample_variance": 0.11238013013013012,
+          "standard_error": 0.010600949491914868,
+          "normal_interval": [
+            0.3927225207939187,
+            0.4342774792060813
+          ]
+        },
+        {
+          "seconds": 2.1314825830049813,
+          "outcomes_or_accepted": 10000,
+          "requested": 10000,
+          "complete": true,
+          "attempts": 10000,
+          "accepted_or_outcomes_per_second": 4691.570121066587,
+          "rejection_rate": 0.0,
+          "equity_fraction": "264/625",
+          "equity": 0.4224,
+          "exact_reference_fraction": "5/12",
+          "absolute_error": 0.005733333333333333,
+          "sample_variance": 0.11874011401140114,
+          "standard_error": 0.003445868744038303,
+          "normal_interval": [
+            0.41564622136623264,
+            0.42915377863376736
+          ]
+        },
+        {
+          "seconds": 21.29618725000182,
+          "outcomes_or_accepted": 100000,
+          "requested": 100000,
+          "complete": true,
+          "attempts": 100000,
+          "accepted_or_outcomes_per_second": 4695.676217816475,
+          "rejection_rate": 0.0,
+          "equity_fraction": "41639/100000",
+          "equity": 0.41639,
+          "exact_reference_fraction": "5/12",
+          "absolute_error": 0.00027666666666666665,
+          "sample_variance": 0.11864055430554306,
+          "standard_error": 0.0010892224488392767,
+          "normal_interval": [
+            0.4142551632291225,
+            0.4185248367708775
+          ]
+        }
+      ]
+    },
+    {
+      "case": "narrow_overlap",
+      "cold_process_seconds": 0.4557721669552848,
+      "cold_request": {
+        "seconds": 0.31916124996496364,
+        "outcomes_or_accepted": 1000,
+        "requested": 1000,
+        "complete": true,
+        "attempts": 1626,
+        "accepted_or_outcomes_per_second": 3133.2124438971723,
+        "rejection_rate": 0.3849938499384994,
+        "equity_fraction": "599/1000",
+        "equity": 0.599,
+        "exact_reference_fraction": null,
+        "absolute_error": null,
+        "sample_variance": 0.24043943943943943,
+        "standard_error": 0.015506109745498367,
+        "normal_interval": [
+          0.5686085833584976,
+          0.6293914166415023
+        ]
+      },
+      "peak_traced_python_bytes_at_1000_or_exact": 10864,
+      "warm": [
+        {
+          "seconds": 0.3165339579572901,
+          "outcomes_or_accepted": 1000,
+          "requested": 1000,
+          "complete": true,
+          "attempts": 1626,
+          "accepted_or_outcomes_per_second": 3159.218702642103,
+          "rejection_rate": 0.3849938499384994,
+          "equity_fraction": "599/1000",
+          "equity": 0.599,
+          "exact_reference_fraction": "3/5",
+          "absolute_error": 0.001,
+          "sample_variance": 0.24043943943943943,
+          "standard_error": 0.015506109745498367,
+          "normal_interval": [
+            0.5686085833584976,
+            0.6293914166415023
+          ]
+        },
+        {
+          "seconds": 3.1723913329769857,
+          "outcomes_or_accepted": 10000,
+          "requested": 10000,
+          "complete": true,
+          "attempts": 15979,
+          "accepted_or_outcomes_per_second": 3152.1962300331834,
+          "rejection_rate": 0.37417860942487013,
+          "equity_fraction": "6033/10000",
+          "equity": 0.6033,
+          "exact_reference_fraction": "3/5",
+          "absolute_error": 0.0033,
+          "sample_variance": 0.23935304530453044,
+          "standard_error": 0.004892372076043792,
+          "normal_interval": [
+            0.5937111269319847,
+            0.6128888730680152
+          ]
+        },
+        {
+          "seconds": 31.79691554204328,
+          "outcomes_or_accepted": 100000,
+          "requested": 100000,
+          "complete": true,
+          "attempts": 159721,
+          "accepted_or_outcomes_per_second": 3144.959135038605,
+          "rejection_rate": 0.3739082525153236,
+          "equity_fraction": "60069/100000",
+          "equity": 0.60069,
+          "exact_reference_fraction": "3/5",
+          "absolute_error": 0.00069,
+          "sample_variance": 0.2398639225392254,
+          "standard_error": 0.0015487540880954128,
+          "normal_interval": [
+            0.5976544977664238,
+            0.6037255022335761
+          ]
+        }
+      ]
+    },
+    {
+      "case": "conflicting_rejection",
+      "cold_process_seconds": 0.14012262504547834,
+      "cold_request": {
+        "seconds": 0.002663541992660612,
+        "outcomes_or_accepted": 1,
+        "requested": 1000,
+        "complete": false,
+        "attempts": 2000,
+        "accepted_or_outcomes_per_second": 375.43992276280954,
+        "rejection_rate": 0.9995,
+        "equity_fraction": "0",
+        "equity": 0.0,
+        "exact_reference_fraction": null,
+        "absolute_error": null,
+        "sample_variance": null,
+        "standard_error": null,
+        "normal_interval": null
+      },
+      "peak_traced_python_bytes_at_1000_or_exact": 10756,
+      "warm": [
+        {
+          "seconds": 0.002614750002976507,
+          "outcomes_or_accepted": 1,
+          "requested": 1000,
+          "complete": false,
+          "attempts": 2000,
+          "accepted_or_outcomes_per_second": 382.445740075207,
+          "rejection_rate": 0.9995,
+          "equity_fraction": "0",
+          "equity": 0.0,
+          "exact_reference_fraction": "0",
+          "absolute_error": 0.0,
+          "sample_variance": null,
+          "standard_error": null,
+          "normal_interval": null
+        },
+        {
+          "seconds": 0.026410792022943497,
+          "outcomes_or_accepted": 17,
+          "requested": 10000,
+          "complete": false,
+          "attempts": 20000,
+          "accepted_or_outcomes_per_second": 643.6762663244562,
+          "rejection_rate": 0.99915,
+          "equity_fraction": "0",
+          "equity": 0.0,
+          "exact_reference_fraction": "0",
+          "absolute_error": 0.0,
+          "sample_variance": 0.0,
+          "standard_error": 0.0,
+          "normal_interval": null
+        },
+        {
+          "seconds": 0.26684995798859745,
+          "outcomes_or_accepted": 196,
+          "requested": 100000,
+          "complete": false,
+          "attempts": 200000,
+          "accepted_or_outcomes_per_second": 734.4951502985626,
+          "rejection_rate": 0.99902,
+          "equity_fraction": "0",
+          "equity": 0.0,
+          "exact_reference_fraction": "0",
+          "absolute_error": 0.0,
+          "sample_variance": 0.0,
+          "standard_error": 0.0,
+          "normal_interval": null
+        }
+      ]
+    },
+    {
+      "case": "conflicting_joint",
+      "cold_process_seconds": 0.4422154580242932,
+      "cold_request": {
+        "seconds": 0.3071859169867821,
+        "outcomes_or_accepted": 1000,
+        "requested": 1000,
+        "complete": true,
+        "attempts": 1000,
+        "accepted_or_outcomes_per_second": 3255.357569152589,
+        "rejection_rate": 0.0,
+        "equity_fraction": "0",
+        "equity": 0.0,
+        "exact_reference_fraction": null,
+        "absolute_error": null,
+        "sample_variance": 0.0,
+        "standard_error": 0.0,
+        "normal_interval": null
+      },
+      "peak_traced_python_bytes_at_1000_or_exact": 10152,
+      "warm": [
+        {
+          "seconds": 0.30479312501847744,
+          "outcomes_or_accepted": 1000,
+          "requested": 1000,
+          "complete": true,
+          "attempts": 1000,
+          "accepted_or_outcomes_per_second": 3280.913898367547,
+          "rejection_rate": 0.0,
+          "equity_fraction": "0",
+          "equity": 0.0,
+          "exact_reference_fraction": "0",
+          "absolute_error": 0.0,
+          "sample_variance": 0.0,
+          "standard_error": 0.0,
+          "normal_interval": null
+        },
+        {
+          "seconds": 3.0373726669931784,
+          "outcomes_or_accepted": 10000,
+          "requested": 10000,
+          "complete": true,
+          "attempts": 10000,
+          "accepted_or_outcomes_per_second": 3292.3190850661786,
+          "rejection_rate": 0.0,
+          "equity_fraction": "0",
+          "equity": 0.0,
+          "exact_reference_fraction": "0",
+          "absolute_error": 0.0,
+          "sample_variance": 0.0,
+          "standard_error": 0.0,
+          "normal_interval": null
+        },
+        {
+          "seconds": 30.35604800004512,
+          "outcomes_or_accepted": 100000,
+          "requested": 100000,
+          "complete": true,
+          "attempts": 100000,
+          "accepted_or_outcomes_per_second": 3294.2364565984135,
+          "rejection_rate": 0.0,
+          "equity_fraction": "0",
+          "equity": 0.0,
+          "exact_reference_fraction": "0",
+          "absolute_error": 0.0,
+          "sample_variance": 0.0,
+          "standard_error": 0.0,
+          "normal_interval": null
+        }
+      ]
+    }
+  ],
+  "profile_1000_heads_up": "         7698972 function calls (7697982 primitive calls) in 0.848 seconds\n\n   Ordered by: cumulative time\n   List reduced from 125 to 25 due to restriction <25>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.862    0.862 benchmark_equity.py:51(execute)\n        1    0.005    0.005    0.862    0.862 equity.py:266(monte_carlo)\n     1000    0.001    0.000    0.818    0.001 equity.py:248(_winners)\n     2000    0.008    0.000    0.816    0.000 pokerkit_evaluator.py:32(evaluate)\n     2000    0.013    0.000    0.771    0.000 hands.py:200(from_game)\n   161994    0.063    0.000    0.611    0.000 lookups.py:246(_get_key)\n    40000    0.010    0.000    0.548    0.000 functools.py:89(_gt_from_lt)\n   119994    0.024    0.000    0.500    0.000 hands.py:175(entry)\n   119994    0.019    0.000    0.471    0.000 lookups.py:203(get_entry)\n    40000    0.016    0.000    0.364    0.000 hands.py:142(__lt__)\n   531982    0.118    0.000    0.314    0.000 utilities.py:398(clean)\n   161994    0.076    0.000    0.226    0.000 utilities.py:356(are_suited)\n   161994    0.026    0.000    0.225    0.000 lookups.py:127(__hash)\n  2220829    0.124    0.000    0.216    0.000 {built-in method builtins.isinstance}\n    42000    0.014    0.000    0.207    0.000 hands.py:120(__init__)\n   161995    0.056    0.000    0.199    0.000 {built-in method math.prod}\n    18997    0.008    0.000    0.173    0.000 hands.py:131(__eq__)\n    42000    0.007    0.000    0.166    0.000 lookups.py:180(has_entry)\n   971964    0.049    0.000    0.143    0.000 utilities.py:318(get_suits)\n   971964    0.049    0.000    0.143    0.000 utilities.py:303(get_ranks)\n   596939    0.049    0.000    0.091    0.000 <frozen abc>:117(__instancecheck__)\n   596939    0.042    0.000    0.042    0.000 {built-in method _abc._abc_instancecheck}\n     6958    0.005    0.000    0.012    0.000 {built-in method builtins.sorted}\n    44000    0.006    0.000    0.012    0.000 equity.py:314(<genexpr>)\n     1000    0.002    0.000    0.010    0.000 equity.py:205(add)\n\n\n"
+}

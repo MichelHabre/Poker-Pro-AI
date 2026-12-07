@@ -78,6 +78,17 @@ from poker_pro_ai.core.evaluation import HandEvaluator
 assert Card.parse("As").code == 51
 assert len(starting_classes()) == 169
 assert len(Deck(seed=17)) == 52
+from poker_pro_ai.core.probability import hypergeometric
+from poker_pro_ai.core.ranges import WeightedRange
+from poker_pro_ai.core.equity import EquityScenario, EquityEngine
+from poker_pro_ai.core.evaluation import EvaluatedHand, HandValue, HandCategory
+assert hypergeometric(47,9,1,1).numerator == 9
+class ConstantEvaluator:
+    def evaluate(self, cards):
+        return EvaluatedHand(HandValue(HandCategory.HIGH_CARD,(14,)),tuple(cards)[:5])
+scenario=EquityScenario((Card(50),Card(51)),
+    (WeightedRange.known((Card(5),Card(6))),),tuple(Card(i) for i in range(5)))
+assert EquityEngine(ConstantEvaluator()).exact(scenario).equity.denominator == 2
 '''
     subprocess.run([sys.executable, '-I', '-S', '-c', code], check=True,
                    capture_output=True, text=True)

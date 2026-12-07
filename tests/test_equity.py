@@ -230,3 +230,12 @@ def test_enumerated_joint_sampling_budget_and_known_blockers() -> None:
     # Known hero removes only its colliding combo, preserving the remaining range.
     scenario=EquityScenario(HERO,(WR([(cards('AsKh'),1000),(cards('KhKd'),1)]),),BOARD)
     assert ENGINE.exact(scenario).equity==1
+
+
+def test_known_flop_against_independent_full_runout_enumeration() -> None:
+    scenario=EquityScenario(HERO,(WR.known(cards('KhKd')),),cards('2c3d7h'))
+    result=ENGINE.exact(scenario)
+    events,shares,count=reference_equity(scenario)
+    assert result.equity==shares[0]==Fraction(907,990)
+    assert result.outcomes==count==990
+    assert (result.win_probability,result.tie_probability,result.loss_probability)==events
