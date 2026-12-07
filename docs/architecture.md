@@ -1,7 +1,8 @@
 # Architecture foundation
 
-Status: V0.2A implementation on a review branch. Card, deck and hand-evaluation
-contracts exist; game-state/action and decision contracts remain future work.
+Status: V0.2A released; V0.2B probability/equity implementation pending final review.
+Card/deck/evaluator and showdown-scenario contracts exist. Full typed game-state,
+action and strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system
 interpreter. A standard setuptools `src` layout ensures tests import an installed
 package. Mandatory runtime dependencies are empty. The optional `evaluation` extra pins
@@ -71,3 +72,21 @@ allocation. Deterministic tied-subset selection is an implementation convention;
 physical suit/code ordering never affects hand strength.
 
 Details, measured validation and limits: [V0.2A report](validation-v0.2a.md).
+
+
+## V0.2B probability and equity boundary
+
+`core.probability` implements exact combinatorial and without-replacement event
+probabilities. `core.ranges` owns static normalized physical holdings and explicit
+class-weight conventions. `core.equity` injects the existing HandEvaluator, conditions
+independent priors jointly on legal holdings, and returns one-common-pot showdown
+shares with exact rational or Monte Carlo uncertainty metadata. No betting simulator,
+state machine, concrete evaluator, action selection or external input service is
+needed. Monte Carlo uses private/injected randomness; exact and joint planning have
+explicit budgets and sampling has an attempt cap.
+
+See [ADR 0002](decisions/0002-showdown-equity.md) for derivations, assumptions and
+sampling correctness, and [V0.2B validation](validation-v0.2b.md) for measured results.
+The approved sequence is V0.2B probability/equity, V0.2C expected value/pot odds,
+then V0.3 simulator and typed game-state contracts. Equity before simulation is
+possible because final board/holdings comparison does not depend on betting history.

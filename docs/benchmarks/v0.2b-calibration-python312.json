@@ -1,0 +1,839 @@
+{
+  "target": "5/12",
+  "population_share_variance": "17/144",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "python": "3.12.16 (main, Oct 26 2026, 13:59:40) [Clang 23.1.3 ]",
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "source_sha256": "b99778fe7ffa141f6a08d39949f37101fe7d723f6d8bc45acc4444ec52e481d9",
+  "script_sha256": "97b0679f6c3347bbefa219dc832754ac9983c9ae4247dc538fba2f954d1c8146",
+  "groups": [
+    {
+      "samples": 100,
+      "rmse": 0.03516429691857606,
+      "theoretical_rmse": 0.03435921354681384,
+      "normal_coverage_count": 18,
+      "hoeffding_coverage_count": 20,
+      "trials": [
+        {
+          "seed": 0,
+          "equity": 0.44,
+          "equity_fraction": "11/25",
+          "error": 0.023333333333333334,
+          "standard_error": 0.03501803287254477,
+          "normal_interval": [
+            0.37136591676037256,
+            0.5086340832396274
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 1,
+          "equity": 0.41,
+          "equity_fraction": "41/100",
+          "error": -0.006666666666666667,
+          "standard_error": 0.03128558579902059,
+          "normal_interval": [
+            0.34868137859868187,
+            0.4713186214013181
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 2,
+          "equity": 0.485,
+          "equity_fraction": "97/200",
+          "error": 0.06833333333333333,
+          "standard_error": 0.03214157444931421,
+          "normal_interval": [
+            0.42200367167293135,
+            0.5479963283270687
+          ],
+          "normal_covers": false,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 3,
+          "equity": 0.435,
+          "equity_fraction": "87/200",
+          "error": 0.018333333333333333,
+          "standard_error": 0.031506773361878355,
+          "normal_interval": [
+            0.37324785894165247,
+            0.49675214105834753
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 4,
+          "equity": 0.45,
+          "equity_fraction": "9/20",
+          "error": 0.03333333333333333,
+          "standard_error": 0.03793934553196641,
+          "normal_interval": [
+            0.37564024916032523,
+            0.5243597508396748
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 5,
+          "equity": 0.4,
+          "equity_fraction": "2/5",
+          "error": -0.016666666666666666,
+          "standard_error": 0.03692744729379982,
+          "normal_interval": [
+            0.3276235332631513,
+            0.47237646673684874
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 6,
+          "equity": 0.435,
+          "equity_fraction": "87/200",
+          "error": 0.018333333333333333,
+          "standard_error": 0.033825906036526486,
+          "normal_interval": [
+            0.3687024424239721,
+            0.5012975575760279
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 7,
+          "equity": 0.37,
+          "equity_fraction": "37/100",
+          "error": -0.04666666666666667,
+          "standard_error": 0.03304420057921196,
+          "normal_interval": [
+            0.305234556966827,
+            0.434765443033173
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 8,
+          "equity": 0.39,
+          "equity_fraction": "39/100",
+          "error": -0.02666666666666667,
+          "standard_error": 0.03223963305302868,
+          "normal_interval": [
+            0.3268114803412767,
+            0.4531885196587233
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 9,
+          "equity": 0.335,
+          "equity_fraction": "67/200",
+          "error": -0.08166666666666667,
+          "standard_error": 0.03260956666967285,
+          "normal_interval": [
+            0.27108642377598346,
+            0.3989135762240166
+          ],
+          "normal_covers": false,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 10,
+          "equity": 0.405,
+          "equity_fraction": "81/200",
+          "error": -0.011666666666666667,
+          "standard_error": 0.03531603350069515,
+          "normal_interval": [
+            0.33578184626182755,
+            0.4742181537381725
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 11,
+          "equity": 0.37,
+          "equity_fraction": "37/100",
+          "error": -0.04666666666666667,
+          "standard_error": 0.03304420057921196,
+          "normal_interval": [
+            0.305234556966827,
+            0.434765443033173
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 12,
+          "equity": 0.425,
+          "equity_fraction": "17/40",
+          "error": 0.008333333333333333,
+          "standard_error": 0.03361622383686938,
+          "normal_interval": [
+            0.35911341198349916,
+            0.4908865880165008
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 13,
+          "equity": 0.44,
+          "equity_fraction": "11/25",
+          "error": 0.023333333333333334,
+          "standard_error": 0.03428932159955306,
+          "normal_interval": [
+            0.3727941646105647,
+            0.5072058353894353
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 14,
+          "equity": 0.45,
+          "equity_fraction": "9/20",
+          "error": 0.03333333333333333,
+          "standard_error": 0.034450960608794164,
+          "normal_interval": [
+            0.3824773579739554,
+            0.5175226420260446
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 15,
+          "equity": 0.42,
+          "equity_fraction": "21/50",
+          "error": 0.0033333333333333335,
+          "standard_error": 0.03604150245189425,
+          "normal_interval": [
+            0.3493599532455752,
+            0.49064004675442474
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 16,
+          "equity": 0.455,
+          "equity_fraction": "91/200",
+          "error": 0.03833333333333333,
+          "standard_error": 0.0356009022698055,
+          "normal_interval": [
+            0.385223513734051,
+            0.5247764862659491
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 17,
+          "equity": 0.46,
+          "equity_fraction": "23/50",
+          "error": 0.043333333333333335,
+          "standard_error": 0.03670796572237077,
+          "normal_interval": [
+            0.38805370923842253,
+            0.5319462907615775
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 18,
+          "equity": 0.43,
+          "equity_fraction": "43/100",
+          "error": 0.013333333333333334,
+          "standard_error": 0.034097305797177915,
+          "normal_interval": [
+            0.3631705086676825,
+            0.49682949133231746
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 19,
+          "equity": 0.4,
+          "equity_fraction": "2/5",
+          "error": -0.016666666666666666,
+          "standard_error": 0.03256694736394648,
+          "normal_interval": [
+            0.3361699560802533,
+            0.46383004391974675
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        }
+      ]
+    },
+    {
+      "samples": 1000,
+      "rmse": 0.009163484296076708,
+      "theoretical_rmse": 0.010865337342004414,
+      "normal_coverage_count": 20,
+      "hoeffding_coverage_count": 20,
+      "trials": [
+        {
+          "seed": 0,
+          "equity": 0.4115,
+          "equity_fraction": "823/2000",
+          "error": -0.005166666666666667,
+          "standard_error": 0.01093331090234277,
+          "normal_interval": [
+            0.39007110439962905,
+            0.4329288956003709
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 1,
+          "equity": 0.4195,
+          "equity_fraction": "839/2000",
+          "error": 0.0028333333333333335,
+          "standard_error": 0.010788240641371332,
+          "normal_interval": [
+            0.3983554368863609,
+            0.4406445631136391
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 2,
+          "equity": 0.421,
+          "equity_fraction": "421/1000",
+          "error": 0.004333333333333333,
+          "standard_error": 0.01076451925888355,
+          "normal_interval": [
+            0.39990192994170043,
+            0.44209807005829954
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 3,
+          "equity": 0.419,
+          "equity_fraction": "419/1000",
+          "error": 0.0023333333333333335,
+          "standard_error": 0.010819244708206579,
+          "normal_interval": [
+            0.39779467003198954,
+            0.44020532996801043
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 4,
+          "equity": 0.4135,
+          "equity_fraction": "827/2000",
+          "error": -0.0031666666666666666,
+          "standard_error": 0.011220233671525902,
+          "normal_interval": [
+            0.3915087461056856,
+            0.43549125389431437
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 5,
+          "equity": 0.42,
+          "equity_fraction": "21/50",
+          "error": 0.0033333333333333335,
+          "standard_error": 0.011123116637153624,
+          "normal_interval": [
+            0.3981990919953406,
+            0.4418009080046594
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 6,
+          "equity": 0.4185,
+          "equity_fraction": "837/2000",
+          "error": 0.0018333333333333333,
+          "standard_error": 0.010803910147463949,
+          "normal_interval": [
+            0.39732472521876383,
+            0.43967527478123614
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 7,
+          "equity": 0.4075,
+          "equity_fraction": "163/400",
+          "error": -0.009166666666666667,
+          "standard_error": 0.010923051911579613,
+          "normal_interval": [
+            0.3860912116520425,
+            0.4289087883479574
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 8,
+          "equity": 0.419,
+          "equity_fraction": "419/1000",
+          "error": 0.0023333333333333335,
+          "standard_error": 0.010819244708206579,
+          "normal_interval": [
+            0.39779467003198954,
+            0.44020532996801043
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 9,
+          "equity": 0.405,
+          "equity_fraction": "81/200",
+          "error": -0.011666666666666667,
+          "standard_error": 0.010935931354694697,
+          "normal_interval": [
+            0.3835659684073961,
+            0.42643403159260396
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 10,
+          "equity": 0.406,
+          "equity_fraction": "203/500",
+          "error": -0.010666666666666666,
+          "standard_error": 0.010429418621034097,
+          "normal_interval": [
+            0.3855587151230818,
+            0.42644128487691824
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 11,
+          "equity": 0.4005,
+          "equity_fraction": "801/2000",
+          "error": -0.016166666666666666,
+          "standard_error": 0.010651911246964707,
+          "normal_interval": [
+            0.37962263758943204,
+            0.421377362410568
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 12,
+          "equity": 0.4305,
+          "equity_fraction": "861/2000",
+          "error": 0.013833333333333333,
+          "standard_error": 0.01097908421910909,
+          "normal_interval": [
+            0.4089813903473141,
+            0.45201860965268587
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 13,
+          "equity": 0.397,
+          "equity_fraction": "397/1000",
+          "error": -0.019666666666666666,
+          "standard_error": 0.010677312630292559,
+          "normal_interval": [
+            0.37607285179295197,
+            0.41792714820704807
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 14,
+          "equity": 0.417,
+          "equity_fraction": "417/1000",
+          "error": 0.0003333333333333333,
+          "standard_error": 0.011078525792438891,
+          "normal_interval": [
+            0.3952864884450217,
+            0.4387135115549783
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 15,
+          "equity": 0.4235,
+          "equity_fraction": "847/2000",
+          "error": 0.006833333333333334,
+          "standard_error": 0.010886517637255096,
+          "normal_interval": [
+            0.4021628175139199,
+            0.44483718248608006
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 16,
+          "equity": 0.4105,
+          "equity_fraction": "821/2000",
+          "error": -0.006166666666666667,
+          "standard_error": 0.011129403111290992,
+          "normal_interval": [
+            0.3886867707324416,
+            0.43231322926755833
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 17,
+          "equity": 0.429,
+          "equity_fraction": "429/1000",
+          "error": 0.012333333333333333,
+          "standard_error": 0.011094236435288465,
+          "normal_interval": [
+            0.40725569615086255,
+            0.45074430384913744
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 18,
+          "equity": 0.423,
+          "equity_fraction": "423/1000",
+          "error": 0.006333333333333333,
+          "standard_error": 0.0108714851418373,
+          "normal_interval": [
+            0.40169228066353657,
+            0.4443077193364634
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 19,
+          "equity": 0.4285,
+          "equity_fraction": "857/2000",
+          "error": 0.011833333333333333,
+          "standard_error": 0.010920485658019381,
+          "normal_interval": [
+            0.40709624141659584,
+            0.44990375858340415
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        }
+      ]
+    },
+    {
+      "samples": 10000,
+      "rmse": 0.0031325420100047252,
+      "theoretical_rmse": 0.003435921354681384,
+      "normal_coverage_count": 20,
+      "hoeffding_coverage_count": 20,
+      "trials": [
+        {
+          "seed": 0,
+          "equity": 0.4175,
+          "equity_fraction": "167/400",
+          "error": 0.0008333333333333334,
+          "standard_error": 0.0034533415059555977,
+          "normal_interval": [
+            0.4107315750220097,
+            0.4242684249779903
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 1,
+          "equity": 0.4163,
+          "equity_fraction": "4163/10000",
+          "error": -0.00036666666666666667,
+          "standard_error": 0.0034249969431236053,
+          "normal_interval": [
+            0.40958712934431796,
+            0.42301287065568205
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 2,
+          "equity": 0.419,
+          "equity_fraction": "419/1000",
+          "error": 0.0023333333333333335,
+          "standard_error": 0.0034365798416595545,
+          "normal_interval": [
+            0.4122644272803509,
+            0.42573557271964907
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 3,
+          "equity": 0.4229,
+          "equity_fraction": "4229/10000",
+          "error": 0.006233333333333333,
+          "standard_error": 0.003479478362767571,
+          "normal_interval": [
+            0.41608034772398916,
+            0.42971965227601083
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 4,
+          "equity": 0.41645,
+          "equity_fraction": "8329/20000",
+          "error": -0.00021666666666666666,
+          "standard_error": 0.0034301044170157798,
+          "normal_interval": [
+            0.4097271188794373,
+            0.42317288112056267
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 5,
+          "equity": 0.41675,
+          "equity_fraction": "1667/4000",
+          "error": 8.333333333333333e-05,
+          "standard_error": 0.0034373864072186084,
+          "normal_interval": [
+            0.410012846440904,
+            0.423487153559096
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 6,
+          "equity": 0.4166,
+          "equity_fraction": "2083/5000",
+          "error": -6.666666666666667e-05,
+          "standard_error": 0.003434475733260644,
+          "normal_interval": [
+            0.40986855125703237,
+            0.4233314487429677
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 7,
+          "equity": 0.41245,
+          "equity_fraction": "8249/20000",
+          "error": -0.004216666666666666,
+          "standard_error": 0.003462253380364728,
+          "normal_interval": [
+            0.40566410806913306,
+            0.4192358919308669
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 8,
+          "equity": 0.4143,
+          "equity_fraction": "4143/10000",
+          "error": -0.0023666666666666667,
+          "standard_error": 0.0034440872773083687,
+          "normal_interval": [
+            0.407549712976863,
+            0.421050287023137
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 9,
+          "equity": 0.4128,
+          "equity_fraction": "258/625",
+          "error": -0.0038666666666666667,
+          "standard_error": 0.0034446774276059616,
+          "normal_interval": [
+            0.40604855630353426,
+            0.41955144369646574
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 10,
+          "equity": 0.4234,
+          "equity_fraction": "2117/5000",
+          "error": 0.006733333333333333,
+          "standard_error": 0.0034372118704764556,
+          "normal_interval": [
+            0.4166631885266326,
+            0.4301368114733674
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 11,
+          "equity": 0.41735,
+          "equity_fraction": "8347/20000",
+          "error": 0.0006833333333333333,
+          "standard_error": 0.00342864015424931,
+          "normal_interval": [
+            0.4106299887817235,
+            0.4240700112182765
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 12,
+          "equity": 0.4221,
+          "equity_fraction": "4221/10000",
+          "error": 0.005433333333333333,
+          "standard_error": 0.0034553368772514107,
+          "normal_interval": [
+            0.4153276641661341,
+            0.42887233583386586
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 13,
+          "equity": 0.41295,
+          "equity_fraction": "8259/20000",
+          "error": -0.0037166666666666667,
+          "standard_error": 0.00345122019611676,
+          "normal_interval": [
+            0.4061857327128939,
+            0.4197142672871061
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 14,
+          "equity": 0.4167,
+          "equity_fraction": "4167/10000",
+          "error": 3.3333333333333335e-05,
+          "standard_error": 0.0034448944439232063,
+          "normal_interval": [
+            0.4099481309593684,
+            0.42345186904063165
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 15,
+          "equity": 0.41805,
+          "equity_fraction": "8361/20000",
+          "error": 0.0013833333333333334,
+          "standard_error": 0.0034484937234821943,
+          "normal_interval": [
+            0.41129107650106245,
+            0.4248089234989375
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 16,
+          "equity": 0.413,
+          "equity_fraction": "413/1000",
+          "error": -0.0036666666666666666,
+          "standard_error": 0.0034546046704858916,
+          "normal_interval": [
+            0.40622909926502376,
+            0.4197709007349762
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 17,
+          "equity": 0.4141,
+          "equity_fraction": "4141/10000",
+          "error": -0.0025666666666666667,
+          "standard_error": 0.003420276133425909,
+          "normal_interval": [
+            0.40739638196130334,
+            0.4208036180386967
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 18,
+          "equity": 0.41755,
+          "equity_fraction": "8351/20000",
+          "error": 0.0008833333333333333,
+          "standard_error": 0.0034458507133527812,
+          "normal_interval": [
+            0.4107962567057269,
+            0.42430374329427306
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        },
+        {
+          "seed": 19,
+          "equity": 0.4176,
+          "equity_fraction": "261/625",
+          "error": 0.0009333333333333333,
+          "standard_error": 0.003432521262894379,
+          "normal_interval": [
+            0.41087238194855913,
+            0.4243276180514409
+          ],
+          "normal_covers": true,
+          "hoeffding_covers": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Work only within the approved milestone. V0.1 and V0.2A are approved; V0.2A includes cards, decks and hand evaluation only.
-  Obtain explicit approval before V0.2B or any other later milestone.
-- No website, neural network, or large-scale training in V0.2A.
+- Work only within the approved milestone. V0.2A is released; V0.2B authorizes probability, static ranges and showdown
+  equity only. Obtain explicit approval before V0.2C or any later milestone.
+- No website, neural network, or large-scale training in V0.2B.
 - Use free local tools; justify every new dependency. No paid services.
 - Interactive deployments require authorization from the environment owner.
 - Never fabricate probabilities, strategic strength, convergence, or benchmarks.
@@ -57,5 +57,13 @@
 - Never merge, create/publish a version tag or release, or advance to the next
   milestone without the applicable explicit approval. PR publication alone does
   not authorize these later actions. See docs/github-workflow.md.
-- V0.2A final approval includes merge and publication as v0.2.0-alpha.1
-  (prerelease). V0.2B and later development remain unapproved.
+- V0.2B authorizes implementation, validation, benchmarks, critical review and
+  feature-branch/PR publication. Stop before merging or tagging. Intended version
+  after final approval: v0.2.0-alpha.2 / Python 0.2.0a2. V0.2C remains unapproved.
+- Equity is expected fractional share of one common pot, excluding rake and side
+  pots. Condition independent range priors jointly on disjoint legal holdings;
+  never sequentially renormalize later players and call that the same model.
+- Exact requests must fail at configured resource budgets, never silently truncate
+  or switch to Monte Carlo. Bound sampling attempts and label partial results.
+- Separate draw completion, showdown equity, statistical uncertainty and range-model
+  uncertainty. No strategic/EV action optimization belongs in V0.2B.
