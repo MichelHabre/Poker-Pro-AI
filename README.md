@@ -238,7 +238,7 @@ The latest approved release is **v0.1.0**. V0.2A is implemented on `feature/v0.2
 - Initial 106 normal tests passed on macOS Python 3.11.18/3.12.16/3.13.18. The formal review adds an optional-dependency regression check: **107 normal tests plus one slow test** in the final suite.
 - The slow test independently checked all 2,598,960 five-card hands and matched the exact distribution on Python 3.12.16.
 - 10,000 seeded seven-card hands matched an independent best-of-21 reference; 10,000 suit relabelings preserved strength.
-- Strict typing and dependency validation passed. Remote feature checks cover Linux Python 3.11/3.12/3.13; confirm their final status in the [review PR](https://github.com/MichelHabre/Poker-Pro-AI/pulls) before merging.
+- Strict typing and dependency validation passed. Remote feature checks cover Linux Python 3.11/3.12/3.13; confirm their final status in the [review PR](https://github.com/MichelHabre/Poker-Pro-AI/pull/1) before merging.
 - V0.2B remains unapproved. No website, neural network, CFR, strategic model, API or training run exists.
 
 All **7,462** distinct comparison values were validated. Review checks also verify their complete ordering against PokerKit. Historical warm measurements on macOS arm64 / Python 3.12.16 were **6.37 µs/five-card hand** and **96.27 µs/seven-card hand**, using five batches of 2,000 hands. These are median batch means, not per-request latency percentiles or large-scale simulation throughput. Cold startup, memory and concurrency remain unmeasured.

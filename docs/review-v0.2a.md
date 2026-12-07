@@ -59,8 +59,8 @@ files, and the exhaustive test passed all 2,598,960 hands plus complete ordering
 historical evidence in [validation-v0.2a.md](validation-v0.2a.md).
 
 Remote validation must cover Python 3.11, 3.12 and 3.13 at the final PR head, including
-exhaustive validation on 3.12. The PR's Checks tab is the current source of remote
-status; no prior-run success substitutes for checks on the final revision.
+exhaustive validation on 3.12. [PR #1's Checks tab](https://github.com/MichelHabre/Poker-Pro-AI/pull/1/checks)
+is the current source of remote status; no prior-run success substitutes for checks on the final revision.
 
 No blocking implementation defect remains from this review. Owner final approval
 is still required before merging or releasing **v0.2.0-alpha.1** as a prerelease.

@@ -219,6 +219,6 @@ comparison values. Final suite: **107 normal tests plus 1 slow test**. Original
 106-test timing rows above describe the implementation run, not the enlarged suite.
 Production source remains unchanged, so the stored benchmark source fingerprint
 still matches. Remote checks at the final PR head are required before merge; see
-the [review PR](https://github.com/MichelHabre/Poker-Pro-AI/pulls) and permanent
+the [review PR](https://github.com/MichelHabre/Poker-Pro-AI/pull/1) and permanent
 [GitHub workflow](github-workflow.md). Intended version: **v0.2.0-alpha.1** prerelease,
 subject to final approval; current package metadata stays 0.1.0.
