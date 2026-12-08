@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. Only V0.3A is authorized; later submilestones require separate approval. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); later submilestones require separate approval. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ remaining pre-1.0 research. Only V0.3A is authorized; later submilestones requir
 | V0.2B | Probability and showdown equity, exact/Monte Carlo, weighted static ranges | Exact mathematical fixtures, independent enumeration, conditioned joint sampling, uncertainty/calibration, resource caps and measured performance; final approval granted, PR #3 merged preserving all four commits; approved prerelease v0.2.0-alpha.2 |
 | V0.2C (completed) | Expected value and decision mathematics | Exact distributions, terminal pot models, pairwise metrics, source-preserving equity uncertainty, independent references and measured workloads; approved PR #5 merged preserving five commits; approved prerelease v0.2.0-alpha.3 |
 | v0.2.0 (completed, regular release) | Consolidate mathematical foundation without new functionality | Full regression on 3.11–3.13, independent cross-module review, wheel/source installation, fingerprint/documentation compatibility and final-head PR CI; final approval and history-preserving PR #7 merge; publication evidence in release record |
-| V0.3A (development, awaiting review) | Game-state architecture and simulator feasibility | Immutable contracts, formal cash rules, hidden-information projection, bounded independently derived fixtures, measured prototypes; proposed adoption ADR, no production simulator |
+| V0.3A (completed, alpha.1 prerelease) | Game-state architecture and simulator feasibility | Immutable contracts, formal cash rules, hidden-information projection, bounded independently derived fixtures, measured prototypes; owner-approved further hybrid investigation, no production simulator |
 | V0.3B (approval required) | Betting mechanics | Reviewed provider choice; legal actions, per-player reopening, short blinds, chip-conserving atomic betting transitions |
 | V0.3C (approval required) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
 | V0.3D (approval required) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
@@ -48,7 +48,7 @@ existing HandEvaluator port. It does not need betting state, legal actions or pa
 V0.2C received final technical and publication approval. PR #5 merged as d149754;
 a separate validated release-preparation PR precedes annotated alpha.3 tagging and
 verified tag CI. Consolidated v0.2.0 received final technical/publication approval; PR #7 merged as
-d51f4d2 with all four commits preserved. V0.3A contracts and feasibility research are now authorized; later scopes remain gated.
+d51f4d2 with all four commits preserved. V0.3A is completed and publication-approved; later scopes remain gated.
 
 Every milestone/submilestone follows the permanent [GitHub workflow](github-workflow.md):
 dedicated feature branch, incremental commits, reviewed PR, passing final-head CI,
@@ -72,12 +72,30 @@ consolidation validation is complete, with results in
 retains final-main/tag CI and release commit evidence. Future milestones need approval.
 
 
-## V0.3A review gate
+## V0.3A completed; production adoption remains gated
 
-[ADR 0004](decisions/0004-simulator-feasibility.md) recommends investigating a PP-
+[ADR 0004](decisions/0004-simulator-feasibility.md) records owner approval to further investigate a PP-
 owned contract/observation layer with a gated optional PokerKit simulator adapter.
 No production simulator adoption occurs in V0.3A. Short-BB nominal bring-in and
 multi-odd-chip mismatches must be resolved explicitly, with no silent rule changes.
-Current package version stays 0.2.0; intended reviewed prerelease is
-v0.3.0-alpha.1 / Python 0.3.0a1 after owner approval. Preserve subsequent V0.4 CFR,
+Approved prerelease is v0.3.0-alpha.1 / Python 0.3.0a1. Preserve subsequent V0.4 CFR,
 V0.5 bounded self-play and V0.6 offline-analysis milestones without advancing them.
+
+
+## V0.3B prerequisites — planning only, no implementation approval
+
+- Final reviewed simulator architecture decision; gated hybrid investigation is
+  not production adoption and must preserve PP-owned rules and contracts.
+- Independently validated resolution plan for nominal short-BB and multiple odd
+  chips, with no silent rule changes to match a provider.
+- Private RNG isolation/concurrency design; research global patches/save-restore
+  are not a production solution.
+- Betting-state/per-player reopening metadata and complete state/history mapping.
+- Independently derived transition fixtures and atomic invalid-action rejection.
+- Explicit heads-up runtime support boundaries, seat/player and amount translation,
+  hidden-information and deterministic replay requirements.
+- Later branching/training suitability needs separate validation; approval of
+  V0.3A does not authorize implementing any of these resolutions in publication.
+
+The [official alpha.1 prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.1)
+records implementation/release PRs, final validated commit and main/tag CI.

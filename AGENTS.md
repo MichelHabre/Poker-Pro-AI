@@ -1,13 +1,23 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Work only within approved V0.3A: immutable typed configuration/state/action
-  contracts, observation isolation, formal rules and a bounded PokerKit 0.7.8
-  simulator feasibility study. Base is validated v0.2.0 commit 1f1956a.
-- Develop on feature/v0.3a-game-state. Publication through a reviewed PR and
-  final-head CI is authorized; merging/tagging/releasing requires final approval.
-- Package stays 0.2.0 until release approval; intended prerelease is
-  v0.3.0-alpha.1 / Python 0.3.0a1. Preserve all historical evidence and tags.
+- V0.3A received final technical/publication approval at PR #9 head
+  178298fa1d27049b263d601092617290dd6d8886. Merge c0378bf preserves all six
+  implementation commits. Authorization covers a separately validated release PR,
+  history-preserving merge, final-main CI, annotated v0.3.0-alpha.1, tag CI and
+  official prerelease. Do not introduce production functionality/optimizations.
+- Release metadata is Python 0.3.0a1 / Git v0.3.0-alpha.1. Preserve all five previous
+  published tags and every historical commit/report/reference/raw artifact.
+- ADR 0004's gated hybrid is owner-approved for further investigation ONLY.
+  PP owns rules, contracts, observations, accounting and reproducibility. PokerKit
+  is approved for hand evaluation only, not complete production simulation.
+- Production adoption must independently resolve short-BB bring-in, multiple odd
+  chips, global RNG/concurrency, stable seats/players, action amounts, state/history,
+  atomic rejection, hidden information, deterministic replay and branching/training
+  suitability. Never silently change PP rules or call production monkeypatching /
+  global RNG save/restore concurrency-safe. If a clean adapter fails, investigate
+  an alternative provider or a narrowly justified independent simulator.
+- No implementation of adoption resolutions is authorized during publication.
 - V0.3B betting, V0.3C pots/payouts, V0.3D complete simulation/replay,
   V0.3E training-readiness validation and consolidated V0.3.0 need separate approval.
   Do not implement a complete simulator, legal-action generator or settlement in

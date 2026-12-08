@@ -1,5 +1,6 @@
 # ADR 0004 — Simulator boundary and feasibility recommendation
 
+Historical pre-approval decision snapshot (superseded by the owner follow-up below).
 Date: 2026-12-08. Status: **proposed adoption approach, awaiting owner review**.
 V0.3A implements contracts/projection only. No production simulator is selected or
 adopted. Rules: [nlhe-cash-v1](../game-rules-v1.md). Base: released v0.2.0.
@@ -112,3 +113,30 @@ snapshot or imply the current public action history is a complete replay log.
 
 Measurements and limitations: [validation report](../validation-v0.3a.md),
 [raw artifact](../benchmarks/v0.3a-macos-python312.json). No paid service was used.
+
+
+## Owner-review approval follow-up — V0.3A publication
+
+The gated hybrid approach is **approved for further investigation, not production
+adoption**. This supersedes the earlier awaiting-review status, preserving the
+original evidence and recommendation. PP retains ownership of game rules, typed
+contracts, observation boundaries, accounting semantics and reproducibility.
+PokerKit remains approved for hand evaluation only.
+
+Any future production simulator adoption requires independently validated resolution
+of nominal short-BB bring-in, multiple odd-chip allocation, global RNG/concurrency
+safety, stable seat/player mapping, action amount translation, state/history mapping,
+atomic invalid-action rejection, hidden-information isolation, deterministic replay,
+and future training/branching suitability. These gates are not waived by publication.
+Never silently change PP rules to match upstream, or introduce production monkey-
+patching/global RNG save-restore as a purported concurrency-safe solution. If a clean
+adapter cannot satisfy the gates, investigate another provider or a narrowly justified
+independent simulator. No implementation of these resolutions is authorized during
+this release phase. See [V0.3B prerequisites](../roadmap.md).
+
+Approved head 178298fa1d27049b263d601092617290dd6d8886 merged through
+[PR #9](https://github.com/MichelHabre/Poker-Pro-AI/pull/9) as
+c0378bfb2b77c186245e6fb6a92b401f0a11466b, preserving all six commits. A separately
+validated release-preparation PR aligns metadata/documentation only. The
+[official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.1)
+records final commit, PRs and main/tag CI. V0.3B remains unauthorized.

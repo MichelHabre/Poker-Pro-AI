@@ -4,10 +4,16 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — V0.3A (development, 2026-12-08)
+## v0.3.0-alpha.1 — V0.3A (approved prerelease, 2026-12-08)
 
-Intended after final approval: v0.3.0-alpha.1 / Python 0.3.0a1. Current package
-remains 0.2.0. Feature branch/PR publication only; no merge, tag or release yet.
+Final technical/publication approval granted at PR #9 head
+`178298fa1d27049b263d601092617290dd6d8886`; merge
+`c0378bfb2b77c186245e6fb6a92b401f0a11466b` preserves all six incremental commits.
+A separately validated release-preparation PR aligns Python **0.3.0a1**, installed
+assertions, wheel CI and documentation. [Official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.1)
+records final commit and main/tag CI. Hybrid approach is approved for further
+investigation only; PokerKit remains approved solely for hand evaluation.
+Production adoption, V0.3B and later implementation remain unauthorized.
 
 - Immutable typed configuration, action, player/table/private/omniscient snapshots
   and proposed Simulator port. Derived all-in/escrow avoid mutable duplicate state.
