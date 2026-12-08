@@ -118,3 +118,16 @@ all [ADR 0004](decisions/0004-simulator-feasibility.md) gates; do not implement 
 resolutions during release preparation. V0.3B requires separate approval. The
 [official prerelease record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.1)
 contains completion evidence for post-commit tag/CI steps and links to both PRs.
+
+
+## V0.3B final publication approval
+
+Approved PR #11 head cd73c49f556883e436f5dc6b413ed19c255b7ca1 passed all six
+branch/PR jobs and merged as acf2e33b3ba6f72bcca79bb8a1aeffc90dbfa589, preserving
+all five implementation commits. Owner approval authorizes a separate validated
+release-preparation PR, history-preserving merge, Python 0.3.0a2 metadata/smoke,
+final-main CI, annotated v0.3.0-alpha.2 tag, Python 3.11–3.13 tag CI and official
+prerelease. Keep all six historical tags unchanged. ADR 0005 is approved within
+heads-up scope; no complete PokerKit simulator or V0.3C implementation is approved.
+The [official release record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.2)
+retains final commit, release-preparation PR and post-commit CI publication evidence.

@@ -4,10 +4,15 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — V0.3B Betting Mechanics (development)
+## v0.3.0-alpha.2 — V0.3B (approved prerelease, 2026-12-08)
 
-Intended after final approval: v0.3.0-alpha.2 / Python 0.3.0a2; installed metadata
-stays 0.3.0a1. Feature branch/PR only; no merge, tag, release or V0.3C yet.
+Final approval at PR #11 head cd73c49; history-preserving merge
+acf2e33b3ba6f72bcca79bb8a1aeffc90dbfa589 retains all five implementation commits.
+A separately validated release-preparation PR aligns Python **0.3.0a2**, installed
+assertions, CI wheel smoke and documentation. [Release notes](docs/release-notes-v0.3b.md)
+and the [official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.2)
+retain final commit, PRs and main/tag CI evidence. ADR 0005 is approved within the
+heads-up boundary; V0.3C requires separate approval. No production algorithm changes.
 
 - Bounded final provider audit selects the owner-authorized PP heads-up betting
   fallback; PokerKit remains hand evaluation/research comparison, not a production

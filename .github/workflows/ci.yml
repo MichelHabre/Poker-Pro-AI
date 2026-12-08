@@ -22,8 +22,8 @@ jobs:
         run: |
           python -m pip wheel --no-build-isolation --no-deps --no-index --wheel-dir "$RUNNER_TEMP/pp-wheel" .
           python -m venv "$RUNNER_TEMP/pp-core"
-          "$RUNNER_TEMP/pp-core/bin/python" -m pip install --no-index --no-deps "$RUNNER_TEMP"/pp-wheel/poker_pro_ai-0.3.0a1-*.whl
-          "$RUNNER_TEMP/pp-core/bin/python" -I scripts/smoke_distribution.py --expected-version 0.3.0a1
+          "$RUNNER_TEMP/pp-core/bin/python" -m pip install --no-index --no-deps "$RUNNER_TEMP"/pp-wheel/poker_pro_ai-0.3.0a2-*.whl
+          "$RUNNER_TEMP/pp-core/bin/python" -I scripts/smoke_distribution.py --expected-version 0.3.0a2
       - name: Exhaustive five-card validation
         if: matrix.python-version == '3.12'
         run: python -m pytest -m slow -s

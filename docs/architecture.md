@@ -3,6 +3,7 @@
 Status: V0.2A/B/C mathematical foundation completed in separate alpha.1/alpha.2/
 alpha.3 prereleases. Consolidated v0.2.0 is the approved regular
 release, package metadata 0.2.0; the project remains pre-1.0. V0.3A contracts/feasibility are completed (v0.3.0-alpha.1, Python 0.3.0a1).
+V0.3B heads-up betting is completed as v0.3.0-alpha.2 (Python 0.3.0a2); ADR 0005 is approved.
 No strategic intelligence is implemented.
 Card/deck/evaluator and showdown-scenario contracts exist. V0.3A adds typed game-state and action contracts; strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system
@@ -173,7 +174,7 @@ hidden-information isolation, deterministic replay and future branching/training
 suitability. No silent rule changes or production global patches/save-restore.
 If a clean adapter cannot pass the gates, consider another provider or a narrowly
 justified independent implementation. No such resolution is implemented by this
-release. See [V0.3B prerequisites](roadmap.md#v03b-prerequisites--planning-only-no-implementation-approval).
+release. See [V0.3B prerequisites](roadmap.md#v03b-prerequisites--authorized-bounded-resolution).
 
 
 ## V0.3B PP-owned per-street betting boundary
