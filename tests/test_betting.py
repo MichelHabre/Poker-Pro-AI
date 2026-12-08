@@ -170,7 +170,8 @@ def test_short_open_and_capped_call():
     assert choices(s)=={ActionKind.FOLD:(None,None),ActionKind.CALL:(1,1)}
     assert play(s,ActionKind.CALL,1).info.complete
     s=play(new((5,200)),ActionKind.RAISE,5)
-    s=play(s,ActionKind.RAISE,20) if ActionKind.RAISE in choices(s) else play(s,ActionKind.CALL,3)
+    assert choices(s)=={ActionKind.FOLD:(None,None),ActionKind.CALL:(3,3)}
+    s=play(s,ActionKind.CALL,3)
     assert s.info.complete # No raise against an all-in opponent.
 
 
@@ -367,3 +368,30 @@ def test_explicit_cumulative_multiway_fixture_labels():
     assert {p:can_reopen(v,18,8) for p,v in old_marks.items()}=={'A':True,'B':True,'C':False}
     assert can_reopen(None,1,2) and full_raise_to(1,2)==3 # checked or unacted
     assert wager_level(1,2,2)==2 and full_raise_to(2,2)==4
+
+
+
+def test_explicit_request_replay_from_fresh_initialization():
+    c=config();cards=Deck(seed=7).remaining
+    original=initialize(c,cards);requests=[]
+    for kind,amount in ((ActionKind.CALL,1),(ActionKind.RAISE,10),(ActionKind.RAISE,30),(ActionKind.FOLD,None)):
+        request=ActionRequest(original.snapshot.table.actor,Action(kind,amount),original.snapshot.table.revision)
+        requests.append(request)
+        result=apply_action(original,request);assert result.state is not None;original=result.state
+    replayed=initialize(c,cards)
+    assert replayed is not original
+    for request in requests:
+        result=apply_action(replayed,request);assert result.state is not None;replayed=result.state
+    assert replayed==original and replayed.returns[-1].amount==20
+    assert replayed.info.complete and replayed.snapshot.table.escrow==20
+
+
+def test_short_call_caps_spending_and_refunds_larger_wager():
+    s=play(new((200,5)),ActionKind.RAISE,20)
+    assert choices(s)=={ActionKind.FOLD:(None,None),ActionKind.CALL:(3,3)}
+    result=apply_action(s,ActionRequest(PlayerId('p1'),Action(ActionKind.CALL,18),1))
+    assert result.error is BettingError.INVALID_AMOUNT
+    s=play(s,ActionKind.CALL,3)
+    assert s.info.complete and [p.stack for p in s.snapshot.table.players]==[195,0]
+    assert [p.total_contribution for p in s.snapshot.table.players]==[5,5]
+    assert s.returns[-1].amount==15 and s.snapshot.table.history[-1].contributed==3
