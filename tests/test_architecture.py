@@ -100,6 +100,15 @@ from poker_pro_ai.core.game_actions import Action, ActionKind
 from poker_pro_ai.core.game_state import TableState, SimulatorState, observe
 assert GameConfig.heads_up().big_blind == 2
 assert Action(ActionKind.RAISE, 6).amount == 6
+from poker_pro_ai.core.betting import initialize, legal_actions, apply_action, observe_betting
+from poker_pro_ai.core.game_actions import ActionRequest
+state = initialize(GameConfig.heads_up(), Deck(seed=17).remaining)
+assert len(legal_actions(state)) == 3
+actor = state.snapshot.table.actor
+assert actor is not None
+result = apply_action(state, ActionRequest(actor, Action(ActionKind.FOLD), 0))
+assert result.state is not None and result.state.info.complete
+assert observe_betting(result.state, actor).schema_version == 2
 '''
     subprocess.run([sys.executable, '-I', '-S', '-c', code], check=True,
                    capture_output=True, text=True)

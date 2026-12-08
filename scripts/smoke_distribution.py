@@ -23,7 +23,8 @@ from poker_pro_ai.core.expected_value import ChipDistribution
 from poker_pro_ai.core.probability import combinations_count
 from poker_pro_ai.core.ranges import WeightedRange
 from poker_pro_ai.core.game_config import GameConfig
-from poker_pro_ai.core.game_actions import Action, ActionKind
+from poker_pro_ai.core.game_actions import Action, ActionKind, ActionRequest
+from poker_pro_ai.core.betting import initialize, legal_actions, apply_action, observe_betting
 from poker_pro_ai.core.game_state import Phase, PlayerState, PrivatePlayerState, SimulatorState, TableState, observe
 from poker_pro_ai.core.cards import standard_cards
 
@@ -68,6 +69,14 @@ def main() -> None:
     assert observation.own == private[0] and not observation.public.revealed_hands
     assert not hasattr(observation, 'deck_order')
     assert Action(ActionKind.RAISE, 6).amount == 6
+    betting = initialize(config, Deck(seed=17).remaining)
+    assert len(legal_actions(betting)) == 3
+    actor = betting.snapshot.table.actor
+    assert actor is not None
+    transition = apply_action(betting, ActionRequest(actor, Action(ActionKind.FOLD), 0))
+    assert transition.state is not None and transition.state.info.complete
+    assert transition.state.snapshot.table.escrow == 2
+    assert observe_betting(transition.state, actor).schema_version == 2
     if args.evaluation:
         from poker_pro_ai.adapters.pokerkit_evaluator import PokerKitEvaluator
 
