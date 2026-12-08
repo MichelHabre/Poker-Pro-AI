@@ -1,7 +1,7 @@
 # Future optimization candidates after V0.2B
 
 Status: recorded candidates only. No optimization is implemented or authorized by
-release preparation; V0.2C and later work require separate approval. Preserve the
+release preparation; future implementation requires separate approval. Preserve the
 mathematically validated implementation until a separately reviewed change proves
 identical semantics against independent references and records measured tradeoffs.
 
@@ -25,3 +25,24 @@ caching, native evaluator, sampling shortcut, streaming planner or budget redesi
 was added in V0.2B release preparation. No paid service or large-scale training is
 required or authorized. Static range-model uncertainty and future action/decision
 latency remain separate research questions.
+
+
+## V0.3B betting candidates — evaluate necessity in V0.3E
+
+Evidence: [validation](validation-v0.3b.md) and
+[raw timings/allocations](benchmarks/v0.3b-macos-python312.json). Normal validation
+is included. Current-street auditing costs O(history length) per call; repeatedly
+validating a long path can require quadratic total work. Branching at 90 actions
+measured 1.639 ms; retaining 100 siblings traced 79.2–119.4 kB incremental Python
+allocations, excluding parent storage. These are not RSS or training-throughput data.
+
+Candidates only, not implemented:
+- Incremental betting-state validation with independently established equivalence.
+- Explicit trusted internal transition boundaries without weakening external checks.
+- Persistent or structurally shared action histories with immutable sibling isolation.
+- Reduced redundant validation where correctness and provenance remain preserved.
+- Repeated-branch and large-tree memory benchmarks, including RSS and sustained work.
+
+Assess necessity during separately approved V0.3E training-readiness validation.
+Preserve independent closure/accounting, atomic rejection, replay audit, hidden-card
+isolation and deterministic behavior. No speedup or training readiness is promised.

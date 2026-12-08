@@ -1,7 +1,7 @@
 # ADR 0005 — PP-owned heads-up betting transitions
 
-Date: 2026-12-08. Status: selected implementation architecture within explicitly
-authorized V0.3B fallback; final milestone review/merge remains gated. Preserve
+Date: 2026-12-08. Status: approved by the project owner for V0.3B heads-up betting.
+Final approval covers PR #11 head cd73c49; merge acf2e33 preserves five commits. Preserve
 [nlhe-cash-v1](../game-rules-v1.md) and all ADR 0004 evidence.
 
 ## Bounded final investigation, before production implementation
@@ -69,3 +69,17 @@ Complete hand/deal/system-event replay, side-pot settlement, multiway executable
 rights/closure, concurrency integration, arbitrary tree/history memory growth and
 training readiness remain later work. No claims that local immutable branching or
 fixed action replay satisfy V0.3D/E. No action strategy, CFR, training or paid service.
+
+
+## Final approval record — V0.3B publication
+
+The owner approved PP ownership of betting rules, legal-action generation, immutable
+transitions, accounting and observations. Selection follows the bounded failure to
+establish a clean supported PokerKit adapter meeting PP rule/RNG requirements; it
+is not production adoption of PokerKit's complete simulator. The existing optional
+PokerKit hand evaluator is unchanged; simulator comparisons remain research-only.
+Exactly two occupied seats execute. Multiway scalar fixtures and 2–9-seat config
+contracts do not establish multiway runtime. Rules remain nlhe-cash-v1; schema-2
+betting state composes schema-1 physical snapshots. Imported postflop origins remain
+trusted for previous hand/deal provenance. Complete settlement, hand orchestration
+and replay remain separate milestones. All ADR 0004 findings remain preserved.

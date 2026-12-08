@@ -1,14 +1,14 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Authorized scope is V0.3B: bounded simulator architecture resolution, the
-  evidence-justified PP-owned heads-up betting fallback, immutable state/legality/
-  transitions, explicit unmatched returns, independent tests and benchmarks.
-- Work on feature/v0.3b-betting-mechanics from validated alpha.1 commit 6b85065.
-  Publish a review PR and verify final-head CI; do not merge/tag/release without
-  final approval. Package remains 0.3.0a1; intended approved release is
-  v0.3.0-alpha.2 / Python 0.3.0a2. Preserve every historical tag/commit/evidence file.
-- ADR 0005 documents bounded source/fixture evidence for the authorized fallback.
+- V0.3B is completed and publication-approved as v0.3.0-alpha.2 / Python 0.3.0a2.
+  Approved PR #11 head cd73c49 merged as acf2e33, retaining all five commits.
+  Release preparation requires its own validated PR and history-preserving merge,
+  final-main CI, annotated immutable tag and Python 3.11–3.13 tag CI before release.
+  Preserve all historical tags, commits and evidence. Do not begin V0.3C without
+  separate implementation approval; release approval is not next-milestone approval.
+- ADR 0005 is approved for PP-owned heads-up betting rules, legality, transitions,
+  accounting and observations; preserve bounded source/fixture selection evidence.
   PokerKit remains evaluation and research comparison only; no full production
   simulator adoption, monkeypatch, ambient RNG save/restore or private-state mutation.
 - Preserve nlhe-cash-v1 semantics. Runtime is heads-up only; 2–9-seat contracts and
