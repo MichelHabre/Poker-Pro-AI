@@ -4,6 +4,7 @@ Status: V0.2A/B/C mathematical foundation completed in separate alpha.1/alpha.2/
 alpha.3 prereleases. Consolidated v0.2.0 is the approved regular
 release, package metadata 0.2.0; the project remains pre-1.0. V0.3A contracts/feasibility are completed (v0.3.0-alpha.1, Python 0.3.0a1).
 V0.3B heads-up betting is completed as v0.3.0-alpha.2 (Python 0.3.0a2); ADR 0005 is approved.
+V0.3C settlement is completed as v0.3.0-alpha.3 (Python 0.3.0a3); ADR 0006 is approved.
 No strategic intelligence is implemented.
 Card/deck/evaluator and showdown-scenario contracts exist. V0.3A adds typed game-state and action contracts; strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system
@@ -224,7 +225,7 @@ resource budgets and tree memory before training. Scalar multiway reopening test
 do not expose multiway runtime. See [V0.3B report](validation-v0.3b.md).
 
 
-## V0.3C settlement boundary (development, awaiting review)
+## V0.3C settlement boundary (completed, alpha.3 prerelease)
 
 Three new standard-library core modules: settlement_types (immutable accounting/
 ledger contracts), settlement (layers, eligibility, evaluator-port winner selection,
@@ -252,3 +253,12 @@ must introduce unique hand/application identity before mutable bankroll integrat
 General 2–9-player accounting fixtures do not execute multiway betting or prove
 history reachability. No automatic streets, full hand/system-event replay or training
 readiness. See [validation](validation-v0.3c.md); V0.3D remains gated.
+
+
+V0.3C final approval establishes ADR 0006 within its bounded scope, Python 0.3.0a3.
+The existing privileged exception path suppresses displayed evaluator chaining but
+may retain Python exception context internally. Future policy-facing adapters must
+return sanitized selected error records rather than raw exceptions or chains.
+[Proposed V0.3D requirements](roadmap.md#proposed-v03d-requirements--planning-only)
+include full lifecycle/hand identity/cross-street refunds/replay and public provenance
+completeness. They remain planning only; no production behavior changes in publication.

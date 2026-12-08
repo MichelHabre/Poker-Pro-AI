@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); later submilestones require separate approval. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); later submilestones require separate approval. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | v0.2.0 (completed, regular release) | Consolidate mathematical foundation without new functionality | Full regression on 3.11–3.13, independent cross-module review, wheel/source installation, fingerprint/documentation compatibility and final-head PR CI; final approval and history-preserving PR #7 merge; publication evidence in release record |
 | V0.3A (completed, alpha.1 prerelease) | Game-state architecture and simulator feasibility | Immutable contracts, formal cash rules, hidden-information projection, bounded independently derived fixtures, measured prototypes; owner-approved further hybrid investigation, no production simulator |
 | V0.3B (completed, alpha.2 prerelease) | Betting mechanics | Reviewed provider choice; legal actions, per-player reopening, short blinds, chip-conserving atomic betting transitions |
-| V0.3C (development, awaiting review) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
+| V0.3C (completed, alpha.3 prerelease) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
 | V0.3D (approval required) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
 | V0.3E (approval required) | Simulator validation and training readiness | Cross-module independent validation, bounded memory/throughput and information-set review; no training authorization implied |
 | V0.3.0 (approval required) | Consolidated simulator release | Full regression, compatibility, evidence preservation and separately approved publication |
@@ -122,7 +122,7 @@ Final technical/publication approval authorizes alpha.2. Do not begin V0.3C with
 offline-analysis milestones remain unchanged.
 
 
-## V0.3B completed; proposed V0.3C scope (not implementation authorization)
+## Historical V0.3B planning gate (superseded by V0.3C approval below)
 
 ADR 0005 is approved for PP-owned heads-up rules, legality, transitions, accounting
 and observations. See [alpha.2 release notes](release-notes-v0.3b.md) and the
@@ -130,7 +130,7 @@ and observations. See [alpha.2 release notes](release-notes-v0.3b.md) and the
 Preserve schema-2 composition, schema-1 snapshots and nlhe-cash-v1. Full PokerKit
 simulator adoption remains unapproved; evaluation adapter is unchanged.
 
-Proposed V0.3C: main/side-pot construction from contribution layers; exclude folded
+At alpha.2 publication, proposed V0.3C scope was main/side-pot construction from contribution layers; exclude folded
 players from eligibility; reconcile unmatched returns; determine winners through
 HandEvaluator; split pots and allocate multiple odd chips; produce a final settlement
 ledger with exactly conserved integer payouts. Require independent mathematical/rule
@@ -143,7 +143,7 @@ including history-audit boundaries, structural sharing, repeated branching and l
 memory. No optimizations are implemented during release preparation.
 
 
-## V0.3C authorized development outcome
+## V0.3C completed — alpha.3 prerelease
 
 [ADR 0006](decisions/0006-settlement-accounting.md) defines immutable net-escrow
 settlement with contribution-layer eligibility, new refunds, independent pot winners,
@@ -156,6 +156,33 @@ still trusted; covered gross wagers are not a complete whole-hand refund ledger.
 [Validation](validation-v0.3c.md) distinguishes abstract reference cases, reachable
 heads-up fold trees and manually prepared river integration. No full reachability,
 automatic progression, full system replay, strategy or training authorization.
-Final-head branch/PR CI and owner approval are required before alpha.3 publication;
-package remains 0.3.0a2. V0.3D requires separate approval. Future V0.3E must evaluate
+Final technical/publication approval is granted; alpha.3 uses Python 0.3.0a3.
+V0.3D implementation requires separate approval. Future V0.3E must evaluate
 existing evaluator/history-audit candidates; this milestone does not optimize them.
+
+
+## Proposed V0.3D requirements — planning only
+
+V0.3C is completed; [ADR 0006](decisions/0006-settlement-accounting.md) is approved.
+The [official alpha.3 prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.3)
+records final release commit, release-preparation PR and verified main/tag CI.
+Future V0.3D requires separate implementation approval and must address:
+
+- Complete immutable hand lifecycle; automatic preflop/flop/turn/river progression.
+- Explicit correct burn/community-card consumption and automatic all-in runouts.
+- Automatic terminal settlement; unique hand identities and once-only application
+  records before mutable external bankroll integration.
+- Complete cross-street refund provenance, with public completeness indication
+  where applicable; no double credit of previously returned chips.
+- Full public betting and privileged system-event histories, with explicit separation
+  between player-visible history and privileged replay artifacts.
+- Deterministic replay from explicit initial deck/configuration and validated events;
+  private RNG ownership for seeded initialization, no ambient RNG workaround.
+- Normal full-hand execution without trusted externally prepared postflop origins.
+- Immutable branching/sibling isolation and correct observations at every transition.
+- Selected sanitized policy-facing error records, never raw privileged Python
+  exceptions or evaluator exception chains. Current settlement suppresses displayed
+  chaining, but Python internal exception context may still exist.
+
+This list is a design gate, not an implementation or readiness claim. No V0.3D
+functionality or performance optimization is introduced during publication.
