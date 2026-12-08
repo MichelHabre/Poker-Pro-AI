@@ -4,6 +4,26 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.3A (development, 2026-12-08)
+
+Intended after final approval: v0.3.0-alpha.1 / Python 0.3.0a1. Current package
+remains 0.2.0. Feature branch/PR publication only; no merge, tag or release yet.
+
+- Immutable typed configuration, action, player/table/private/omniscient snapshots
+  and proposed Simulator port. Derived all-in/escrow avoid mutable duplicate state.
+- Validated selected-field observations isolate private cards, undealt/burned cards,
+  deck order and seed, including repr/nested dataclass projections.
+- Versioned [cash NLHE specification](docs/game-rules-v1.md), heads-up-first,
+  2–9 seat contract limits, explicit amount and terminal escrow conventions.
+- Bounded PokerKit 0.7.8 rules/replay/copy prototype; independent arithmetic
+  fixtures expose nominal short-BB and multiple-odd-chip convention mismatches.
+  [ADR 0004](docs/decisions/0004-simulator-feasibility.md) recommends a gated adapter
+  investigation, not production adoption. No third-party core dependency added.
+- 144 new normal checks, retaining the 305 baseline and exhaustive five-card test;
+  [validation](docs/validation-v0.3a.md) and [raw resource measurements](docs/benchmarks/v0.3a-macos-python312.json).
+- V0.3 split into separately approved A/B/C/D/E and consolidated V0.3.0 milestones;
+  later CFR/self-play/offline-analysis roadmap preserved. No strategy or training.
+
 ## v0.2.0 — Mathematical Foundation (regular release, 2026-12-07)
 
 Final technical/publication approval granted at

@@ -1,0 +1,267 @@
+{
+  "milestone": "V0.3A feasibility only",
+  "source_revision": "977bc5b3cc15222e12dfba7807b582ed03006f08",
+  "source_tree_status": "M docs/benchmarks/v0.3a-macos-python312.json\n M docs/validation-v0.3a.md",
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "python": "3.12.16",
+  "machine": "arm64",
+  "hardware": "Apple M4 Max",
+  "memory_bytes": "38654705664",
+  "pokerkit": "0.7.8",
+  "pokerkit_metadata": {
+    "requires_python": ">=3.11",
+    "license": "MIT",
+    "requires_dist": null
+  },
+  "inspected_state_source_sha256": "67afb6a67b873136f8b4dd0ec6b4b1a33f8f65a3262a11e74ab4f19960afa461",
+  "methodology": "20 warmups; five batch means by default; median; discarded results; single-threaded no-shuffle initialization patch; explicit cards; complete-hand/fixture RNG save/restore; no cold-import, RSS, concurrency or tree/training throughput. Projection includes full validation. Transition-only excludes per-op init/deal, includes timer overhead. Complete checkdown includes init, holes, burns, board, actions and settlement.",
+  "source_sha256": {
+    "scripts/benchmark_game_state.py": "2d082cf6536a16eb94b885bd7580570ea952f7b1e23f5e0f91cdc7a6752b1cea",
+    "scripts/simulator_feasibility.py": "c8030a89271434a1dcab86d63173d86c15b6a3074571b2ae8adb61f833ce26bb",
+    "src/poker_pro_ai/core/game_actions.py": "3cb4aa4aafe0e2bace053e48db908768b974a7ff16c7781b2ad88ccb88e22214",
+    "src/poker_pro_ai/core/game_config.py": "36d9d9b0bfadea8d8db5336fa8c19077be9d0d07a6b0a8fb74930a7a81a00e7b",
+    "src/poker_pro_ai/core/game_state.py": "4a7b1b5dcd62ab6621aa56684e061eddcf22163cd429b5368de49f50a4885d7e"
+  },
+  "fixtures": {
+    "heads_up_raise_to": [
+      2,
+      6
+    ],
+    "fold_uncalled_return_stacks": [
+      201,
+      199
+    ],
+    "heads_up_postflop_actor": 0,
+    "heads_up_split_stacks": [
+      200,
+      200
+    ],
+    "side_pot_layers": [
+      [
+        150,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        100,
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "side_pot_stacks": [
+      150,
+      100,
+      100
+    ],
+    "short_raise_reopens": false,
+    "full_raise_minimum": 26,
+    "cumulative_short_raise_minimum": 26,
+    "checked_then_short_open_minimum": 3,
+    "odd_chip_stacks": [
+      9,
+      11,
+      10
+    ],
+    "multiple_odd_chips_gap": {
+      "pp_stacks": [
+        9,
+        9,
+        11,
+        11,
+        10
+      ],
+      "observed_stacks": [
+        9,
+        9,
+        12,
+        10,
+        10
+      ]
+    },
+    "short_big_blind_gap": {
+      "pp_call": 2,
+      "observed_call": 1,
+      "pp_min_raise_to": 4,
+      "observed_min_raise_to": 3
+    },
+    "copy_and_explicit_replay": true,
+    "upstream_reserved_shuffle_consumes_rng": true
+  },
+  "measurements": {
+    "contract_construct_2": {
+      "operations_per_batch": 500,
+      "repeats": 5,
+      "warmup_operations": 20,
+      "batch_seconds": [
+        0.012879082991275936,
+        0.012920457986183465,
+        0.012967207992915064,
+        0.012925707967951894,
+        0.012936084007378668
+      ],
+      "median_batch_mean_microseconds": 25.851415935903788,
+      "operations_per_second": 38682.600693107415,
+      "separate_memory_operations": 100,
+      "max_single_operation_traced_python_bytes": 7614,
+      "excluded_setup_per_transition": false
+    },
+    "contract_construct_9": {
+      "operations_per_batch": 500,
+      "repeats": 5,
+      "warmup_operations": 20,
+      "batch_seconds": [
+        0.020279916003346443,
+        0.020260166027583182,
+        0.02072362502804026,
+        0.020004999998491257,
+        0.020496084005571902
+      ],
+      "median_batch_mean_microseconds": 40.559832006692886,
+      "operations_per_second": 24654.934464102003,
+      "separate_memory_operations": 100,
+      "max_single_operation_traced_python_bytes": 9819,
+      "excluded_setup_per_transition": false
+    },
+    "contract_validate_2": {
+      "operations_per_batch": 500,
+      "repeats": 5,
+      "warmup_operations": 20,
+      "batch_seconds": [
+        0.004993457987438887,
+        0.005030375032220036,
+        0.00503674999345094,
+        0.004987874999642372,
+        0.005021125019993633
+      ],
+      "median_batch_mean_microseconds": 10.042250039987266,
+      "operations_per_second": 99579.27715582633,
+      "separate_memory_operations": 100,
+      "max_single_operation_traced_python_bytes": 3336,
+      "excluded_setup_per_transition": false
+    },
+    "contract_validate_9": {
+      "operations_per_batch": 500,
+      "repeats": 5,
+      "warmup_operations": 20,
+      "batch_seconds": [
+        0.0055068329675123096,
+        0.005478749983012676,
+        0.005493999982718378,
+        0.005157459003385156,
+        0.005408541008364409
+      ],
+      "median_batch_mean_microseconds": 10.957499966025352,
+      "operations_per_second": 91261.69318736791,
+      "separate_memory_operations": 100,
+      "max_single_operation_traced_python_bytes": 3336,
+      "excluded_setup_per_transition": false
+    },
+    "observation_2_including_validation": {
+      "operations_per_batch": 500,
+      "repeats": 5,
+      "warmup_operations": 20,
+      "batch_seconds": [
+        0.006193291977979243,
+        0.006215333996806294,
+        0.006350375013425946,
+        0.006264667026698589,
+        0.006246583012398332
+      ],
+      "median_batch_mean_microseconds": 12.493166024796665,
+      "operations_per_second": 80043.7613664288,
+      "separate_memory_operations": 100,
+      "max_single_operation_traced_python_bytes": 3416,
+      "excluded_setup_per_transition": false
+    },
+    "observation_9_including_validation": {
+      "operations_per_batch": 500,
+      "repeats": 5,
+      "warmup_operations": 20,
+      "batch_seconds": [
+        0.006924208020791411,
+        0.007054790970869362,
+        0.007642125012353063,
+        0.007469707983545959,
+        0.007180750020779669
+      ],
+      "median_batch_mean_microseconds": 14.361500041559339,
+      "operations_per_second": 69630.60941448998,
+      "separate_memory_operations": 100,
+      "max_single_operation_traced_python_bytes": 3416,
+      "excluded_setup_per_transition": false
+    },
+    "pokerkit_initialization_no_shuffle": {
+      "operations_per_batch": 500,
+      "repeats": 5,
+      "warmup_operations": 20,
+      "batch_seconds": [
+        0.00829083303688094,
+        0.00821383303264156,
+        0.008178249991033226,
+        0.008207667036913335,
+        0.008222832984756678
+      ],
+      "median_batch_mean_microseconds": 16.42766606528312,
+      "operations_per_second": 60872.91986737653,
+      "separate_memory_operations": 100,
+      "max_single_operation_traced_python_bytes": 11247,
+      "excluded_setup_per_transition": false
+    },
+    "pokerkit_complete_explicit_checkdown_and_replay": {
+      "operations_per_batch": 500,
+      "repeats": 5,
+      "warmup_operations": 20,
+      "batch_seconds": [
+        0.7694880000199191,
+        0.7655705420183949,
+        0.7648535830085166,
+        0.7634692499996163,
+        0.7630435000173748
+      ],
+      "median_batch_mean_microseconds": 1529.7071660170332,
+      "operations_per_second": 653.7198898033175,
+      "separate_memory_operations": 100,
+      "max_single_operation_traced_python_bytes": 40944,
+      "excluded_setup_per_transition": false
+    },
+    "pokerkit_deepcopy_dealt_state": {
+      "operations_per_batch": 500,
+      "repeats": 5,
+      "warmup_operations": 20,
+      "batch_seconds": [
+        0.0694956670049578,
+        0.0701973750256002,
+        0.06952733400976285,
+        0.07003504200838506,
+        0.0693599590449594
+      ],
+      "median_batch_mean_microseconds": 139.0546680195257,
+      "operations_per_second": 7191.416255508822,
+      "separate_memory_operations": 100,
+      "max_single_operation_traced_python_bytes": 34200,
+      "excluded_setup_per_transition": false
+    },
+    "pokerkit_raise_transition_only": {
+      "operations_per_batch": 500,
+      "repeats": 5,
+      "warmup_operations": 20,
+      "batch_seconds": [
+        0.004007585346698761,
+        0.004020465770736337,
+        0.004006621020380408,
+        0.003906254831235856,
+        0.003978362132329494
+      ],
+      "median_batch_mean_microseconds": 8.013242040760815,
+      "operations_per_second": 124793.43503082995,
+      "separate_memory_operations": 100,
+      "max_single_operation_traced_python_bytes": 1320,
+      "excluded_setup_per_transition": true
+    }
+  }
+}
