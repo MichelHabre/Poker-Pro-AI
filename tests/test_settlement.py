@@ -347,3 +347,70 @@ def test_seeded_reference_rotations_and_identity_relabeling():
         other=distribute(construct_pots(renamed),SeatId(button),tuple(replace(r,player=mapping[r.player]) for r in er) if reason is TerminalReason.SHOWDOWN else (),reason)
         assert [[(mapping[a.player],a.amount) for a in pay.allocations] for pay in payout]==[[(a.player,a.amount) for a in pay.allocations] for pay in other]
     assert random.getstate()==global_before
+
+
+@pytest.mark.parametrize('factory',[
+ lambda: Eligibility((PlayerId('p0'),PlayerId('p0'))),
+ lambda: Eligibility([PlayerId('p0')]),
+ lambda: ContributionLayer(2,1,(PlayerId('p0'),),Eligibility((PlayerId('p0'),))),
+ lambda: ContributionLayer(0,1,(PlayerId('p0'),),Eligibility((PlayerId('p1'),))),
+ lambda: ContributionLayer(0,MAX_CHIPS,(PlayerId('p0'),PlayerId('p1')),Eligibility(())),
+ lambda: Refund(PlayerId('p0'),0),
+ lambda: Refund('p0',1),
+ lambda: Allocation(PlayerId('p0'),-1),
+ lambda: WinnerRecord(-1,(PlayerId('p0'),)),
+ lambda: WinnerRecord(0,()),
+ lambda: PotPayout(WinnerRecord(0,(PlayerId('p0'),)),()),
+ lambda: Participant(PlayerId('p0'),SeatId(0),1,0,1,True),
+ lambda: PlayerSettlement(participants((1,1))[0],MAX_CHIPS,0),
+])
+def test_contract_guards(factory):
+    with pytest.raises(ValueError): factory()
+
+
+@pytest.mark.parametrize('field,value',[
+ ('schema_version',True), ('board',()), ('exposed',()), ('payouts',()), ('pots',()),
+])
+def test_public_contract_rejects_tampering(field,value):
+    r,_=showdown((1,1),(14,13))
+    with pytest.raises(ValueError): replace(r.observation(),**{field:value})
+
+
+def test_nested_privacy_and_exposed_fold_rejection():
+    r,_=showdown((1,1,1),(14,13,12),(False,False,True))
+    public=r.observation()
+    def walk(value):
+        if isinstance(value,dict):
+            for k,v in value.items():
+                assert k not in ('ranks','private','deck_order','burned','replay_seed','source','snapshot','origin','evaluator')
+                walk(v)
+        elif isinstance(value,(tuple,list)):
+            for x in value: walk(x)
+    walk(asdict(public))
+    board,holes=deal(3)
+    assert public.exposed==(holes[0],)
+    with pytest.raises(ValueError): replace(public,exposed=holes)
+    with pytest.raises(ValueError): replace(r,exposed=holes)
+
+
+def test_private_order_does_not_change_exposure_or_payouts():
+    ps=participants((2,3,3));board,holes=deal(3)
+    ev=Ranks((14,13,12),holes)
+    a=settle(ps,SeatId(1),TerminalReason.SHOWDOWN,board,holes,ev)
+    b=settle(ps,SeatId(1),TerminalReason.SHOWDOWN,board,holes[::-1],ev)
+    assert a==b
+
+
+def test_independent_validation_harness_smaller_domain():
+    from scripts.validate_settlement import check,reachable
+    assert check((2,4,6),(False,False,False),(14,13,12),0)
+    assert not check((1,2,2),(False,True,True),(14,13,12),0)
+    assert reachable(2)['terminal_fold_settlements']>0
+
+
+def test_result_and_ledger_independent_branches():
+    r,_=showdown((2,2,2),(14,13,12))
+    tied,_=showdown((2,2,2),(14,14,14))
+    assert [e.award for e in r.entries]==[6,0,0]
+    assert [e.award for e in tied.entries]==[2,2,2]
+    assert hash(r)!=hash(tied)

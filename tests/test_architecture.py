@@ -95,6 +95,12 @@ from poker_pro_ai.core.decision_math import TerminalCall
 from poker_pro_ai.core.equity_value import value_equity
 assert ChipDistribution([(-1,0.5),(1,0.5)]).mean == 0
 assert value_equity(source, TerminalCall(150,50).equity_model).net_value == 50
+from poker_pro_ai.core.settlement import construct_pots
+from poker_pro_ai.core.settlement_types import Participant
+from poker_pro_ai.core.game_config import PlayerId, SeatId
+ps = (Participant(PlayerId('a'),SeatId(0),10,9,1),Participant(PlayerId('b'),SeatId(1),10,9,1))
+assert construct_pots(ps).pots[0].amount == 2
+from poker_pro_ai.core.settlement_integration import settle_betting
 from poker_pro_ai.core.game_config import GameConfig
 from poker_pro_ai.core.game_actions import Action, ActionKind
 from poker_pro_ai.core.game_state import TableState, SimulatorState, observe
