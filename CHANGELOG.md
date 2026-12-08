@@ -4,6 +4,28 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.3B Betting Mechanics (development)
+
+Intended after final approval: v0.3.0-alpha.2 / Python 0.3.0a2; installed metadata
+stays 0.3.0a1. Feature branch/PR only; no merge, tag, release or V0.3C yet.
+
+- Bounded final provider audit selects the owner-authorized PP heads-up betting
+  fallback; PokerKit remains hand evaluation/research comparison, not a production
+  simulator. [ADR 0005](docs/decisions/0005-betting-engine.md) records justification.
+- Schema-2 immutable betting envelope, per-player last-action/reopening metadata,
+  outstanding response queue, compact legal bounds and atomic typed transitions.
+  Compatible schema-1 snapshots/cards/math remain unchanged.
+- Explicit deck/blind/hole-card initialization, integer conservation, full/short
+  wagers, exact capped calls, BB option, no meaningless all-in responses, closed
+  rounds and terminal-awaiting-settlement states. Uncalled excess is an explicit
+  refund, not winnings. No RNG or external provider in betting core.
+- Independent ledgers/rights fixtures, bounded all-amount searches, private-seeded
+  properties, differential agreement cases, hidden-information/branch/replay tests;
+  all 449 baseline tests and exhaustive hand validation retained: 529 normal tests.
+- [Validation and measured resources](docs/validation-v0.3b.md), raw search/benchmark
+  artifacts and rules-v1 clarifications. No payoff settlement, automatic streets,
+  full replay serialization, strategic policy, training or paid services ($0).
+
 ## v0.3.0-alpha.1 — V0.3A (approved prerelease, 2026-12-08)
 
 Final technical/publication approval granted at PR #9 head

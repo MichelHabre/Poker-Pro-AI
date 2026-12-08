@@ -1,29 +1,22 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- V0.3A received final technical/publication approval at PR #9 head
-  178298fa1d27049b263d601092617290dd6d8886. Merge c0378bf preserves all six
-  implementation commits. Authorization covers a separately validated release PR,
-  history-preserving merge, final-main CI, annotated v0.3.0-alpha.1, tag CI and
-  official prerelease. Do not introduce production functionality/optimizations.
-- Release metadata is Python 0.3.0a1 / Git v0.3.0-alpha.1. Preserve all five previous
-  published tags and every historical commit/report/reference/raw artifact.
-- ADR 0004's gated hybrid is owner-approved for further investigation ONLY.
-  PP owns rules, contracts, observations, accounting and reproducibility. PokerKit
-  is approved for hand evaluation only, not complete production simulation.
-- Production adoption must independently resolve short-BB bring-in, multiple odd
-  chips, global RNG/concurrency, stable seats/players, action amounts, state/history,
-  atomic rejection, hidden information, deterministic replay and branching/training
-  suitability. Never silently change PP rules or call production monkeypatching /
-  global RNG save/restore concurrency-safe. If a clean adapter fails, investigate
-  an alternative provider or a narrowly justified independent simulator.
-- No implementation of adoption resolutions is authorized during publication.
-- V0.3B betting, V0.3C pots/payouts, V0.3D complete simulation/replay,
-  V0.3E training-readiness validation and consolidated V0.3.0 need separate approval.
-  Do not implement a complete simulator, legal-action generator or settlement in
-  V0.3A. No strategy, training, neural networks, websites, APIs or paid services.
-- Core stays stdlib-only. No PokerKit simulator is adopted in production by this
-  feasibility study. Any future adoption requires review of ADR 0004 and its gates.
+- Authorized scope is V0.3B: bounded simulator architecture resolution, the
+  evidence-justified PP-owned heads-up betting fallback, immutable state/legality/
+  transitions, explicit unmatched returns, independent tests and benchmarks.
+- Work on feature/v0.3b-betting-mechanics from validated alpha.1 commit 6b85065.
+  Publish a review PR and verify final-head CI; do not merge/tag/release without
+  final approval. Package remains 0.3.0a1; intended approved release is
+  v0.3.0-alpha.2 / Python 0.3.0a2. Preserve every historical tag/commit/evidence file.
+- ADR 0005 documents bounded source/fixture evidence for the authorized fallback.
+  PokerKit remains evaluation and research comparison only; no full production
+  simulator adoption, monkeypatch, ambient RNG save/restore or private-state mutation.
+- Preserve nlhe-cash-v1 semantics. Runtime is heads-up only; 2–9-seat contracts and
+  multiway rule fixtures do not imply executable multiway games. Keep schema-1
+  snapshots compatible through explicit schema-2 betting composition.
+- V0.3C payouts/side pots, V0.3D complete automatic progression/replay and V0.3E
+  training readiness require separate approval. No payouts, full simulator/replay
+  serialization, strategy, CFR, training, neural networks, websites or APIs now.
 - Policy observations must be immutable selected public fields plus own cards,
   never omniscient references, hidden hands/deck/burns/RNG/seed/debug payloads.
 - All snapshots are post-hole-deal/pre-settlement; escrow is not an eligible pot.

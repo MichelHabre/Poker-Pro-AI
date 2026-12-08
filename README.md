@@ -20,16 +20,36 @@ The project's long-term ambition is to develop a strategically competitive, comp
 
 **[V0.2.0 — Mathematical Foundation](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0) is the consolidated regular GitHub release, with Python package version 0.2.0.** The project remains pre-1.0 and under active research development. The three mathematical prereleases remain preserved; V0.3A is complete as the separately preserved alpha.1 prerelease; later submilestones require approval. No trained strategy, professional-level strategic performance or GTO convergence has been established.
 
-**V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. No playable betting engine, strategy, trained model, API service, or user interface has been implemented.**
+**V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. Those mathematical prereleases contain no executable betting. V0.3B development below adds per-street betting; no complete playable simulator, strategy, trained model, API service or user interface is implemented.**
 
 > The objective is to evaluate decisions with incomplete information, rather than predict the winning cards. Optimality must be established for a specified game and method; it is not assumed.
+
+## V0.3B development — betting mechanics awaiting review
+
+The feature branch implements a **PP-owned heads-up, per-street betting engine**:
+explicit-deck initialization, compact legal-action bounds, atomic immutable
+transitions, per-player reopening, response obligations and explicit unmatched
+refunds. Schema-2 betting state composes unchanged schema-1 snapshots; observations
+remain selected public values plus own cards. Runtime accepts **exactly two seats**.
+No complete simulator, payouts, automatic streets or full replay serialization.
+
+The bounded final provider investigation supports the authorized independent
+fallback; PokerKit stays approved for evaluation/research comparison only. PP rules
+remain `nlhe-cash-v1`. Multiple odd-chip settlement is designed for V0.3C, not
+implemented here. See [ADR 0005](docs/decisions/0005-betting-engine.md) and
+[V0.3B validation](docs/validation-v0.3b.md) for independent fixtures, 529 normal
+tests, bounded search, benchmark measurements and remaining gates.
+
+Package version remains **0.3.0a1** until final publication approval; intended
+prerelease is v0.3.0-alpha.2. Merge/tag/release and V0.3C require separate approval.
+No strategic action selection, trained intelligence or full decision latency claim.
 
 ## V0.3A — completed contracts and simulator feasibility
 
 The [v0.3.0-alpha.1 prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.1) adds immutable library-neutral configuration, player/table/action
 and omniscient-state contracts, plus a validated observation projection. Core stays
-standard-library-only; no production betting, legal-action generation, settlement
-or complete simulator is implemented. Configurations support 2–9 occupied seats;
+standard-library-only. That V0.3A release contains no executable betting or settlement;
+V0.3B development above adds per-street betting only, not a complete simulator. Configurations support 2–9 occupied seats;
 that is structural support, **not multiway simulation**. Python package version is **0.3.0a1**. The released 305-test baseline is retained.
 
 [Rules v1](docs/game-rules-v1.md), [feasibility ADR](docs/decisions/0004-simulator-feasibility.md)
@@ -43,7 +63,7 @@ future gated adapter trial but expose short-big-blind and multiple-odd-chip
 convention mismatches, global-RNG initialization and mutable-state concerns.
 No complete simulator adoption, training throughput or full decision latency is
 established. Owner review approves the gated hybrid for **further investigation
-only**, with all production adoption gates retained. V0.3B requires separate approval.
+only**, with all production adoption gates retained. V0.3B development is now separately authorized; final publication remains gated.
 [Release notes](docs/release-notes-v0.3a.md) retain the implementation/release PRs,
 final commit, CI, performance limitations and outstanding adoption decisions.
 
@@ -183,7 +203,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 - [x] **V0.3A — Game-State Architecture and Simulator Feasibility (v0.3.0-alpha.1 prerelease)**
   - Immutable configuration/state/actions, formal rules and isolated observations
   - Bounded PokerKit fixtures, measured prototypes and proposed adoption gates
-- [ ] **V0.3B — Betting Mechanics (separate approval required)**
+- [ ] **V0.3B — Betting Mechanics (development, awaiting review)**
 - [ ] **V0.3C — Pot Construction and Payouts (separate approval required)**
 - [ ] **V0.3D — Complete Simulation and Deterministic Replay (separate approval required)**
 - [ ] **V0.3E — Simulator Validation and Training Readiness (separate approval required)**
@@ -207,7 +227,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 
 V0.7–V1.0 milestones and release criteria have not been defined in the existing roadmap. A professional-level release remains a long-term objective without a promised date or strength level.
 
-All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A received final approval; V0.3B and later scopes remain unapproved.
+All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A received final approval; V0.3B development is authorized; V0.3C and later scopes remain gated.
 
 ## Performance and Validation
 
@@ -286,10 +306,11 @@ Existing documentation remains available:
 
 ## Current Development Status
 
-Current prerelease: **v0.3.0-alpha.1**, Python **0.3.0a1**: 449 normal tests plus
+Current released prerelease: **v0.3.0-alpha.1**, Python **0.3.0a1**: 449 normal tests plus
 retained exhaustive validation, strict typing and Python 3.11–3.13 CI. Structural
-snapshots are not executable betting legality. No complete betting, payout or replay
-engine, multiway runtime or trained strategic policy exists. Production simulator
+V0.3A snapshots alone do not establish betting legality; V0.3B now validates
+heads-up per-street actions. No complete payout/replay engine, multiway runtime
+or trained strategic policy exists. Production simulator
 adoption remains unresolved. See the [V0.3A validation](docs/validation-v0.3a.md)
 and [official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.1)
 for release preparation, validated commit and final-main/tag CI evidence.
@@ -313,7 +334,7 @@ Approximately **95%** of cumulative engine time in a separate 1,000-sample profi
 
 See the preserved [V0.2B validation/review report](docs/validation-v0.2b.md), [raw workload data](docs/benchmarks/v0.2b-macos-python312.json), [calibration observations](docs/benchmarks/v0.2b-calibration-python312.json), and historical [V0.2A report](docs/validation-v0.2a.md). PokerKit 0.7.8 remains an optional hand-evaluation adapter behind the library-neutral port; the core has no mandatory third-party dependency. Evaluator correctness and equity accuracy do not establish strategic strength.
 
-V0.2C [mathematical workloads](docs/validation-v0.2c.md) use exact rational expectations relative to the current decision (committed chips are sunk), explicit terminal assumptions and supplied behavior probabilities. On the documented M4 Max/CPython 3.12.16 environment, median batch means were **2.48 µs** for terminal call EV, **7.18 µs** for hypothetical bet EV, **183.10 µs** per 101-point sensitivity grid, and **8.92/13.61 µs** for integration over precomputed exact/estimated equity. Five timed batches retain raw measurements and separate allocation peaks. These figures exclude equity computation and do not establish full decision latency or strategic strength. Sampling uncertainty is propagated through fixed affine models; opponent-model uncertainty is not estimated. Only V0.3A contracts and bounded feasibility research are authorized. Existing nonblocking GitHub Actions Node.js 20 deprecation warnings remain; the runner forces these actions to Node.js 24. No workflow dependency upgrade or production optimization was included in release preparation.
+V0.2C [mathematical workloads](docs/validation-v0.2c.md) use exact rational expectations relative to the current decision (committed chips are sunk), explicit terminal assumptions and supplied behavior probabilities. On the documented M4 Max/CPython 3.12.16 environment, median batch means were **2.48 µs** for terminal call EV, **7.18 µs** for hypothetical bet EV, **183.10 µs** per 101-point sensitivity grid, and **8.92/13.61 µs** for integration over precomputed exact/estimated equity. Five timed batches retain raw measurements and separate allocation peaks. These figures exclude equity computation and do not establish full decision latency or strategic strength. Sampling uncertainty is propagated through fixed affine models; opponent-model uncertainty is not estimated. V0.3B heads-up betting development is authorized; settlement and later research remain gated. Existing nonblocking GitHub Actions Node.js 20 deprecation warnings remain; the runner forces these actions to Node.js 24. No workflow dependency upgrade or production optimization was included in release preparation.
 
 ## Responsible Use
 

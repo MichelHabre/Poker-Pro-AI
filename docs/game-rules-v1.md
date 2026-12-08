@@ -117,3 +117,35 @@ of tournament administration. Authoritative references accessed 2026-12-08:
 
 No proprietary rule text, paper or dataset is copied into the repository. Ambiguous
 future live-game situations are out of scope, never silently repaired by a policy.
+
+## V0.3B executable-boundary clarifications (same rules identifier)
+
+These clarify the already specified rules, not a behavioral change to nlhe-cash-v1:
+
+- Nominal preflop bring-in is a contestable wager level, not imaginary chips. When
+  two or more live funded players can contest it, retain BB despite a short poster.
+  In heads-up with one player already all-in, the sole funded player responds only
+  to real outstanding opposing chips; do not force an artificial nominal call and
+  refund or offer a meaningless raise/check. Return unmatched excess when closing.
+- Posting a blind is not a voluntary action. Equal commitments do not discharge
+  either player's initial response obligation; BB retains its option after a limp.
+- A full increment is measured from the prior highest contestable wager, not the
+  raiser's prior contribution. Short all-ins retain the previous full increment.
+  Unacted/checked players have rights; prior wagerers need the cumulative full
+  increment since their own last action. These general formulas are independently
+  tested with multiway fixtures; V0.3B runtime still accepts exactly two seats.
+- Free folds are permitted in-turn as already specified; the current generator
+  advertises them alongside check. A caller must supply the exact capped additional
+  amount; a zero-cost call must be check. No separate all-in request is introduced.
+- At close, normalize unmatched **street** contributions against the other player's
+  contribution (including folded dead chips). Emit an explicit refund with the
+  action revision; never treat it as winnings. Original all-in action events record
+  exhaustion at action time even if subsequent normalization restores a stack.
+- Terminal fold and closed-river snapshots await settlement with committed escrow.
+  Earlier all-in/closed streets await external runout/advance, not premature showdown.
+  Production street dealing and final payouts remain outside V0.3B.
+
+A caller-prepared postflop origin is an explicit trusted boundary with two live
+players, normalized equal prior totals, zero current-street contributions and valid
+cards/burns. It does not establish previous hand/deal reachability. Schema-2 betting
+replay audits the current street only; it is not full hand replay serialization.

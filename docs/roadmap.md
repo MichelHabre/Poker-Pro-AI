@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); later submilestones require separate approval. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B development is authorized; later submilestones require separate approval. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | V0.2C (completed) | Expected value and decision mathematics | Exact distributions, terminal pot models, pairwise metrics, source-preserving equity uncertainty, independent references and measured workloads; approved PR #5 merged preserving five commits; approved prerelease v0.2.0-alpha.3 |
 | v0.2.0 (completed, regular release) | Consolidate mathematical foundation without new functionality | Full regression on 3.11–3.13, independent cross-module review, wheel/source installation, fingerprint/documentation compatibility and final-head PR CI; final approval and history-preserving PR #7 merge; publication evidence in release record |
 | V0.3A (completed, alpha.1 prerelease) | Game-state architecture and simulator feasibility | Immutable contracts, formal cash rules, hidden-information projection, bounded independently derived fixtures, measured prototypes; owner-approved further hybrid investigation, no production simulator |
-| V0.3B (approval required) | Betting mechanics | Reviewed provider choice; legal actions, per-player reopening, short blinds, chip-conserving atomic betting transitions |
+| V0.3B (development, awaiting review) | Betting mechanics | Reviewed provider choice; legal actions, per-player reopening, short blinds, chip-conserving atomic betting transitions |
 | V0.3C (approval required) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
 | V0.3D (approval required) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
 | V0.3E (approval required) | Simulator validation and training readiness | Cross-module independent validation, bounded memory/throughput and information-set review; no training authorization implied |
@@ -82,7 +82,7 @@ Approved prerelease is v0.3.0-alpha.1 / Python 0.3.0a1. Preserve subsequent V0.4
 V0.5 bounded self-play and V0.6 offline-analysis milestones without advancing them.
 
 
-## V0.3B prerequisites — planning only, no implementation approval
+## V0.3B prerequisites — authorized bounded resolution
 
 - Final reviewed simulator architecture decision; gated hybrid investigation is
   not production adoption and must preserve PP-owned rules and contracts.
@@ -99,3 +99,23 @@ V0.5 bounded self-play and V0.6 offline-analysis milestones without advancing th
 
 The [official alpha.1 prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.1)
 records implementation/release PRs, final validated commit and main/tag CI.
+
+
+## V0.3B development outcome and remaining gates
+
+[ADR 0005](decisions/0005-betting-engine.md) selects the explicitly authorized PP-
+owned heads-up betting fallback after a bounded pinned-source investigation. Core
+owns legality/accounting/observations and consumes an explicit deck; no production
+PokerKit simulator adapter, shared globals or RNG workaround. Nominal bring-in
+formulas are independently tested, including multiway rule-only fixtures. Odd-chip
+resolution design is preserved for separately approved V0.3C settlement.
+
+[Validation](validation-v0.3b.md) covers 529 normal tests, current-street origin-based
+legality/accounting audit, bounded searches, random seeds, isolated observations and
+measured branching/history costs. The schema-2 envelope retains schema-1 contracts.
+Exactly two occupied seats execute; multiway state/rule fixtures are not runtime.
+A caller-prepared postflop origin is trusted for prior history/dealing. No complete
+street orchestration, replay serialization or payouts. Full large-tree/concurrency/
+training integration and all future complete-simulator gates remain V0.3C/D/E work.
+Do not merge/release alpha.2 or begin V0.3C before final approval. CFR/self-play and
+offline-analysis milestones remain unchanged.

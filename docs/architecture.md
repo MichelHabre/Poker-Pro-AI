@@ -174,3 +174,50 @@ suitability. No silent rule changes or production global patches/save-restore.
 If a clean adapter cannot pass the gates, consider another provider or a narrowly
 justified independent implementation. No such resolution is implemented by this
 release. See [V0.3B prerequisites](roadmap.md#v03b-prerequisites--planning-only-no-implementation-approval).
+
+
+## V0.3B PP-owned per-street betting boundary
+
+[ADR 0005](decisions/0005-betting-engine.md) documents evidence supporting the
+explicitly authorized independent heads-up betting fallback. PokerKit remains only
+an optional evaluator and research comparator; no full simulator adoption occurs.
+
+`betting_rules` owns scalar integer rights formulas and a private HU street reducer.
+`betting_state` owns schema-2 BettingState/RoundInfo, per-player WagerMark, typed
+refund/posting/result/observation records. `betting` initializes from an explicit
+52-card tuple and exposes open_round, legal_actions, apply_action and observe_betting.
+All three use only stdlib and existing core contracts. No RNG, I/O or third-party
+state in production betting. Stable configured seat order is retained for both HU
+button positions; no upstream indices or ambiguous action amounts cross a boundary.
+
+Schema 2 is composition, not a replacement: authoritative live money/cards remain
+in schema-1 SimulatorState/TableState. RoundInfo stores only rights/response metadata;
+highest wager, nominal bring-in, actor and completion are derived/cross-checked.
+Historical public origin is shared immutable provenance, not a second writable
+live table. Action events plus explicit refund events audit spending and normalized
+contributions. Full/short raise increments and per-player wager levels determine
+reopening. The response queue preserves the BB option even when money is equal.
+
+Current-street legality/reachability is replay-audited from origin on construction,
+validation and public calls. An imported postflop origin is trusted for PRIOR
+street/deal provenance: two live players, normalized equal prior totals, zero new
+street contributions and valid physical snapshot are checked, not whole-hand history.
+Initialization posts blinds and deals two clockwise rounds, but open_round does not
+burn/deal/automatically progress. No full Simulator protocol implementation, payout,
+side-pot construction, winner selection or complete replay serialization is supplied.
+Closed early streets await external advance/runout; closed river/fold is terminal
+awaiting settlement. No artificial nominal call/refund or raise versus all-in players.
+
+observe_betting projects the existing safe observation plus immutable public
+RoundInfo/refunds and actor-only legal descriptors. No origin or privileged snapshot
+is nested in a policy view. Illegal requests return only fixed codes; rejected
+inputs and sibling branches remain unchanged. Shared card/deck/origin values are
+immutable. No full concurrent orchestration claim follows from pure threaded tests.
+
+Audit replay and tuple history growth make per-transition validation O(street
+history) and long-path repeated audit cost quadratic in action count. Benchmarks
+explicitly measure 2/10/50/90-action parents and retained branches. This is a known
+training-readiness limitation, not hidden behind constant-time claims. No premature
+cache/optimization is added; V0.3E must review efficient trusted-state validation,
+resource budgets and tree memory before training. Scalar multiway reopening tests
+do not expose multiway runtime. See [V0.3B report](validation-v0.3b.md).
