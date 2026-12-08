@@ -4,10 +4,15 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — V0.3C Pot Construction & Payouts (development)
+## v0.3.0-alpha.3 — V0.3C (approved prerelease, 2026-12-08)
 
-Package stays 0.3.0a2. Proposed v0.3.0-alpha.3 / Python 0.3.0a3 needs final approval;
-no merge, tag or release yet. V0.3D is not authorized.
+Final approval at PR #13 head 35ea336; merge
+9a48ffd9ac346b55b1cf5955e05ee6e17ecd6cce preserves all six incremental commits.
+A separately validated release-preparation PR aligns Python **0.3.0a3**, installed
+assertions, both CI wheel smoke modes and documentation. ADR 0006 is approved.
+[Release notes](docs/release-notes-v0.3c.md) and the
+[official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.3)
+record final commit, PRs and main/tag CI. No V0.3D implementation is authorized.
 
 - [ADR 0006](docs/decisions/0006-settlement-accounting.md) specifies net-escrow
   layers, refunds versus winnings, covered gross provenance and separate final ledgers.
@@ -19,7 +24,7 @@ no merge, tag or release yet. V0.3D is not authorized.
   absolute final balances, pure repeat calculation and distinct settled lifecycle.
 - Independent per-chip oracle, bounded/random/rotation/relabeling tests, actual and
   injected evaluation, privacy/invalid-input regression and installed-wheel coverage.
-  607 local normal tests and retained exhaustive 2,598,960-hand/7,462-value validation.
+  619 normal tests and retained exhaustive 2,598,960-hand/7,462-value validation.
 - [Validation](docs/validation-v0.3c.md) and raw artifacts record accounting, evaluator
   and integration performance separately. No existing production algorithm changed.
 - No multiway betting, automatic streets/full replay, rake/tournaments, trained

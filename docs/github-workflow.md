@@ -131,3 +131,17 @@ prerelease. Keep all six historical tags unchanged. ADR 0005 is approved within
 heads-up scope; no complete PokerKit simulator or V0.3C implementation is approved.
 The [official release record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.2)
 retains final commit, release-preparation PR and post-commit CI publication evidence.
+
+
+## V0.3C final publication approval
+
+Approved PR #13 head 35ea33620eace5fa1850cc72597a3f9b45ff715e passed all six
+branch/PR jobs and merged as 9a48ffd9ac346b55b1cf5955e05ee6e17ecd6cce, retaining
+all six implementation commits. Owner approval authorizes a separate validated
+release-preparation PR, history-preserving merge, Python 0.3.0a3 metadata/assertions/
+both wheel smoke modes, final-main CI, annotated v0.3.0-alpha.3 tag, Python3.11–3.13
+tag CI and official prerelease. Preserve all seven previous tags unchanged.
+ADR 0006 is approved for 2–9-player settlement math and terminal-only heads-up
+integration. No V0.3D implementation or optimization is authorized. The
+[official release record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.3)
+retains post-commit PR, final-main/tag CI and final release commit evidence.

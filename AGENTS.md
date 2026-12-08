@@ -1,13 +1,20 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Authorized V0.3C scope: integer contribution-layer pots/refunds, winner selection
-  through HandEvaluator, split/odd-chip payouts, immutable final ledger, terminal
-  heads-up integration, explicit exposure, independent validation and benchmarks.
-  Work on feature/v0.3c-pot-settlement from validated alpha.2 887b182. Keep package
-  0.3.0a2; intended alpha.3 / 0.3.0a3 needs final publication approval. Publish PR
-  and verify all six final-head CI checks; do not merge/tag/release yet. Preserve
-  all seven historical tags, commits and evidence. Do not begin V0.3D.
+- V0.3C is completed and publication-approved as v0.3.0-alpha.3 / Python 0.3.0a3.
+  Approved PR #13 head 35ea336 merged as 9a48ffd, retaining all six commits.
+  Release preparation requires a separate validated PR, history-preserving merge,
+  final-main CI, annotated tag and Python 3.11–3.13 tag CI before prerelease.
+  Preserve all historical commits/tags/evidence. Do not begin V0.3D; planning only.
+- ADR 0006 is approved: PP owns 2–9-player settlement mathematics; HandEvaluator
+  remains the evaluation boundary. Executable integration is heads-up terminal-only.
+  Settlement schema 1 composes game schema 1/betting schema 2; absolute balances
+  remain separate, old refunds are provenance only, never additive payout commands.
+  Preserve selected winner exposure and all nlhe-cash-v1 conventions.
+- Future policy-facing boundaries must return selected safe error records, never
+  raw privileged Python exceptions/evaluator exception chains. Displayed chaining
+  is suppressed today, but internal exception context may remain. V0.3D must plan
+  public refund-provenance completeness and complete hand/application identities.
 - ADR 0005 is approved for PP-owned heads-up betting rules, legality, transitions,
   accounting and observations; preserve bounded source/fixture selection evidence.
   PokerKit remains evaluation and research comparison only; no full production

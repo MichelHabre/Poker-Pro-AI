@@ -1,7 +1,7 @@
 # ADR 0006 — Integer settlement and explicit exposure boundary
 
-Status: V0.3C implementation decision, awaiting final milestone review. Base alpha.2
-887b182. Rules remain nlhe-cash-v1; ADRs 0004/0005 and their mismatch evidence remain.
+Status: approved by the project owner for V0.3C publication. Approved PR #13
+head 35ea336 merged as 9a48ffd, preserving six incremental commits. Base alpha.2 887b182. Rules remain nlhe-cash-v1; ADRs 0004/0005 and their mismatch evidence remain.
 
 ## Specification before implementation
 
@@ -60,8 +60,7 @@ loser ranks, deck, burns, seed, evaluator object or debug errors. Generic serial
 of privileged inputs/results is never a policy projection.
 
 No multiway betting, automatic streets, full replay, tournament/rake/multiple runouts,
-strategy or optimization. Proposed prerelease alpha.3 requires final approval;
-package remains 0.3.0a2. V0.3D remains gated.
+strategy or optimization. Approved prerelease alpha.3 uses Python 0.3.0a3. V0.3D remains gated.
 
 
 ## Review clarification — chip-unit compatibility
@@ -70,3 +69,24 @@ Final ledgers and public payout observations carry a validated chip-unit label.
 The integration boundary preserves GameConfig.chip_unit and rejects relabeling a
 settled result to another unit. Six regression cases cover invalid labels and
 custom-unit propagation; no released production module required correction.
+
+
+## Final approval record
+
+PP owns contribution layers, eligibility, refunds, winner determination and integer
+payout distribution. HandEvaluator remains the port; PokerKit stays optional for
+hand evaluation/research comparisons only. General settlement supports 2–9 players;
+executable betting integration remains exactly two-seat and terminal-only.
+Settlement schema 1 composes game schema 1 and betting schema 2. Final absolute
+balances remain separate from pre-settlement snapshots; prior returns are provenance
+only, never credited twice. Pure immutable calculation is not an additive bankroll
+command. Rules stay nlhe-cash-v1: odd chips go one each to distinct tied winners
+clockwise strictly after the button, independently restarted for each pot.
+Showdown exposes winners and legitimate prior exposures; other private information
+remains isolated. Fold reveals nothing additional and requires no evaluation.
+Imported postflop origins remain trusted. Complete hand identity and cross-street
+refund provenance remain future orchestration requirements. Preserve ADRs 0004/0005.
+
+Internal Python evaluator exception context can remain despite suppressed displayed
+chaining. Future policy boundaries must project safe selected error records, never
+raw privileged exceptions/chains; no error-boundary production change occurs here.
