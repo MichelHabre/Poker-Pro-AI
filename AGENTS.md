@@ -1,12 +1,13 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- V0.3B is completed and publication-approved as v0.3.0-alpha.2 / Python 0.3.0a2.
-  Approved PR #11 head cd73c49 merged as acf2e33, retaining all five commits.
-  Release preparation requires its own validated PR and history-preserving merge,
-  final-main CI, annotated immutable tag and Python 3.11–3.13 tag CI before release.
-  Preserve all historical tags, commits and evidence. Do not begin V0.3C without
-  separate implementation approval; release approval is not next-milestone approval.
+- Authorized V0.3C scope: integer contribution-layer pots/refunds, winner selection
+  through HandEvaluator, split/odd-chip payouts, immutable final ledger, terminal
+  heads-up integration, explicit exposure, independent validation and benchmarks.
+  Work on feature/v0.3c-pot-settlement from validated alpha.2 887b182. Keep package
+  0.3.0a2; intended alpha.3 / 0.3.0a3 needs final publication approval. Publish PR
+  and verify all six final-head CI checks; do not merge/tag/release yet. Preserve
+  all seven historical tags, commits and evidence. Do not begin V0.3D.
 - ADR 0005 is approved for PP-owned heads-up betting rules, legality, transitions,
   accounting and observations; preserve bounded source/fixture selection evidence.
   PokerKit remains evaluation and research comparison only; no full production
@@ -14,9 +15,11 @@
 - Preserve nlhe-cash-v1 semantics. Runtime is heads-up only; 2–9-seat contracts and
   multiway rule fixtures do not imply executable multiway games. Keep schema-1
   snapshots compatible through explicit schema-2 betting composition.
-- V0.3C payouts/side pots, V0.3D complete automatic progression/replay and V0.3E
-  training readiness require separate approval. No payouts, full simulator/replay
-  serialization, strategy, CFR, training, neural networks, websites or APIs now.
+- V0.3C general 2–9-player settlement mathematics does not authorize multiway
+  betting. V0.3D complete progression/replay and V0.3E readiness need approval.
+  No full simulator/replay serialization, strategy, CFR, training, neural networks,
+  websites or APIs now. Follow ADR 0006 net-escrow accounting; never credit old
+  refunds twice or force final balances into pre-settlement snapshots.
 - Policy observations must be immutable selected public fields plus own cards,
   never omniscient references, hidden hands/deck/burns/RNG/seed/debug payloads.
 - All snapshots are post-hole-deal/pre-settlement; escrow is not an eligible pot.
