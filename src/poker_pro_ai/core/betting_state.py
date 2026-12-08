@@ -153,6 +153,7 @@ class BettingState:
 
     @property
     def highest_outstanding(self) -> int:
+        """Current target level; an empty pending queue still means no obligation."""
         return _Cursor(self.snapshot.table.players, self.info, self.nominal_bring_in).highest
 
     @property

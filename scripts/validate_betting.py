@@ -68,6 +68,18 @@ def check_edge(parent: BettingState, child: BettingState, action: Action) -> Non
     if q.actor is not None:
         current = next(x for x in q.players if x.player == q.actor)
         assert not current.folded and not current.all_in
+    # Independent HU closure criterion, not the production pending queue:
+    # last live player OR no real response against an all-in OR both acted and matched.
+    live = [x for x in q.players if not x.folded]
+    funded = [x for x in live if x.stack > 0]
+    acted = {e.player for e in q.history[len(child.origin.history):]}
+    if len(live) == 1:
+        closed = True
+    elif len(funded) <= 1:
+        closed = not funded or funded[0].street_contribution >= max(x.street_contribution for x in live)
+    else:
+        closed = len(acted) == 2 and q.players[0].street_contribution == q.players[1].street_contribution
+    assert child.info.complete == closed
     assert parent.snapshot.private is child.snapshot.private
     assert parent.snapshot.deck_order is child.snapshot.deck_order
 
