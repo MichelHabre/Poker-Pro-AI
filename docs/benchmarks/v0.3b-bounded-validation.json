@@ -1,0 +1,71 @@
+{
+  "scope": "heads-up individual streets only; no full NLHE exhaustiveness",
+  "source_revision": "3c8af32a070b40b397aa72f2447735fd1ffe522f",
+  "source_sha256": {
+    "src/poker_pro_ai/core/betting.py": "6d8d00e5bea4f028e619dd964eabc1745ec5972017e2cf687d3f97d600cc4c68",
+    "src/poker_pro_ai/core/betting_rules.py": "28662367a21c805b7387b2f1b1e4dce1008f7352d68f9e3bcee8c90358e9a338",
+    "src/poker_pro_ai/core/betting_state.py": "067b676ba50ed9fa14d15dbc3a065595b9f4f20a1e8aca667ee4d1b5fc4ac431",
+    "scripts/validate_betting.py": "494d1625e71f87a3d18ea24fd26ea37b8926d6d576c9db5180d184b1ae62784d",
+    "tests/reference/betting_ledger.py": "e78e6bbb150cc25e489410da982dbca40b07e9ca6ad86b35cc94b4001b3fc0cb"
+  },
+  "max_starting_stack": 5,
+  "blinds": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "buttons": [
+    0,
+    1
+  ],
+  "rounds": [
+    "preflop",
+    "flop"
+  ],
+  "exhaustive": {
+    "configurations": 150,
+    "roots": 300,
+    "nodes": 1448,
+    "accepted_edges": 1148,
+    "rejected_requests": 12234,
+    "closed_leaves": 994,
+    "max_depth": 4
+  },
+  "randomized": {
+    "seeds": 20,
+    "roots": 200,
+    "accepted_edges": 382,
+    "max_depth": 6
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ]
+}
