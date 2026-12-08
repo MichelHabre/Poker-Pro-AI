@@ -36,8 +36,11 @@ policies. No concurrency, thread-safety or arbitrary-state replay claim is made.
 `scripts/simulator_feasibility.py` is isolated research, not imported by production.
 It temporarily replaces `pokerkit.state.shuffle` with a no-op during construction;
 all holes, burns and boards are explicit, single runout only. This scoped process-
-global patch is **not suitable for a production concurrent adapter**. Tests confirm
-that this selected path does not change global RNG state. Replay means rebuilding
+global patch is **not suitable for a production concurrent adapter**. Initialization does not consume global RNG with that patch, but stronger full-
+fixture auditing confirmed reserved-card helpers DO consume it even with explicit
+cards. The research harness records this finding and restores ambient RNG at its
+complete-hand/fixture boundary with getstate/setstate; this is not thread-safe
+or an injected RNG solution. Replay means rebuilding
 and replaying a fixed hand from explicit cards/actions, not resetting a seed or
 serializing a production engine. Copy tests branch a dealt snapshot independently.
 

@@ -9,6 +9,7 @@ All holes, burns and boards are explicit. No unknown-card/random automations.
 from copy import deepcopy
 from unittest.mock import patch
 import warnings
+import random
 
 from pokerkit import Automation, Mode, NoLimitTexasHoldem, State
 
@@ -44,7 +45,7 @@ def runout(state: State, board: tuple[str, str, str] = ('AsKsQs', 'Js', 'Ts'),
             state.check_or_call()
 
 
-def checkdown() -> State:
+def _checkdown() -> State:
     """HU SB completes, BB checks, then both check every street; board ties."""
     state = dealt()
     state.check_or_call()
@@ -53,7 +54,29 @@ def checkdown() -> State:
     return state
 
 
+def checkdown() -> State:
+    """Research-only ambient RNG preservation; NOT thread-safe RNG injection."""
+    before = random.getstate()
+    try:
+        return _checkdown()
+    finally:
+        random.setstate(before)
+
+
 def fixtures() -> dict[str, object]:
+    """Preserve ambient RNG while recording reserved-card helper consumption."""
+    before = random.getstate()
+    try:
+        results = _fixtures()
+        consumed = random.getstate() != before
+        assert consumed  # Explicit dealing still reaches randomized reserve helpers.
+        results['upstream_reserved_shuffle_consumes_rng'] = consumed
+        return results
+    finally:
+        random.setstate(before)
+
+
+def _fixtures() -> dict[str, object]:
     """Expected values below are hand-derived, not computed by a second PK path."""
     results: dict[str, object] = {}
     state = dealt()

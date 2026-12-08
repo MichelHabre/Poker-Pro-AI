@@ -16,7 +16,7 @@ def test_research_initialization_does_not_consume_global_rng():
     a=create(); b=create()
     assert random.getstate()==before
     assert a.deck_cards==b.deck_cards
-    fixtures()
+    assert fixtures()['upstream_reserved_shuffle_consumes_rng'] is True
     assert random.getstate()==before
 
 

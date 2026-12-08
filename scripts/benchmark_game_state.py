@@ -120,7 +120,7 @@ def main() -> None:
                               'requires_dist': distribution('pokerkit').requires},
         'inspected_state_source_sha256': sha256(Path(inspect.getfile(State)).read_bytes()).hexdigest(),
         'methodology': '20 warmups; five batch means by default; median; discarded results; '
-                       'single-threaded no-shuffle monkeypatch research; explicit cards; no cold-import, '
+                       'single-threaded no-shuffle initialization patch; explicit cards; complete-hand/fixture RNG save/restore; no cold-import, '
                        'RSS, concurrency or tree/training throughput. Projection includes full validation. '
                        'Transition-only excludes per-op init/deal, includes timer overhead. '
                        'Complete checkdown includes init, holes, burns, board, actions and settlement.',
