@@ -24,6 +24,23 @@ The project's long-term ambition is to develop a strategically competitive, comp
 
 > The objective is to evaluate decisions with incomplete information, rather than predict the winning cards. Optimality must be established for a specified game and method; it is not assumed.
 
+## V0.3C development — pot construction and settlement awaiting review
+
+The feature branch adds **integer-chip settlement**, separate from pre-settlement
+snapshots: 2–9-player contribution layers, eligibility, unmatched refunds, per-pot
+winner determination through HandEvaluator, split pots and distinct clockwise
+odd-chip recipients. Executable betting integration remains **heads-up only** and
+accepts terminal-awaiting-settlement states. Final ledgers hold absolute balances;
+old refunds are not credited again. Showdown exposes winning hands plus legitimate
+prior exposures, not all private hands. Fold settlement needs no evaluation.
+
+Local validation: **619 normal tests** plus retained exhaustive five-card/7,462-value
+validation; independent unit-height reference, bounded cases, seeded properties and
+installed-wheel smoke. See [ADR 0006](docs/decisions/0006-settlement-accounting.md)
+and [V0.3C validation and measurements](docs/validation-v0.3c.md). Package remains
+**0.3.0a2**; proposed alpha.3 needs final approval. No multiway betting, automatic
+streets, full replay, trained strategy or training-readiness claim. V0.3D is gated.
+
 ## V0.3B — completed heads-up betting mechanics
 
 The alpha.2 prerelease implements a **PP-owned heads-up, per-street betting engine**:
@@ -31,19 +48,18 @@ explicit-deck initialization, compact legal-action bounds, atomic immutable
 transitions, per-player reopening, response obligations and explicit unmatched
 refunds. Schema-2 betting state composes unchanged schema-1 snapshots; observations
 remain selected public values plus own cards. Runtime accepts **exactly two seats**.
-No complete simulator, payouts, automatic streets or full replay serialization.
+That released alpha.2 engine has no payouts, automatic streets or full replay serialization; V0.3C development above adds settlement separately.
 
 The bounded final provider investigation supports the authorized independent
 fallback; PokerKit stays approved for evaluation/research comparison only. PP rules
-remain `nlhe-cash-v1`. Multiple odd-chip settlement is designed for V0.3C, not
-implemented here. See [ADR 0005](docs/decisions/0005-betting-engine.md) and
+remain `nlhe-cash-v1`. Multiple odd-chip settlement was deferred to V0.3C and is now implemented in the development section above. See [ADR 0005](docs/decisions/0005-betting-engine.md) and
 [V0.3B validation](docs/validation-v0.3b.md) for independent fixtures, 529 normal
 tests, bounded search, benchmark measurements and remaining gates.
 
 Package version is **0.3.0a2**, GitHub prerelease **v0.3.0-alpha.2**.
 [Release notes](docs/release-notes-v0.3b.md) and the
 [official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.2)
-record publication evidence. V0.3C requires separate implementation approval.
+record publication evidence. V0.3C development is now separately authorized.
 No strategic action selection, trained intelligence or full decision latency claim.
 
 ## V0.3A — completed contracts and simulator feasibility
@@ -206,7 +222,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
   - Immutable configuration/state/actions, formal rules and isolated observations
   - Bounded PokerKit fixtures, measured prototypes and proposed adoption gates
 - [x] **V0.3B — Betting Mechanics (v0.3.0-alpha.2 prerelease)**
-- [ ] **V0.3C — Pot Construction and Payouts (separate approval required)**
+- [ ] **V0.3C — Pot Construction and Payouts (development, awaiting review)**
 - [ ] **V0.3D — Complete Simulation and Deterministic Replay (separate approval required)**
 - [ ] **V0.3E — Simulator Validation and Training Readiness (separate approval required)**
 - [ ] **V0.3.0 — Consolidated Simulator Release (separate approval required)**
@@ -229,7 +245,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 
 V0.7–V1.0 milestones and release criteria have not been defined in the existing roadmap. A professional-level release remains a long-term objective without a promised date or strength level.
 
-All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C and later scopes remain gated.
+All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C development is authorized; its publication and V0.3D require approval.
 
 ## Performance and Validation
 
@@ -345,7 +361,7 @@ Approximately **95%** of cumulative engine time in a separate 1,000-sample profi
 
 See the preserved [V0.2B validation/review report](docs/validation-v0.2b.md), [raw workload data](docs/benchmarks/v0.2b-macos-python312.json), [calibration observations](docs/benchmarks/v0.2b-calibration-python312.json), and historical [V0.2A report](docs/validation-v0.2a.md). PokerKit 0.7.8 remains an optional hand-evaluation adapter behind the library-neutral port; the core has no mandatory third-party dependency. Evaluator correctness and equity accuracy do not establish strategic strength.
 
-V0.2C [mathematical workloads](docs/validation-v0.2c.md) use exact rational expectations relative to the current decision (committed chips are sunk), explicit terminal assumptions and supplied behavior probabilities. On the documented M4 Max/CPython 3.12.16 environment, median batch means were **2.48 µs** for terminal call EV, **7.18 µs** for hypothetical bet EV, **183.10 µs** per 101-point sensitivity grid, and **8.92/13.61 µs** for integration over precomputed exact/estimated equity. Five timed batches retain raw measurements and separate allocation peaks. These figures exclude equity computation and do not establish full decision latency or strategic strength. Sampling uncertainty is propagated through fixed affine models; opponent-model uncertainty is not estimated. V0.3B heads-up betting is completed; settlement and later research remain gated. Existing nonblocking GitHub Actions Node.js 20 deprecation warnings remain; the runner forces these actions to Node.js 24. No workflow dependency upgrade or production optimization was included in release preparation.
+V0.2C [mathematical workloads](docs/validation-v0.2c.md) use exact rational expectations relative to the current decision (committed chips are sunk), explicit terminal assumptions and supplied behavior probabilities. On the documented M4 Max/CPython 3.12.16 environment, median batch means were **2.48 µs** for terminal call EV, **7.18 µs** for hypothetical bet EV, **183.10 µs** per 101-point sensitivity grid, and **8.92/13.61 µs** for integration over precomputed exact/estimated equity. Five timed batches retain raw measurements and separate allocation peaks. These figures exclude equity computation and do not establish full decision latency or strategic strength. Sampling uncertainty is propagated through fixed affine models; opponent-model uncertainty is not estimated. V0.3B heads-up betting is completed; V0.3C settlement is in review, with later research gated. Existing nonblocking GitHub Actions Node.js 20 deprecation warnings remain; the runner forces these actions to Node.js 24. No workflow dependency upgrade or production optimization was included in release preparation.
 
 ## Responsible Use
 

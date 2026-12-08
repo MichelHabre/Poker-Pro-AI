@@ -149,3 +149,25 @@ A caller-prepared postflop origin is an explicit trusted boundary with two live
 players, normalized equal prior totals, zero current-street contributions and valid
 cards/burns. It does not establish previous hand/deal reachability. Schema-2 betting
 replay audits the current street only; it is not full hand replay serialization.
+
+## V0.3C settlement/exposure clarifications (same rules identifier)
+
+Settlement partitions **net** total contributions, not gross historical wagers.
+Earlier unmatched returns are already in remaining stacks and excluded from escrow;
+retain their provenance without crediting them again. Newly unmatched single-player
+layers are separate refunds; folded contributions stay in contested layer amounts
+but never confer eligibility. Reject contested layers without eligible claimants.
+Final balances live in a separate immutable ledger, not a pre-settlement snapshot.
+
+Each pot uses its own tied eligible winners. Divide by integer quotient and give
+one remainder chip to each of the first distinct winning seats clockwise strictly
+after the button, wrapping; restart for each pot. This implements the existing PP
+convention and preserves ADR 0004/0005 mismatch findings.
+
+Showdown exposure is the union of nonfolded hands winning at least one contested
+pot plus hands already legitimately exposed. This deterministic minimum justifies
+every award without automatically exposing all losing hands. No voluntary mucking
+choice, showdown action order or early exposure behavior is introduced. Fold
+termination reveals no hands and needs neither a complete board nor an evaluator.
+Abstract 2–9-player accounting validation does not prove legal multiway histories;
+executable integration remains validated heads-up terminal states only.

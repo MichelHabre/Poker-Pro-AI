@@ -427,3 +427,37 @@ def test_chip_unit_preserved_through_integration_and_public_ledger():
     final=settle_betting(terminal)
     assert final.result.chip_unit==final.result.observation().chip_unit=='table-token'
     with pytest.raises(ValueError): replace(final,result=replace(final.result,chip_unit='other-table'))
+
+
+@pytest.mark.parametrize('board',['','2c3d7h','2c3d7h9s','2c3d7h9sTc'])
+def test_fold_board_lengths_never_invoke_evaluator(board):
+    r=settle(participants((2,2),(True,False)),SeatId(0),TerminalReason.LAST_PLAYER,
+             parse_cards(board),evaluator=Explodes())
+    assert r.exposed==() and r.entries[1].award==4
+
+
+def test_missing_duplicate_and_unknown_private_hands():
+    board,holes=deal(2)
+    ps=participants((2,2))
+    for bad in ((),holes[:1],(holes[0],holes[0]),
+                (holes[0],replace(holes[1],player=PlayerId('unknown')))):
+        with pytest.raises(SettlementFailure):
+            settle(ps,SeatId(0),TerminalReason.SHOWDOWN,board,bad,PokerKitEvaluator())
+
+
+def test_showdown_integration_refund_not_credited_twice():
+    base=river_origin()
+    config=replace(base.origin.config,seats=(base.origin.config.seats[0],
+        replace(base.origin.config.seats[1],starting_stack=100)))
+    players=tuple(replace(p,stack=seat.starting_stack-p.total_contribution)
+                  for p,seat in zip(base.origin.players,config.seats))
+    state=open_round(replace(base.snapshot,table=replace(base.origin,config=config,players=players)))
+    state=take(state,ActionKind.BET,20)
+    state=take(state,ActionKind.RAISE,190)
+    state=take(state,ActionKind.CALL,70)
+    assert state.snapshot.table.terminal is not None
+    final=settle_betting(state,PokerKitEvaluator())
+    assert sum(r.amount for r in final.previous_returns)==100
+    assert not final.result.plan.refunds
+    assert sum(e.final_stack for e in final.result.entries)==300
+    assert final==settle_betting(state,PokerKitEvaluator())

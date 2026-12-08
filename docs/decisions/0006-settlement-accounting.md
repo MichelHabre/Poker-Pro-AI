@@ -62,3 +62,11 @@ of privileged inputs/results is never a policy projection.
 No multiway betting, automatic streets, full replay, tournament/rake/multiple runouts,
 strategy or optimization. Proposed prerelease alpha.3 requires final approval;
 package remains 0.3.0a2. V0.3D remains gated.
+
+
+## Review clarification — chip-unit compatibility
+
+Final ledgers and public payout observations carry a validated chip-unit label.
+The integration boundary preserves GameConfig.chip_unit and rejects relabeling a
+settled result to another unit. Six regression cases cover invalid labels and
+custom-unit propagation; no released production module required correction.

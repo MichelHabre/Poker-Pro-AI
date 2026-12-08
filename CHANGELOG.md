@@ -4,6 +4,27 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.3C Pot Construction & Payouts (development)
+
+Package stays 0.3.0a2. Proposed v0.3.0-alpha.3 / Python 0.3.0a3 needs final approval;
+no merge, tag or release yet. V0.3D is not authorized.
+
+- [ADR 0006](docs/decisions/0006-settlement-accounting.md) specifies net-escrow
+  layers, refunds versus winnings, covered gross provenance and separate final ledgers.
+- Immutable settlement schema 1; general 2–9-player accounting, independent pot
+  eligibility/winners, quotient/remainder splits, clockwise distinct odd recipients.
+- Existing HandEvaluator port; each required hand evaluated once. Explicit minimum
+  winner exposure and public selected-field payout view; no folded-hand disclosure.
+- Terminal-only heads-up schema-2 integration, earlier refund reconciliation,
+  absolute final balances, pure repeat calculation and distinct settled lifecycle.
+- Independent per-chip oracle, bounded/random/rotation/relabeling tests, actual and
+  injected evaluation, privacy/invalid-input regression and installed-wheel coverage.
+  607 local normal tests and retained exhaustive 2,598,960-hand/7,462-value validation.
+- [Validation](docs/validation-v0.3c.md) and raw artifacts record accounting, evaluator
+  and integration performance separately. No existing production algorithm changed.
+- No multiway betting, automatic streets/full replay, rake/tournaments, trained
+  strategy, performance optimization or paid services ($0).
+
 ## v0.3.0-alpha.2 — V0.3B (approved prerelease, 2026-12-08)
 
 Final approval at PR #11 head cd73c49; history-preserving merge

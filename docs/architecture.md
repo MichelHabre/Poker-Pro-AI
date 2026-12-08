@@ -222,3 +222,33 @@ training-readiness limitation, not hidden behind constant-time claims. No premat
 cache/optimization is added; V0.3E must review efficient trusted-state validation,
 resource budgets and tree memory before training. Scalar multiway reopening tests
 do not expose multiway runtime. See [V0.3B report](validation-v0.3b.md).
+
+
+## V0.3C settlement boundary (development, awaiting review)
+
+Three new standard-library core modules: settlement_types (immutable accounting/
+ledger contracts), settlement (layers, eligibility, evaluator-port winner selection,
+split/odd-chip awards and safe observations), settlement_integration (validated
+heads-up terminal BettingState -> distinct SettledBettingState). No concrete
+PokerKit import, duplicate evaluator, network or mutable bankroll application.
+
+[ADR 0006](decisions/0006-settlement-accounting.md) specifies separate settlement
+schema 1; game schema 1 and betting schema 2 remain unchanged. Final balances cannot
+be forced into TableState's pre-settlement stack+net-contribution invariant.
+Participant recorded old refunds document covered gross wagers, never new receipts;
+postflop provenance is explicitly incomplete. Result totals/entries are derived
+or cross-checked against net escrow, eligibility, ranks and exact split allocations.
+
+Showdown uses actual HandValue comparisons per pot, never estimated common-pot
+equity. Evaluate each required hand once; validate result shape/card membership,
+trust evaluator semantics behind retained independent mathematical tests. Privileged
+rank evidence is repr-redacted; public financial observations contain only board,
+exposed winners/prior legitimate exposures and selected immutable payout data.
+No losing/folded private hands, deck/burns/seed/evaluator debug state is projected.
+
+Repeat settlement is deterministic calculation of absolute balances, with no additive
+apply-payout API. Already-settled wrapper inputs are rejected. Future orchestration
+must introduce unique hand/application identity before mutable bankroll integration.
+General 2–9-player accounting fixtures do not execute multiway betting or prove
+history reachability. No automatic streets, full hand/system-event replay or training
+readiness. See [validation](validation-v0.3c.md); V0.3D remains gated.

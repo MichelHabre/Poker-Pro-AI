@@ -16,7 +16,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | v0.2.0 (completed, regular release) | Consolidate mathematical foundation without new functionality | Full regression on 3.11–3.13, independent cross-module review, wheel/source installation, fingerprint/documentation compatibility and final-head PR CI; final approval and history-preserving PR #7 merge; publication evidence in release record |
 | V0.3A (completed, alpha.1 prerelease) | Game-state architecture and simulator feasibility | Immutable contracts, formal cash rules, hidden-information projection, bounded independently derived fixtures, measured prototypes; owner-approved further hybrid investigation, no production simulator |
 | V0.3B (completed, alpha.2 prerelease) | Betting mechanics | Reviewed provider choice; legal actions, per-player reopening, short blinds, chip-conserving atomic betting transitions |
-| V0.3C (approval required) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
+| V0.3C (development, awaiting review) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
 | V0.3D (approval required) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
 | V0.3E (approval required) | Simulator validation and training readiness | Cross-module independent validation, bounded memory/throughput and information-set review; no training authorization implied |
 | V0.3.0 (approval required) | Consolidated simulator release | Full regression, compatibility, evidence preservation and separately approved publication |
@@ -141,3 +141,21 @@ executable multiway betting. No V0.3C implementation is authorized by publicatio
 V0.3E must evaluate the necessity of [recorded betting optimizations](future-optimizations.md),
 including history-audit boundaries, structural sharing, repeated branching and large-tree
 memory. No optimizations are implemented during release preparation.
+
+
+## V0.3C authorized development outcome
+
+[ADR 0006](decisions/0006-settlement-accounting.md) defines immutable net-escrow
+settlement with contribution-layer eligibility, new refunds, independent pot winners,
+integer split/odd-chip awards and separate final balances. General 2–9-player math
+is implemented independently of executable multiway betting. Integration accepts
+validated terminal heads-up BettingState only; schema 1/2 contracts are unchanged.
+Earlier refunds are provenance, not new escrow. Imported postflop prior history is
+still trusted; covered gross wagers are not a complete whole-hand refund ledger.
+
+[Validation](validation-v0.3c.md) distinguishes abstract reference cases, reachable
+heads-up fold trees and manually prepared river integration. No full reachability,
+automatic progression, full system replay, strategy or training authorization.
+Final-head branch/PR CI and owner approval are required before alpha.3 publication;
+package remains 0.3.0a2. V0.3D requires separate approval. Future V0.3E must evaluate
+existing evaluator/history-audit candidates; this milestone does not optimize them.

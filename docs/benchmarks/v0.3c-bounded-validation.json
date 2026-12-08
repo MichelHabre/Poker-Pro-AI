@@ -1,0 +1,67 @@
+{
+  "source_revision": "bd941aa789e64d7a6f6e7a38d2235f925b3511e2",
+  "source_tree_status": "M CHANGELOG.md\n M README.md\n M docs/architecture.md\n M docs/game-rules-v1.md\n M docs/roadmap.md\n?? docs/benchmarks/v0.3c-bounded-validation.json\n?? docs/benchmarks/v0.3c-macos-python312.json",
+  "source_sha256": {
+    "src/poker_pro_ai/core/settlement.py": "90019b1add98e72df65435ef931bc14b6a4e341c64d44d3ae436aa12420b3233",
+    "src/poker_pro_ai/core/settlement_integration.py": "412ed99a4ad1c6b51fe976df34a7ef8ad2d526122d248b137281ad39c99cc232",
+    "src/poker_pro_ai/core/settlement_types.py": "329fb6395ac61242b5199e11d99516f3099d15d80946d32169283d47d85d98c4",
+    "scripts/validate_settlement.py": "c2c4a4ccd6ac7ff6f31ea5d6e30ff9ca710e92472bc1b727076a6f6a68a81474",
+    "tests/reference/settlement_chips.py": "0a7ac9fd001d1b5d945965bd8aa1ccd042cbd8a563d8adfdc175617091eb064f"
+  },
+  "bounded_contribution_values": [
+    0,
+    3
+  ],
+  "players": [
+    2,
+    3
+  ],
+  "rank_values": [
+    13,
+    14
+  ],
+  "abstract_attempted": 11136,
+  "abstract_valid": 10128,
+  "abstract_rejected": 1008,
+  "random_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "random_attempted": 500,
+  "random_valid": 461,
+  "random_rejected": 39,
+  "random_contributions": [
+    0,
+    30
+  ],
+  "random_players": [
+    2,
+    9
+  ],
+  "reachable_heads_up": {
+    "configurations": 32,
+    "nodes": 132,
+    "accepted_edges": 100,
+    "terminal_fold_settlements": 42,
+    "node_budget": 100000
+  },
+  "coverage": "Every non-all-folded mask, binary ranking and button in bounded abstract domain; rotation and identity relabeling for each accepted case. Independent unit-height oracle, not production helpers. HU preflop action trees, folds only; no automatic runout or multiway betting."
+}
