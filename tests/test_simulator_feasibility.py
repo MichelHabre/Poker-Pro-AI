@@ -16,6 +16,8 @@ def test_research_initialization_does_not_consume_global_rng():
     a=create(); b=create()
     assert random.getstate()==before
     assert a.deck_cards==b.deck_cards
+    fixtures()
+    assert random.getstate()==before
 
 
 def test_copy_branching_isolated_and_explicit_history_repeatable():

@@ -2,10 +2,9 @@
 
 Status: V0.2A/B/C mathematical foundation completed in separate alpha.1/alpha.2/
 alpha.3 prereleases. Consolidated v0.2.0 is the approved regular
-release, package metadata 0.2.0; the project remains pre-1.0 and V0.3 requires approval.
+release, package metadata 0.2.0; the project remains pre-1.0. V0.3A contracts/feasibility are now authorized.
 No strategic intelligence is implemented.
-Card/deck/evaluator and showdown-scenario contracts exist. Full typed game-state,
-action and strategic decision contracts remain future work.
+Card/deck/evaluator and showdown-scenario contracts exist. V0.3A adds typed game-state and action contracts; strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system
 interpreter. A standard setuptools `src` layout ensures tests import an installed
 package. Mandatory runtime dependencies are empty. The optional `evaluation` extra pins
@@ -108,7 +107,7 @@ conditional called equity and response probabilities are separate from check equ
 and behavioral inference. Common-pot valuation does not model unequal-contribution
 side pots. See [ADR 0003](decisions/0003-decision-mathematics.md) and the
 [V0.2C validation report](validation-v0.2c.md). V0.2C publication received final approval;
-consolidated v0.2.0 received final publication approval; V0.3 requires separate approval. No previous evaluator,
+consolidated v0.2.0 received final publication approval; V0.3A now has separate development approval. No previous evaluator,
 probability, range or equity implementation is changed.
 
 ## Consolidation compatibility boundary
@@ -119,3 +118,45 @@ alpha.3. Core-only wheel installation requires no PokerKit; the optional evaluat
 extra retains its pin and adapter port. The source manifest includes validation
 references, scripts, documentation and notices so a source archive retains the
 reproducibility inputs. See [consolidated validation](validation-v0.2.0.md).
+
+
+## V0.3A snapshot and observation boundary
+
+`core.game_config` owns typed stable PlayerId/SeatId, occupied-seat ordering, blind
+positions, initial stacks and rules/schema identifiers. Structural limits are 2–9
+players and signed-64-bit-positive total chip supply, not simulation capabilities.
+`core.game_actions` separates incremental call/bet amounts from total-street raise-to,
+future revision-checked requests/legal bounds, public events and fixed error codes.
+All-in is derived from stack exhaustion, never a second action representation.
+
+`core.game_state` owns frozen slotted post-deal/pre-settlement value objects:
+PlayerState, PrivatePlayerState, TableState, SimulatorState, PublicGameState and
+PlayerObservation. TableState holds public board/contributions/history; configuration
+owns starting stacks/button/blinds. Pot escrow and all-in flags are derived. Terminal
+snapshots hold a reason and last round, not invented payouts. Full 52-card partitions
+and burn counts are validated in privileged snapshots; future board is only in the
+private undealt sequence, never a second board field.
+
+`observe` revalidates and selects TableState, explicitly exposed showdown hands and
+exactly the observer's hole cards. Immutable public value objects can be shared;
+no omniscient object, private opponent, burned card, deck/RNG/seed or arbitrary text
+payload is nested in the observation. Dataclass/repr projections are tested under
+hidden-card/seed changes. Omniscient repr redacts private fields, but generic
+omniscient serialization is privileged and intentionally not a public serializer.
+No API or wire service is introduced; schema 1 records are Python value contracts.
+
+Validation proves structural consistency, identities, phases, duplicate-free cards
+and pre-settlement chip conservation. It does not prove reachability, action order,
+minimum raises, reopened rights, round closure, contribution/history reconstruction,
+pot eligibility or payouts. actor=None permits an inter-street/runout boundary.
+V0.3B/C/D must add reviewed transition metadata/system events and settlement ledgers;
+public betting history alone is not a deterministic replay log. Existing one-common-
+pot EquityResult cannot be reinterpreted as a side-pot payout value.
+
+The proposed Simulator protocol describes privileged initialization from an explicit
+Deck-generated sequence, future legal actions and transitions. No concrete production
+implementation exists. Future policies receive only PlayerObservation. The isolated
+research scripts import PokerKit directly without production cross-layer coupling;
+[ADR 0004](decisions/0004-simulator-feasibility.md) records two demonstrated convention
+mismatches and RNG/branching adoption gates. [Rules](game-rules-v1.md) and
+[validation](validation-v0.3a.md) distinguish contracts, prototypes and future work.
