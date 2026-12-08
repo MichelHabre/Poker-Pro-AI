@@ -100,3 +100,21 @@ final-main CI, installed version 0.2.0, annotated v0.2.0 tag/target and tag CI b
 publishing the regular GitHub release, not a prerelease. Preserve every old tag,
 commit and evidence file. No PyPI publication, optimization, new mathematics or V0.3.
 The official release record is the completion evidence for post-commit tag/CI steps.
+
+
+## V0.3A final publication approval
+
+V0.2.0 is preserved at 1f1956a. Approved implementation [PR #9](https://github.com/MichelHabre/Poker-Pro-AI/pull/9)
+head178298fa1d27049b263d601092617290dd6d8886 passed all six final-head jobs and
+merged as c0378bfb2b77c186245e6fb6a92b401f0a11466b with all six commits intact.
+Owner approval authorizes a separate release-preparation PR for Python0.3.0a1,
+installed assertions/CI wheel metadata and documentation. Validate final-head CI
+before its history-preserving merge; then verify final-main CI, installed version,
+annotated v0.3.0-alpha.1 target, tag CI on3.11–3.13 and official GitHub prerelease.
+Preserve all five historical published tags unchanged. No PyPI publication.
+
+Gated hybrid investigation is approved, not production simulator adoption. Preserve
+all [ADR 0004](decisions/0004-simulator-feasibility.md) gates; do not implement their
+resolutions during release preparation. V0.3B requires separate approval. The
+[official prerelease record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.1)
+contains completion evidence for post-commit tag/CI steps and links to both PRs.

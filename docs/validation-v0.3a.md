@@ -1,5 +1,6 @@
 # V0.3A — Game-State Architecture and Simulator Feasibility
 
+Historical implementation/validation snapshot (superseded by the publication follow-up below).
 Date: 2026-12-08. Status: implementation/local validation and PR review preparation;
 not merged/released. Branch `feature/v0.3a-game-state`, base validated v0.2.0 commit
 `1f1956abd931bf2325cdf6714154b3c838f8de6c`. Package stays **0.2.0**. Intended release
@@ -191,3 +192,48 @@ All previous tags/releases/reports/ADRs/references/raw artifacts are preserved.
 Total paid-service expenditure: **$0**. Final approval is required before merging,
 version bump/tag/release or V0.3B. Owner decisions: simulator approach, rule-gap
 resolution and safe RNG isolation; no blocker to reviewing these V0.3A contracts.
+
+
+## Final approval and publication follow-up
+
+Final technical/publication approval was granted at implementation head
+`178298fa1d27049b263d601092617290dd6d8886`, following independent GitHub source
+inspection, formal rules review, ADR 0004 and successful remote logs. All six
+branch/PR jobs passed on Python 3.11/3.12/3.13: [branch CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47997739805),
+[PR CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47997843028).
+[PR #9](https://github.com/MichelHabre/Poker-Pro-AI/pull/9) merged as
+`c0378bfb2b77c186245e6fb6a92b401f0a11466b`, retaining all six implementation commits.
+[Implementation merged-main CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/48112380748)
+passed all three Python jobs before release-preparation merge; the release record supplies the
+final status, release-preparation PR/commit and final-main/tag run links.
+
+A separately validated release PR updates package version to **0.3.0a1**, installed-
+version assertions, CI wheel smoke version and documentation only. Production core,
+formal rules, research algorithms and every original raw artifact/reference remain
+unchanged from the approved head. Original report text above is retained as
+historical evidence; its old metadata/gates are superseded here. No benchmark is
+rerun or performance improvement claimed during publication.
+
+The hybrid recommendation is owner-approved for further investigation only;
+PokerKit remains approved solely for hand evaluation. All rule/RNG/mapping/replay/
+atomicity/information/branching gates remain unresolved for production adoption.
+Structural 2–9-seat snapshots do not implement multiway game execution or betting
+legality. Research global patches/save-restore are not concurrency-safe production
+solutions. [Next-milestone prerequisites](roadmap.md) are planning only, not permission
+to implement V0.3B. All existing simulator limitations, historical ~95% evaluator
+bottleneck, unestablished full latency, undecided license and Node.js warnings remain.
+
+The [official v0.3.0-alpha.1 prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.1)
+retains exact final release/CI evidence and release-phase validation results. Preserve
+all five earlier tags and all existing releases, implementation commits, PRs, reports, references and
+raw benchmark/calibration artifacts. Total paid-service expenditure: **$0**. No PyPI
+publication, production simulator adoption/optimization or V0.3B work is authorized.
+
+
+Release-preparation local recheck (macOS arm64, CPython 3.12.16): **449 normal tests
+passed in 9.78 s**, one slow deselected; **one exhaustive test passed in 23.22 s**,
+449 normal deselected. Exact category distribution and all 7,462 values/order
+matched. Strict mypy passed (19 production modules/eight scripts); pip check found
+no broken requirements. Fresh core-only and optional-PokerKit installed-wheel smoke
+checks both passed with installed package **0.3.0a1**. Relative documentation links,
+whitespace and original benchmark source hashes were checked. No new benchmark.

@@ -1,6 +1,6 @@
 """Smoke-test an installed wheel from an isolated interpreter, without source paths.
 
-Example: /tmp/clean-venv/bin/python -I scripts/smoke_distribution.py --expected-version 0.2.0
+Example: /tmp/clean-venv/bin/python -I scripts/smoke_distribution.py --expected-version 0.3.0a1
 Add --evaluation after installing the optional evaluation extra. No test dependency.
 """
 

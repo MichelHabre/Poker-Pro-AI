@@ -2,7 +2,7 @@
 
 Status: V0.2A/B/C mathematical foundation completed in separate alpha.1/alpha.2/
 alpha.3 prereleases. Consolidated v0.2.0 is the approved regular
-release, package metadata 0.2.0; the project remains pre-1.0. V0.3A contracts/feasibility are now authorized.
+release, package metadata 0.2.0; the project remains pre-1.0. V0.3A contracts/feasibility are completed (v0.3.0-alpha.1, Python 0.3.0a1).
 No strategic intelligence is implemented.
 Card/deck/evaluator and showdown-scenario contracts exist. V0.3A adds typed game-state and action contracts; strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system
@@ -107,7 +107,7 @@ conditional called equity and response probabilities are separate from check equ
 and behavioral inference. Common-pot valuation does not model unequal-contribution
 side pots. See [ADR 0003](decisions/0003-decision-mathematics.md) and the
 [V0.2C validation report](validation-v0.2c.md). V0.2C publication received final approval;
-consolidated v0.2.0 received final publication approval; V0.3A now has separate development approval. No previous evaluator,
+consolidated v0.2.0 received final publication approval; V0.3A received final technical/publication approval. No previous evaluator,
 probability, range or equity implementation is changed.
 
 ## Consolidation compatibility boundary
@@ -160,3 +160,17 @@ research scripts import PokerKit directly without production cross-layer couplin
 [ADR 0004](decisions/0004-simulator-feasibility.md) records two demonstrated convention
 mismatches and RNG/branching adoption gates. [Rules](game-rules-v1.md) and
 [validation](validation-v0.3a.md) distinguish contracts, prototypes and future work.
+
+
+## V0.3A owner-reviewed release boundary
+
+The gated hybrid in ADR 0004 is approved for further investigation only, not
+production adoption. PP retains rules, contracts, observation/accounting semantics
+and reproducibility ownership. PokerKit remains approved only for hand evaluation.
+All adoption gates remain: short-BB and multiple odd-chip behavior, global RNG and
+concurrency, stable mapping of players/seats/actions/state/history, atomic rejection,
+hidden-information isolation, deterministic replay and future branching/training
+suitability. No silent rule changes or production global patches/save-restore.
+If a clean adapter cannot pass the gates, consider another provider or a narrowly
+justified independent implementation. No such resolution is implemented by this
+release. See [V0.3B prerequisites](roadmap.md#v03b-prerequisites--planning-only-no-implementation-approval).
