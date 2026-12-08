@@ -81,8 +81,10 @@ changing expected PP outcomes. The test asserts the observed upstream difference
 and labels it as such. Selected voluntary free folds generate explicitly captured
 warnings. Automatic card dealing is disabled, burns/cards explicit, cash mode and
 single runout selected. A scoped **research-only global no-shuffle patch** avoids
-upstream RNG consumption during initialization; it is not a concurrent production
-solution. Installed source inspection shows global shuffle and mutable omniscient
+upstream RNG consumption during initialization. Full-fixture auditing confirmed
+reserved-card helpers still consume global RNG with explicit cards; the harness
+records this and restores ambient RNG around fixtures/complete-hand replay. Global
+save/restore is not thread-safe or a production RNG solution. Installed source inspection shows global shuffle and mutable omniscient
 state. Source hash, exact metadata, fixtures and measurements remain in the raw JSON.
 
 [ADR 0004](decisions/0004-simulator-feasibility.md) compares A: PokerKit adapter,
@@ -98,7 +100,7 @@ All **305 prior normal tests** remain. **144 new cases** produce **449 normal te
 plus the unchanged separately marked exhaustive test. Strict mypy covers **19
 production modules and eight scripts**. No optional pin or mandatory dependency
 changed. CPython 3.12.16 local suite, typing, dependency and core-only installed-wheel
-checks passed. Normal suite: **449 passed, one slow deselected in 9.96 s**;
+checks passed. Normal suite: **449 passed, one slow deselected in 9.98s**;
 slow suite: **one passed, 449 normal deselected in 24.09 s**. Fresh isolated
 core-only wheel and optional-PokerKit installed-wheel smoke checks passed at package
 version 0.2.0. Final remote matrix results are recorded in the PR follow-up.
@@ -126,7 +128,7 @@ python -m scripts.benchmark_game_state
 
 [Raw measurements](benchmarks/v0.3a-macos-python312.json): Apple M4 Max, 36 GiB,
 macOS 15.7.3 arm64, CPython 3.12.16, PokerKit0.7.8. Recorded source revision
-`00d7bd8` plus per-source SHA256; dirty-tree metadata identifies unpublished docs/raw
+`977bc5b` plus per-source SHA256; dirty-tree metadata identifies unpublished docs/raw
 artifact, not missing benchmark code. No concurrent regression workload during this
 final benchmark. Each row: 20 warmup operations, **five batches of 500**, median
 batch mean. GC/default process settings unchanged. Throughput is reciprocal mean,
@@ -136,21 +138,22 @@ operations, discarded results. Peaks are not RSS or a byte budget for tree searc
 
 | Workload | µs/op median batch mean | ops/s | Traced peak bytes |
 | --- | ---: | ---: | ---: |
-| Two-player snapshot construction (incl config/cards) | 26.268 | 38,069 | 7,614 |
-| Nine-player snapshot construction | 41.708 | 23,976 | 9,819 |
-| Validate two-player snapshot | 10.158 | 98,444 | 3,336 |
-| Validate nine-player snapshot | 11.129 | 89,855 | 3,336 |
-| Two-player observation, incl full validation | 12.746 | 78,454 | 3,416 |
-| Nine-player observation, incl full validation | 14.410 | 69,395 | 3,416 |
-| PK initialization, no-shuffle research patch | 16.623 | 60,156 | 11,247 |
-| PK raise-to6 transition only | 8.226 | 121,568 | 1,320 |
-| PK complete explicit checkdown/replay | 1,562.191 | 640 | 16,504 |
-| Deepcopy dealt PK state | 140.158 | 7,135 | 34,200 |
+| Two-player snapshot construction (incl config/cards) | 25.851 | 38,683 | 7,614 |
+| Nine-player snapshot construction | 40.560 | 24,655 | 9,819 |
+| Validate two-player snapshot | 10.042 | 99,579 | 3,336 |
+| Validate nine-player snapshot | 10.957 | 91,262 | 3,336 |
+| Two-player observation, incl full validation | 12.493 | 80,044 | 3,416 |
+| Nine-player observation, incl full validation | 14.362 | 69,631 | 3,416 |
+| PK initialization, no-shuffle research patch | 16.428 | 60,873 | 11,247 |
+| PK raise-to6 transition only | 8.013 | 124,793 | 1,320 |
+| PK complete explicit checkdown/replay | 1,529.707 | 654 | 40,944 |
+| Deepcopy dealt PK state | 139.055 | 7,191 | 34,200 |
 
 Transition-only setup/init/deal is excluded per operation; each transition timer
 includes perf_counter overhead. Complete-hand includes init, explicit holes/burns/
 board, actions, comparison and settlement by upstream; it excludes PP conversion,
-observation/policy decisions, RNG/deck shuffling, network and training. Copy timing
+observation/policy decisions, initial random deck shuffling, network and training.
+Reserved-helper calls and research ambient-RNG save/restore overhead are included. Copy timing
 uses only a small dealt snapshot, not deep-tree/history growth. Replay timing is the
 complete explicit fixed hand rerun, not a general replay engine. Contract nine-seat
 measurements are not nine-player game throughput. No production optimizations made.
@@ -160,6 +163,15 @@ this study does not reprofile full equity. Full decision latency and large-scale
 training throughput remain unestablished. Retain [future candidates](future-optimizations.md).
 
 ## Critical review and limits
+
+A final expanded RNG regression initially failed: initialization was isolated by
+the scoped shuffle patch, but explicit full fixtures consumed global RNG via
+reserved-card helper shuffling. Corrected the research harness to record that
+upstream behavior and restore ambient RNG at fixture/complete-hand boundaries;
+retained a regression confirming both facts. This does not solve production RNG
+isolation or make the process-global research tools safe for concurrency. Final
+benchmarks were rerun after the correction, including save/restore overhead.
+
 
 Review added stronger preflop contribution equality, showdown-only revelation and
 folded-hand restrictions before the first contract commit; these prevent ambiguous
