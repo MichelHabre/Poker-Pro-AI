@@ -9,7 +9,7 @@ from poker_pro_ai.core.game_state import PrivatePlayerState, TerminalReason
 from poker_pro_ai.core.settlement_types import (
     Allocation, ContestedPot, ContributionLayer, Eligibility, Participant,
     PlayerSettlement, PotPayout, PotPlan, RankEvidence, SettlementError,
-    SettlementFailure, SettlementObservation, WinnerRecord, hand_value, identities, records,
+    SettlementFailure, SettlementObservation, WinnerRecord, chip_label, hand_value, identities, records,
 )
 
 
@@ -76,11 +76,13 @@ class SettlementResult:
     exposed: tuple[PrivatePlayerState, ...]
     refund_provenance_complete: bool = False
     schema_version: int = 1
+    chip_unit: str = "research-chip"
 
     def __post_init__(self) -> None:
         self.validate()
 
     def validate(self) -> None:
+        chip_label(self.chip_unit)
         if not isinstance(self.plan, PotPlan):
             raise ValueError('Expected PotPlan')
         if type(self.schema_version) is not int or self.schema_version != 1:
@@ -124,13 +126,13 @@ class SettlementResult:
         """No rank evidence, evaluator, private state, deck, burns or seed."""
         self.validate()
         return SettlementObservation(self.reason, self.entries, self.plan.pots,
-                                     self.payouts, self.board, self.exposed)
+                                     self.payouts, self.board, self.exposed, chip_unit=self.chip_unit)
 
 
 def settle(participants: tuple[Participant, ...], button: SeatId, reason: TerminalReason,
            board: tuple[Card, ...] = (), private: tuple[PrivatePlayerState, ...] = (),
            evaluator: HandEvaluator | None = None, already_exposed: tuple[PlayerId, ...] = (),
-           refund_provenance_complete: bool = False) -> SettlementResult:
+           refund_provenance_complete: bool = False, chip_unit: str = "research-chip") -> SettlementResult:
     """Privileged abstract accounting boundary; no claim of full hand reachability.
 
     Fold ignores no invalid cards: supplied board must be valid, but private hands
@@ -187,7 +189,7 @@ def settle(participants: tuple[Participant, ...], button: SeatId, reason: Termin
             rank_tuple = ()
             payouts = distribute(plan, button, (), reason)
         return SettlementResult(plan, button, reason, rank_tuple, payouts, board, exposed,
-                                refund_provenance_complete)
+                                refund_provenance_complete, chip_unit=chip_unit)
     except SettlementFailure:
         raise
     except (ValueError, TypeError, AttributeError):

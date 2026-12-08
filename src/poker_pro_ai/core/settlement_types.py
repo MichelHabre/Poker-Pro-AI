@@ -24,6 +24,11 @@ class SettlementFailure(ValueError):
         super().__init__(code.value)
 
 
+def chip_label(value: str) -> None:
+    if type(value) is not str or not value.strip() or len(value) > 64:
+        raise ValueError('Expected nonempty chip-unit label up to 64 characters')
+
+
 def records(value: object, kind: type[object]) -> None:
     if type(value) is not tuple or any(not isinstance(x, kind) for x in value):
         raise ValueError('Expected immutable typed records')
@@ -266,8 +271,10 @@ class SettlementObservation:
     board: tuple[Card, ...]
     exposed: tuple[PrivatePlayerState, ...]
     schema_version: int = 1
+    chip_unit: str = "research-chip"
 
     def __post_init__(self) -> None:
+        chip_label(self.chip_unit)
         if not isinstance(self.reason, TerminalReason):
             raise ValueError('Expected terminal reason')
         for value, kind in ((self.entries, PlayerSettlement), (self.pots, ContestedPot),

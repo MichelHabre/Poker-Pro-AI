@@ -414,3 +414,16 @@ def test_result_and_ledger_independent_branches():
     assert [e.award for e in r.entries]==[6,0,0]
     assert [e.award for e in tied.entries]==[2,2,2]
     assert hash(r)!=hash(tied)
+
+
+@pytest.mark.parametrize('label',['', ' ', 'x'*65, 1, None])
+def test_invalid_chip_unit(label):
+    with pytest.raises(SettlementFailure): showdown((1,1),(14,13),chip_unit=label)
+
+
+def test_chip_unit_preserved_through_integration_and_public_ledger():
+    config=replace(GameConfig.heads_up(),chip_unit='table-token')
+    terminal=take(initialize(config,Deck(seed=5).remaining),ActionKind.FOLD)
+    final=settle_betting(terminal)
+    assert final.result.chip_unit==final.result.observation().chip_unit=='table-token'
+    with pytest.raises(ValueError): replace(final,result=replace(final.result,chip_unit='other-table'))

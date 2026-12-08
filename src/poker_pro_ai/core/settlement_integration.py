@@ -35,7 +35,7 @@ class SettledBettingState:
         if self.result.plan.participants != participants_from(self.source):
             raise ValueError('Settlement source accounting changed')
         if (self.result.reason != table.terminal.reason or self.result.button != table.config.button
-                or self.result.board != table.board
+                or self.result.board != table.board or self.result.chip_unit != table.config.chip_unit
                 or self.result.refund_provenance_complete != (self.source.round is BettingRound.PREFLOP)):
             raise ValueError('Settlement context changed')
         hands = {h.player: h for h in self.source.snapshot.private}
@@ -66,5 +66,5 @@ def settle_betting(state: BettingState, evaluator: HandEvaluator | None = None) 
         raise SettlementFailure(SettlementError.NOT_TERMINAL)
     result = settle(participants_from(state), table.config.button, table.terminal.reason,
         table.board, state.snapshot.private, evaluator,
-        tuple(p.player for p in table.players if p.revealed), state.round is BettingRound.PREFLOP)
+        tuple(p.player for p in table.players if p.revealed), state.round is BettingRound.PREFLOP, table.config.chip_unit)
     return SettledBettingState(state, result, state.returns)
