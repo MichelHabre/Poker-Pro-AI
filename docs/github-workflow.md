@@ -88,3 +88,15 @@ packaging, documentation and PR publication on release/v0.2.0-mathematical-found
 Prepare Python package 0.2.0 and proposed regular GitHub release notes; preserve
 all prior tags/PRs/reports/artifacts. Do not merge, create/push v0.2.0 or publish
 until separate final approval. No new mathematical features, optimizations or V0.3.
+
+
+## Final V0.2.0 publication approval
+
+The previous candidate gate is superseded by explicit final technical/publication
+approval. Approved PR #7 head 46fb87878642c98ba2c6ec942a3c2df24f58ea80 passed all
+six checks and merged as d51f4d29818dd17fe998e964d15bcfb6d473d71d. A separate
+docs-only PR must pass final-head CI before its history-preserving merge. Verify
+final-main CI, installed version 0.2.0, annotated v0.2.0 tag/target and tag CI before
+publishing the regular GitHub release, not a prerelease. Preserve every old tag,
+commit and evidence file. No PyPI publication, optimization, new mathematics or V0.3.
+The official release record is the completion evidence for post-commit tag/CI steps.

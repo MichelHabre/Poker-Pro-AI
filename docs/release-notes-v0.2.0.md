@@ -1,9 +1,10 @@
-# Proposed release notes — v0.2.0 — Mathematical Foundation
+# v0.2.0 — Mathematical Foundation
 
-**Draft only.** Intended as a regular GitHub release, not a prerelease, while PP
-remains a pre-1.0 research project under development. Candidate package version:
-0.2.0. Final merge, Git tag and publication require separate owner approval; no
-GitHub v0.2.0 release/tag exists. No PyPI publication or V0.3 is authorized.
+A regular GitHub release, **not a prerelease**, with Python package version
+**0.2.0**. PP remains a pre-1.0 research project under active development. Final
+technical/publication approval followed independent review and successful final-head
+CI. No trained strategy, professional-level strategic performance or GTO convergence
+has been established. No PyPI publication or V0.3 work is authorized.
 
 ## Consolidated mathematical foundation
 
@@ -25,7 +26,7 @@ optimization or public-contract/dependency change is introduced by consolidation
 
 ## Validation
 
-Candidate has **305 normal tests**: all 297 original cases plus eight independently
+The consolidated release has **305 normal tests**: all 297 original cases plus eight independently
 checked cross-module cases, passing on **Python 3.11, 3.12 and 3.13**. Strict typing
 covers 16 production modules and five research/validation scripts. Dependency
 consistency and core-only isolation are checked.
@@ -94,12 +95,14 @@ upgrade is bundled. V0.3 requires separate approval.
   [alpha.3 tag CI](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/47945148344).
 - Consolidated [validation/integration review](validation-v0.2.0.md),
   [checklist](release-v0.2.0-checklist.md), [architecture](architecture.md),
-  [roadmap](roadmap.md), [changelog](../CHANGELOG.md). Candidate [PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7) and
+  [roadmap](roadmap.md), [changelog](../CHANGELOG.md). Approved consolidation [PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7) and
   [final-head checks](https://github.com/MichelHabre/Poker-Pro-AI/pull/7/checks) retain
-  exact CI run links/results in the PR follow-up. Final release/main/tag links
-  must be added only after separate approval and execution.
+  exact CI run links/results in the PR follow-up. PR #7 merged as
+  `d51f4d29818dd17fe998e964d15bcfb6d473d71d`, preserving all four commits. The
+  [official regular-release record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0)
+  supplies final documentation PR, release commit, final-main and published-tag CI links.
 
 All three prereleases and earlier v0.1.0 tag, commits, PR records, derivations,
-references and raw artifacts remain intact. Final publication must use a merge
-commit and immutable annotated semantic tag, without squash/rebase/force-push.
+references and raw artifacts remain intact. Publication uses history-preserving merge
+commits and an immutable annotated semantic tag, without squash/rebase/force-push.
 **Total paid-service expenditure: $0.**

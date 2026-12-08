@@ -3,7 +3,7 @@
 **An intelligent poker decision engine research project pursuing mathematics, game theory, and eventually machine learning.**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/Version-0.2.0%20candidate-blue)
+![Version](https://img.shields.io/badge/Version-0.2.0-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Field](https://img.shields.io/badge/Field-Artificial%20Intelligence-purple)
 ![Tests](https://img.shields.io/badge/Validation-See%20Report-brightgreen)
@@ -18,7 +18,7 @@ Poker Pro AI aims to combine mathematical reasoning, game-theoretic optimization
 
 The project's long-term ambition is to develop a strategically competitive, computationally efficient, and explainable poker intelligence system. These are research objectives, not demonstrated capabilities.
 
-**Consolidated V0.2.0 is a release candidate under validation, not a published release.** Latest published version remains [v0.2.0-alpha.3](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.3). Package metadata on the candidate branch is 0.2.0; merging, tagging and publication require separate approval. No V0.3 work is authorized.
+**[V0.2.0 — Mathematical Foundation](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0) is the consolidated regular GitHub release, with Python package version 0.2.0.** The project remains pre-1.0 and under active research development. The three mathematical prereleases remain preserved; no V0.3 work is authorized. No trained strategy, professional-level strategic performance or GTO convergence has been established.
 
 **V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. No playable betting engine, strategy, trained model, API service, or user interface has been implemented.**
 
@@ -122,7 +122,7 @@ The [research directory](research/README.md) organizes paper notes, dataset prov
 | Technology | Role | Status |
 |---|---|---|
 | Python | Core development | Requires 3.11+; V0.2B locally validated on 3.11/3.12/3.13 |
-| pytest | Automated testing | 305 passing normal tests on the consolidation candidate (297 retained + 8 integration cases), plus one exhaustive test |
+| pytest | Automated testing | 305 passing normal tests (297 retained + 8 integration cases), plus one exhaustive test |
 | mypy | Static type checking | Active; strict checks on core and adapter modules |
 | GitHub Actions | Continuous integration | Python 3.11/3.12/3.13 checks; exhaustive validation on 3.12; final-main and tag evidence in release notes |
 | PokerKit | Poker simulation and hand evaluation | 0.7.8 adopted for hand evaluation behind an adapter; simulator adoption remains pending |
@@ -136,7 +136,7 @@ Mandatory runtime dependencies remain empty; the optional `evaluation` extra pin
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 candidate development/validation is authorized; merging, tagging, publication and V0.3 require separate approval.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3 and later work require separate approval.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure
@@ -154,9 +154,9 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
   - Exact discrete net EV, variance, pot odds and explicit terminal call/bet/check models
   - Pairwise stack metrics, sensitivity, indifference boundaries and affine equity uncertainty
   - Independent cashflow references, validation and measured mathematical workloads
-- [ ] **V0.2.0 — Mathematical Foundation Consolidation (candidate, pending final approval)**
+- [x] **V0.2.0 — Mathematical Foundation (regular pre-1.0 release)**
   - Complete regression, cross-module integration review and isolated distribution validation
-  - Consolidated documentation and proposed regular-release notes; no new mathematics
+  - Consolidated documentation and regular-release notes; no new mathematics
 - [ ] **V0.3 — Simulator and Typed Game-State Contracts (proposed)**
   - NLHE scope, observations/actions, independent betting/payout fixtures
   - Replay, hidden-information isolation and simulator adoption decision
@@ -179,7 +179,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 
 V0.7–V1.0 milestones and release criteria have not been defined in the existing roadmap. A professional-level release remains a long-term objective without a promised date or strength level.
 
-All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) tracks regression, documentation, integration and compatibility review; no v0.2.0 publication is authorized.
+All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3 remains unapproved.
 
 ## Performance and Validation
 
@@ -251,17 +251,17 @@ Existing documentation remains available:
 - [Future optimization candidates (record only)](docs/future-optimizations.md)
 - [V0.2C validation, references and benchmarks](docs/validation-v0.2c.md)
 - [Decision mathematics and assumptions](docs/decisions/0003-decision-mathematics.md)
-- [Proposed consolidated v0.2.0 release checklist](docs/release-v0.2.0-checklist.md)
-- [Consolidated candidate validation and integration review](docs/validation-v0.2.0.md)
-- [Proposed v0.2.0 regular-release notes](docs/release-notes-v0.2.0.md)
+- [Consolidated v0.2.0 publication checklist](docs/release-v0.2.0-checklist.md)
+- [Consolidated validation and integration review](docs/validation-v0.2.0.md)
+- [V0.2.0 regular-release notes](docs/release-notes-v0.2.0.md)
 - [Research workspace](research/README.md)
 
 ## Current Development Status
 
-Consolidation candidate `release/v0.2.0-mathematical-foundation` contains **305 normal tests plus the exhaustive test**, package metadata 0.2.0, independent integration regressions and clean-wheel validation. Production source is byte-identical to alpha.3; no public mathematical contract, dependency pin or algorithm changed. This is a proposed **regular pre-1.0 release**, not established strategic intelligence. Final approval and CI gates precede any merge/tag/publication.
+The consolidated **v0.2.0 regular release** contains **305 normal tests plus the exhaustive test**, package metadata 0.2.0, independent integration regressions and clean-wheel validation. Production source is byte-identical to alpha.3; no public mathematical contract, dependency pin or algorithm changed. Approved [PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7) merged as `d51f4d2`, preserving all four consolidation commits. The [official release record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0) supplies final documentation PR, validated release commit and main/tag CI evidence. This remains pre-1.0 research; no strategic strength or trained policy is claimed.
 
 
-The latest approved prerelease is [**v0.2.0-alpha.3 — Expected Value & Decision Mathematics**](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.3), Python package version **0.2.0a3**. [PR #5](https://github.com/MichelHabre/Poker-Pro-AI/pull/5) merged as `d149754`, preserving all five implementation commits. Release preparation uses a separate validated PR; final-main and tag CI evidence is linked in the release notes. Earlier v0.1.0, v0.2.0-alpha.1 and v0.2.0-alpha.2 tags remain unchanged.
+The latest historical mathematical prerelease is [**v0.2.0-alpha.3 — Expected Value & Decision Mathematics**](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0-alpha.3), Python package version **0.2.0a3**. [PR #5](https://github.com/MichelHabre/Poker-Pro-AI/pull/5) merged as `d149754`, preserving all five implementation commits. Release preparation uses a separate validated PR; final-main and tag CI evidence is linked in the release notes. Earlier v0.1.0, v0.2.0-alpha.1 and v0.2.0-alpha.2 tags remain unchanged.
 
 - V0.2B release evidence: **168 normal tests** plus one slow test. Python 3.11/3.12/3.13 compatibility is covered locally and in remote CI; strict typing and dependency checks pass.
 - Retained exhaustive validation covers all **2,598,960** five-card hands, exact category counts, all **7,462** comparison values and their complete ordering. Independent sampled seven-card checks include 10,000 hands and 10,000 suit relabelings; they are not exhaustive seven-card validation.

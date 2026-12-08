@@ -3,9 +3,9 @@
 V0.1 and all three initial mathematical submilestones are complete:
 V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
-Python 0.2.0a3). Their separate prereleases remain preserved. A consolidated
-v0.2.0 candidate is authorized through development/validation/PR only; final merge,
-tag/publication and V0.3 require separate approval. No dates/strength are promised.
+Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
+v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
+remaining pre-1.0 research. V0.3 requires separate approval; no dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ tag/publication and V0.3 require separate approval. No dates/strength are promis
 | V0.2A | Standard cards/decks and five/seven-card hand evaluation behind a library-neutral port | Exhaustive five-card distribution and independent ranking checks, sampled seven-card reference checks, reproducibility and measured benchmarks; completed formal review, exact validation and remote CI; approved prerelease v0.2.0-alpha.1 |
 | V0.2B | Probability and showdown equity, exact/Monte Carlo, weighted static ranges | Exact mathematical fixtures, independent enumeration, conditioned joint sampling, uncertainty/calibration, resource caps and measured performance; final approval granted, PR #3 merged preserving all four commits; approved prerelease v0.2.0-alpha.2 |
 | V0.2C (completed) | Expected value and decision mathematics | Exact distributions, terminal pot models, pairwise metrics, source-preserving equity uncertainty, independent references and measured workloads; approved PR #5 merged preserving five commits; approved prerelease v0.2.0-alpha.3 |
-| v0.2.0 (candidate, pending approval) | Consolidate mathematical foundation without new functionality | Full regression on 3.11–3.13, independent cross-module review, wheel/source installation, fingerprint/documentation compatibility and final-head PR CI |
+| v0.2.0 (completed, regular release) | Consolidate mathematical foundation without new functionality | Full regression on 3.11–3.13, independent cross-module review, wheel/source installation, fingerprint/documentation compatibility and final-head PR CI; final approval and history-preserving PR #7 merge; publication evidence in release record |
 | V0.3 (proposed) | Simulator and typed game-state/action contracts | Independently checked betting/payout fixtures, deterministic replay, hidden-information isolation and simulator adoption decision |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
 | V0.5 | Bounded NLHE abstraction and local self-play experiments | Documented abstraction error, resource limits, held-out evaluation; no claim of full-game equilibrium |
@@ -40,8 +40,8 @@ scenario needs only card exclusion, static ranges, uniform board runouts and the
 existing HandEvaluator port. It does not need betting state, legal actions or payouts.
 V0.2C received final technical and publication approval. PR #5 merged as d149754;
 a separate validated release-preparation PR precedes annotated alpha.3 tagging and
-verified tag CI. Consolidated v0.2.0 candidate development/validation is now authorized. No final
-merge/tag/publication or V0.3 work is authorized.
+verified tag CI. Consolidated v0.2.0 received final technical/publication approval; PR #7 merged as
+d51f4d2 with all four commits preserved. V0.3 remains unauthorized.
 
 Every milestone/submilestone follows the permanent [GitHub workflow](github-workflow.md):
 dedicated feature branch, incremental commits, reviewed PR, passing final-head CI,
@@ -58,7 +58,8 @@ implemented or authorized by this release preparation.
 
 V0.2C [validation and critical review](validation-v0.2c.md) and
 [ADR 0003](decisions/0003-decision-mathematics.md) distinguish implemented mathematical
-models from future strategies. The [proposed v0.2.0 checklist](release-v0.2.0-checklist.md) covers full regression,
+models from future strategies. The [v0.2.0 publication checklist](release-v0.2.0-checklist.md) covers full regression,
 documentation consistency, cross-module integration and version compatibility;
-consolidation candidate validation is authorized, with results in
-[validation-v0.2.0.md](validation-v0.2.0.md). Final publication requires separate approval.
+consolidation validation is complete, with results in
+[validation-v0.2.0.md](validation-v0.2.0.md). The [regular release](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0)
+retains final-main/tag CI and release commit evidence. Future milestones need approval.

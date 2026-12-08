@@ -4,11 +4,16 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — v0.2.0 Mathematical Foundation candidate
+## v0.2.0 — Mathematical Foundation (regular release, 2026-12-07)
 
-Consolidation development/validation and PR publication authorized; final merge,
-tag and regular-release publication require separate approval. Package metadata
-is 0.2.0 on the candidate branch; latest published release remains alpha.3.
+Final technical/publication approval granted at
+`46fb87878642c98ba2c6ec942a3c2df24f58ea80`, after all six final-head checks passed.
+[PR #7](https://github.com/MichelHabre/Poker-Pro-AI/pull/7) merged as
+`d51f4d29818dd17fe998e964d15bcfb6d473d71d`, retaining all four consolidation commits.
+A separate docs-only PR finalizes publication status. Package metadata is 0.2.0;
+this is a regular GitHub release, not a prerelease, and remains pre-1.0 research.
+[Official release and final main/tag CI](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0).
+All three mathematical prereleases remain intact. No PyPI publication or V0.3 work.
 
 - Consolidates completed V0.2A cards/decks/evaluation, V0.2B probability/equity and
   V0.2C expected value/decision mathematics; all separate prereleases preserved.
@@ -20,7 +25,7 @@ is 0.2.0 on the candidate branch; latest published release remains alpha.3.
   smoke validation and full research-script typing. MANIFEST.in preserves reference
   tests, reports, scripts, dependency configuration and notices in the source archive.
 - Adds consolidated [validation](docs/validation-v0.2.0.md) and
-  [proposed regular-release notes](docs/release-notes-v0.2.0.md); updates the checklist,
+  [regular-release notes](docs/release-notes-v0.2.0.md); updates the checklist,
   README, instructions, architecture and roadmap. Historical evidence stays intact.
 - No production mathematical code, algorithm, dependency pin or public contract
   changed; no confirmed production defect found in the scoped integration review.
