@@ -138,6 +138,23 @@ def fixtures() -> dict[str, object]:
     runout(state)
     assert not state.status and state.stacks == [9, 11, 10]
     results['odd_chip_stacks'] = list(state.stacks)
+    # Five contributors, three tied winners: two remainder chips expose a second
+    # convention gap. PP spreads them across winners; PK gives both to the first.
+    with patch('pokerkit.state.shuffle', lambda cards: None):
+        state = NoLimitTexasHoldem.create_state(AUTOMATIONS, True, 0, (1, 1), 1,
+                                                (10, 10, 10, 10, 10), 5, mode=Mode.CASH_GAME)
+    for hand in ('2c3d', '4c5d', '7c8d', '9cTd', 'JcQd'):
+        state.deal_hole(hand)
+    for _ in range(3):
+        state.check_or_call()
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter('always', UserWarning)
+        state.fold(); state.fold()
+    assert len(caught) == 2 and all('no reason' in str(w.message) for w in caught)
+    runout(state)
+    assert not state.status and state.stacks == [9, 9, 12, 10, 10]
+    results['multiple_odd_chips_gap'] = {'pp_stacks': [9, 9, 11, 11, 10],
+                                         'observed_stacks': list(state.stacks)}
     # Document a real rules mismatch, not an expected-success adoption fixture:
     # under PP v1 a short BB still leaves nominal bring-in 2, minimum raise-to 4.
     state = dealt((200, 1, 200), ('AcAd', 'KcKd', 'TcTd'))

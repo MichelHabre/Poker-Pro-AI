@@ -266,3 +266,30 @@ def test_projection_contract_validation():
         with pytest.raises(ValueError):replace(o,**changes)
     with pytest.raises(ValueError):PublicGameState(s.table,(s.private[1],))
     with pytest.raises(ValueError):PrivatePlayerState('p0',parse_cards('AsAd'))
+
+
+def test_observation_changes_for_legitimate_public_and_own_information():
+    s=snapshot()
+    a=observe(s,s.private[0].player)
+    b=observe(s,s.private[1].player)
+    assert a!=b and a.public==b.public and a.own!=b.own
+    changed_table=replace(s.table,actor=s.table.players[1].player,revision=1)
+    assert observe(replace(s,table=changed_table),s.private[0].player)!=a
+    # Trade own cards with undealt cards, keeping a complete disjoint deck.
+    own=replace(s.private[0],hole_cards=s.deck_order[:2])
+    changed=replace(s,private=(own,s.private[1]),deck_order=s.private[0].hole_cards+s.deck_order[2:])
+    assert observe(changed,own.player)!=a
+
+
+def test_showdown_revealed_hand_collisions_and_mismatched_own_hand_rejected():
+    s=snapshot(phase=Phase.RIVER)
+    t=replace(s.table,phase=Phase.TERMINAL,actor=None,
+              terminal=TerminalState(TerminalReason.SHOWDOWN,BettingRound.RIVER),
+              players=tuple(replace(p,revealed=True) for p in s.table.players))
+    public=PublicGameState(t,s.private)
+    with pytest.raises(ValueError):
+        PlayerObservation(public,replace(s.private[0],hole_cards=s.deck_order[:2]))
+    with pytest.raises(ValueError):
+        PublicGameState(t,(s.private[0],replace(s.private[1],hole_cards=s.private[0].hole_cards)))
+    with pytest.raises(ValueError):
+        replace(t,players=(replace(t.players[0],folded=True),t.players[1]))
