@@ -95,6 +95,11 @@ from poker_pro_ai.core.decision_math import TerminalCall
 from poker_pro_ai.core.equity_value import value_equity
 assert ChipDistribution([(-1,0.5),(1,0.5)]).mean == 0
 assert value_equity(source, TerminalCall(150,50).equity_model).net_value == 50
+from poker_pro_ai.core.game_config import GameConfig
+from poker_pro_ai.core.game_actions import Action, ActionKind
+from poker_pro_ai.core.game_state import TableState, SimulatorState, observe
+assert GameConfig.heads_up().big_blind == 2
+assert Action(ActionKind.RAISE, 6).amount == 6
 '''
     subprocess.run([sys.executable, '-I', '-S', '-c', code], check=True,
                    capture_output=True, text=True)

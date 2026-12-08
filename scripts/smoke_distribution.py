@@ -22,6 +22,10 @@ from poker_pro_ai.core.evaluation import EvaluatedHand, HandCategory, HandValue
 from poker_pro_ai.core.expected_value import ChipDistribution
 from poker_pro_ai.core.probability import combinations_count
 from poker_pro_ai.core.ranges import WeightedRange
+from poker_pro_ai.core.game_config import GameConfig
+from poker_pro_ai.core.game_actions import Action, ActionKind
+from poker_pro_ai.core.game_state import Phase, PlayerState, PrivatePlayerState, SimulatorState, TableState, observe
+from poker_pro_ai.core.cards import standard_cards
 
 
 class ConstantEvaluator:
@@ -55,6 +59,15 @@ def main() -> None:
     source = EquityEngine(ConstantEvaluator()).exact(scenario)
     assert source.equity == Fraction(1, 2)
     assert value_equity(source, TerminalCall(150, 50).equity_model).net_value == 50
+    config = GameConfig.heads_up()
+    players = tuple(PlayerState(s.player, s.seat, 198, 2, 2) for s in config.seats)
+    cards = standard_cards()
+    private = tuple(PrivatePlayerState(s.player, cards[2*i:2*i+2]) for i, s in enumerate(config.seats))
+    state = SimulatorState(TableState(config, players, Phase.PREFLOP), private, cards[4:])
+    observation = observe(state, players[0].player)
+    assert observation.own == private[0] and not observation.public.revealed_hands
+    assert not hasattr(observation, 'deck_order')
+    assert Action(ActionKind.RAISE, 6).amount == 6
     if args.evaluation:
         from poker_pro_ai.adapters.pokerkit_evaluator import PokerKitEvaluator
 

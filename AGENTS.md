@@ -1,17 +1,23 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Work only within the approved milestone. V0.2.0 Mathematical Foundation has
-  final technical/publication approval. Authorization covers history-preserving
-  PR #7 merge, a separately validated documentation PR, final-main CI, annotated
-  v0.2.0 tag, tag CI and a regular GitHub release (not prerelease).
-- Python package version is 0.2.0. PP remains a pre-1.0 research project. Do not
-  publish to PyPI, select a license, change production algorithms, add mathematics
-  or optimize during publication. Preserve all prior prereleases/tags and evidence.
-- V0.2A/B/C are separately preserved mathematical submilestones. Publication
-  evidence belongs in the official release record and docs/release-v0.2.0-checklist.md.
-- V0.3, full betting/payout simulation, strategy selection/optimization, behavioral
-  prediction, training, neural networks, websites and APIs remain unauthorized.
+- Work only within approved V0.3A: immutable typed configuration/state/action
+  contracts, observation isolation, formal rules and a bounded PokerKit 0.7.8
+  simulator feasibility study. Base is validated v0.2.0 commit 1f1956a.
+- Develop on feature/v0.3a-game-state. Publication through a reviewed PR and
+  final-head CI is authorized; merging/tagging/releasing requires final approval.
+- Package stays 0.2.0 until release approval; intended prerelease is
+  v0.3.0-alpha.1 / Python 0.3.0a1. Preserve all historical evidence and tags.
+- V0.3B betting, V0.3C pots/payouts, V0.3D complete simulation/replay,
+  V0.3E training-readiness validation and consolidated V0.3.0 need separate approval.
+  Do not implement a complete simulator, legal-action generator or settlement in
+  V0.3A. No strategy, training, neural networks, websites, APIs or paid services.
+- Core stays stdlib-only. No PokerKit simulator is adopted in production by this
+  feasibility study. Any future adoption requires review of ADR 0004 and its gates.
+- Policy observations must be immutable selected public fields plus own cards,
+  never omniscient references, hidden hands/deck/burns/RNG/seed/debug payloads.
+- All snapshots are post-hole-deal/pre-settlement; escrow is not an eligible pot.
+  V0.3A validates structure/accounting, not historical reachability or action legality.
 - Use free local tools; justify every new dependency. No paid services.
 - Interactive deployments require authorization from the environment owner.
 - Never fabricate probabilities, strategic strength, convergence, or benchmarks.
