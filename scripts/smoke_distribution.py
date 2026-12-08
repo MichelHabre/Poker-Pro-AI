@@ -36,6 +36,37 @@ class ConstantEvaluator:
         return EvaluatedHand(HandValue(HandCategory.HIGH_CARD, (14,)), tuple(cards)[:5])
 
 
+def settlement_smoke(evaluator: object = None) -> None:
+    """Core-only fold ledger and actual optional evaluator showdown boundary."""
+    from poker_pro_ai.core.settlement import construct_pots, settle
+    from poker_pro_ai.core.settlement_integration import settle_betting
+    from poker_pro_ai.core.settlement_types import Participant
+    from poker_pro_ai.core.game_config import PlayerId, SeatId
+    from poker_pro_ai.core.game_state import TerminalReason
+    from poker_pro_ai.core.evaluation import HandEvaluator
+    from typing import cast
+
+    ps = tuple(Participant(PlayerId(f'p{i}'),SeatId(i),v+10,10,v)
+               for i,v in enumerate((50,100,200)))
+    assert [p.amount for p in construct_pots(ps).pots] == [150,100]
+    root = initialize(GameConfig.heads_up(),Deck(seed=17).remaining)
+    actor = root.snapshot.table.actor
+    assert actor is not None
+    terminal = apply_action(root,ActionRequest(actor,Action(ActionKind.FOLD),0)).state
+    assert terminal is not None
+    result = settle_betting(terminal)
+    assert sum(e.final_stack for e in result.result.entries) == 400
+    assert result == settle_betting(terminal)
+    assert result.result.observation().exposed == ()
+    if evaluator is not None:
+        board = parse_cards('AsKsQsJsTs')
+        remaining = tuple(c for c in standard_cards() if c not in board)
+        holes = tuple(PrivatePlayerState(p.player,remaining[2*i:2*i+2]) for i,p in enumerate(ps))
+        final = settle(ps,SeatId(0),TerminalReason.SHOWDOWN,board,holes,cast(HandEvaluator,evaluator))
+        assert sum(e.final_stack for e in final.entries) == 380
+        assert final.exposed
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--expected-version', required=True)
@@ -77,10 +108,12 @@ def main() -> None:
     assert transition.state is not None and transition.state.info.complete
     assert transition.state.snapshot.table.escrow == 2
     assert observe_betting(transition.state, actor).schema_version == 2
+    settlement_smoke()
     if args.evaluation:
         from poker_pro_ai.adapters.pokerkit_evaluator import PokerKitEvaluator
 
         assert distribution('pokerkit').version == '0.7.8'
+        settlement_smoke(PokerKitEvaluator())
         actual = EquityEngine(PokerKitEvaluator()).exact(scenario)
         assert actual.equity == 1
         assert value_equity(actual, TerminalCall(150, 50).equity_model).net_value == 150
