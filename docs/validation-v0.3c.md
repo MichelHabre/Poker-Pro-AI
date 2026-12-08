@@ -134,7 +134,8 @@ marked exhaustive test. Strict mypy passes25 production modules and13 scripts.
 The final slow test passed: **one passed, 619 deselected in25.46s**.
 Core-only and optional-PokerKit isolated wheel smoke cover contribution layers,
 terminal-fold ledger, repeated calculation and actual showdown, at unchanged0.3.0a2.
-Dependency consistency passes. Final commands/timings and exact-head Python3.11–3.13
+Dependency consistency passes. Remote CI now exercises both core-only and
+optional-PokerKit installed-wheel modes on every supported Python version. Final commands/timings and exact-head Python3.11–3.13
 branch/PR CI links are recorded in the PR publication follow-up; no older green run
 substitutes for actual final-head validation.
 
@@ -244,6 +245,7 @@ Total paid-service expenditure: **$0**.
 
 ## Change inventory
 
+- `.github/workflows/ci.yml`
 - `AGENTS.md`
 - `CHANGELOG.md`
 - `README.md`
