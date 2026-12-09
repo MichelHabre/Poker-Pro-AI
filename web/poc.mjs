@@ -5,8 +5,8 @@ const output=[];
 for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  const browser=await type.launch();const page=await browser.newPage();
  const start=performance.now();
- await page.route('**/main.js',route=>route.fulfill({body:''}));
- await page.goto('http://127.0.0.1:4173/Poker-Pro-AI/');
+ 
+ await page.goto('http://127.0.0.1:4173/Poker-Pro-AI/NOTICES.txt');
  const result=await page.evaluate(()=>new Promise((resolve,reject)=>{
   const w=new Worker('./worker.js');let id=0;let turns=0;const session='poc';const times=[];let boot=null;
   const timer=setTimeout(()=>{w.terminate();reject(Error('timeout'));},120000);

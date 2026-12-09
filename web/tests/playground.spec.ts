@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 const reference=JSON.parse(readFileSync(new URL('./native-reference.json',import.meta.url),'utf8'));
 const ready=async(page:any)=>{await page.goto('./');await page.waitForFunction(()=>!!(window as any).pp?.view,{}, {timeout:120000});};
 test('actual worker reproduces all native selected responses, actions and replay boundaries',async({page})=>{
- await page.route('**/main.js',route=>route.fulfill({body:''}));await page.goto('./');
+ await page.goto('./NOTICES.txt');
  const results=await page.evaluate(async(ref:any)=>{
   const worker=new Worker('./worker.js');const ask=(m:any)=>new Promise<any>(resolve=>{worker.onmessage=e=>resolve(e.data);worker.postMessage(m);});
   const invalid=await ask({v:2,session:ref.session,id:0,op:'boot',payload:{}});if(invalid.error!=='invalid-input')throw Error('boot validation');

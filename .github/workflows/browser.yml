@@ -24,6 +24,8 @@ jobs:
         working-directory: web
       - run: npm run typecheck && npm run build
         working-directory: web
+      - run: npm run test:build && git diff --exit-code -- package-lock.json vendor-lock.json
+        working-directory: web
       - run: python -m web.native_cases && git diff --exit-code -- web/tests/native-reference.json
       - run: npm test
         working-directory: web
@@ -33,4 +35,6 @@ jobs:
         if: always()
         with:
           name: browser-results
-          path: web/test-results
+          path: |
+            web/test-results
+            web/dist/manifest.json
