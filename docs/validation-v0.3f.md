@@ -110,3 +110,10 @@ Historical11 annotated tags/10 releases and old core/tests/reports/fixtures/arti
 are checked against baseline; source archive excludes downloaded runtime/node_modules
 while retaining authored web sources/screenshots. Future proposedv0.3.1 alignment
 is documented separately; V0.4 remains unstarted.
+
+## Subsequent final-review corrections
+
+See the additive [correction report](review-corrections-v0.3f.md) for ownership,
+discarded-state, result provenance and fail-closed build fixes. Original results
+above describe the original candidate; updated target is908 Python/51 browser
+tests and29 isolated build checks. PR#21/completion report record final-head CI.

@@ -24,20 +24,24 @@ merge/version/tag/release/public hosting await final approval. V0.4 has not begu
 
 ![Actual desktop playground](docs/screenshots/v0.3f-desktop.png)
 
-[Mobile screenshot](docs/screenshots/v0.3f-mobile.png) ·
+[Review desktop](docs/screenshots/v0.3f-review-desktop.png) ·
+[Review mobile](docs/screenshots/v0.3f-review-mobile.png) ·
+[Discarded state](docs/screenshots/v0.3f-review-unavailable.png) ·
+[Original mobile](docs/screenshots/v0.3f-mobile.png) ·
 [Validation](docs/validation-v0.3f.md) ·
+[Final-review corrections](docs/review-corrections-v0.3f.md) ·
 [Browser measurements](docs/browser-performance-v0.3f.md) ·
 [Information boundaries](docs/playground-information-boundaries.md) ·
 [Protocol1](docs/playground-protocol-v1.md)
 
 Local validation: **908 normal tests** (all838 original tests retained), exhaustive
 2,598,960 hands/7,462 values, strict typing32 production modules/22 scripts,
-**18 actual browser tests** across Chromium/Firefox/WebKit, each comparing106
+**51 actual browser tests** across Chromium/Firefox/WebKit, each comparing106
 native response/action/replay boundaries. Browser Python3.12.7; native compatibility
 3.11–3.13 is independently checked by CI. Desktop/tablet/mobile viewports are tested;
 physical iOS/Android devices are not certified. See report for final-head CI.
 
-Measured final local loopback startup spans1.37–7.44s,
+The preserved pre-review build measured local loopback startup spans1.37–7.44s,
 bounded checkdown hand31–198ms,
 100-sample mathematical workload68–459ms, committed WASM heap34.625MiB.
 Workload, cache, transfer/memory caveats and original/final raw data are in the

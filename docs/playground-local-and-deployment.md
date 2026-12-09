@@ -72,3 +72,40 @@ come from the running actual application, never a mockup.
 The static workflow is prepared but has never been dispatched. The environment
 review rule must be configured by the owner before use; YAML alone cannot enforce
 an account setting. No merge, tag, release or public deployment is authorized now.
+
+## Final-review deployment conditions (2026-12-09)
+
+Normal `npm run build` is now a staged clean build. It validates the reviewed lock
+before fetching dependencies, never updates package-lock/vendor-lock, explicitly
+checks runtime/wheel inventories and distribution metadata, and replaces dist only
+on success. Old wheels/runtime/unknown files never enter the new output. The static
+manifest records source Git revision/dirty status plus the exact19 asset inventory,
+sizes and SHA256 (manifest itself is excluded to avoid self-reference). CI retains
+this manifest with browser results. `npm run test:build --prefix web` exercises
+isolated repeated/stale/failed-output/lock/integrity cases; it never edits checkout
+locks. Intentional dependency changes require a separate reviewed lock update,
+upstream integrity/license verification and all checks, never automatic trust on
+first download. Build remains version-derived; current package stays0.3.0.
+
+The prepared workflow is dispatch-only, from exact annotated v0.3.1, bound to a full
+approved40-character SHA on main; it checks clean lockfiles and exact clean-build
+provenance. Read-only build permissions and deployment-only pages/id-token grants
+remain. It does not create required reviewers or enforce owner identity by YAML
+alone. Owner must actually configure github-pages reviewers/tag restrictions before
+any dispatch. Pages remains disabled and no deployment has been attempted.
+
+Reviewed official [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits),
+[Pages description](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+and [Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service):
+public repositories support GitHub Free; published site cap1GB/soft bandwidth100GB
+per month, and Pages is not for commercial transactions/commercial SaaS or sensitive
+transactions. The proposed noncommercial simulated-chip research project appears
+consistent with this scope; this is not GitHub approval or a legal certification.
+The app has no analytics/persistent private data, but GitHub's hosting logs visitor
+IP addresses for security. Terms must be rechecked before actual publication.
+
+**Public distribution authorization is still withheld** by the owner pending final
+review. No new license is selected. Pinned upstream notices/source links/license
+texts are included; project code/assets and dependency redistribution authorization
+must be confirmed by the owner with final publication approval. Availability of free
+hosting and permissive/open-source dependencies does not itself grant that approval.

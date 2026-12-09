@@ -4,7 +4,10 @@
 - V0.3F Visual Simulator Playground development/local validation/PR publication is
   authorized on feature/v0.3f-visual-playground from v0.3.0/e76610d. Keep engine0.3.0.
   Follow ADR0009/acceptance/protocol. Retain selected-boundary/native-WASM tests,
-  browser CI, bounded resources and same-origin dependency integrity/notices.
+  browser CI, frontend generation/context ownership across every async continuation,
+  explicit discarded-state clearing and context-bound math/research output. Normal
+  builds must use clean staged inventory and required read-only reviewed locks.
+  See docs/review-corrections-v0.3f.md. Retain bounded resources and same-origin dependency integrity/notices.
   See docs/playground-local-and-deployment.md for exact futurev0.3.1 alignment. Trial actual Pyodide/PokerKit first; no JS poker
   rules or evaluator replacement. Add optional boundary/UI outside unchanged core.
   Play/Spectate/Inspect, selected observations, scripted demos (never strategies),

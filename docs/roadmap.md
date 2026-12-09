@@ -20,7 +20,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | V0.3D (completed, alpha.4 prerelease) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
 | V0.3E (completed, alpha.5 prerelease) | Simulator optimization, independent validation and readiness assessment | Profile-led engine-owned trusted path, exact recall contract, bounded equivalence/resource/concurrency evidence and workload-specific targets; no training authorization |
 | V0.3.0 (completed, approved regular release) | Consolidated simulator without new production features; Python0.3.0 | 838 normal tests, exhaustive mathematics, integration review, bounded equivalence/performance, packaging/history preservation; approved PR #19 merge365782c and separately validated release preparation/main/tag CI |
-| V0.3F (implemented review candidate; not released) | Real-engine static visual playground, proposed v0.3.1 | Selected Pyodide worker, Play/Spectate/Inspect/math/replay;908 Python/18 browser cases,106 native equivalence boundaries per browser; final approval required before merge/version/release/public Pages; see validation-v0.3f.md |
+| V0.3F (implemented review candidate; not released) | Real-engine static visual playground, proposed v0.3.1 | Selected Pyodide worker, Play/Spectate/Inspect/math/replay;908 Python/51 browser cases,106 native equivalence boundaries per browser; final approval required before merge/version/release/public Pages; see validation-v0.3f.md |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
 | V0.5 | Bounded NLHE abstraction and local self-play experiments | Documented abstraction error, resource limits, held-out evaluation; no claim of full-game equilibrium |
 | V0.6 | Offline hand-analysis API and authorized training client | Versioned serialization, validation, integration tests and authorization constraints |
@@ -299,3 +299,6 @@ publication are authorized; public hosting is not. Proposed v0.3.1 requires the
 separate version-alignment and owner deployment checklist in
 [local/deployment instructions](playground-local-and-deployment.md). V0.4 remains
 unstarted; simulation UI is not strategic research or trained intelligence.
+
+Final-review corrections are recorded in [review record](review-corrections-v0.3f.md);
+frontend ownership/clean-build validation precede final publication approval.

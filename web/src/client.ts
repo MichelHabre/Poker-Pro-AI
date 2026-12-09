@@ -6,7 +6,7 @@ export class EngineClient {
  onFailure:(()=>void)|null=null;
  get busy(){return this.pending!==null;}
  cancel(reason='cancelled'){
-  ++this.generation;
+  ++this.generation;this.metrics=[];
   const worker=this.worker,pending=this.pending;this.worker=null;this.pending=null;
   worker?.terminate();if(pending){clearTimeout(pending.timer);pending.reject(Error(reason));}
  }

@@ -24,8 +24,10 @@ function render(){
  $('mode-title').textContent=mode==='play'?'Your seat at the table.':mode==='spectate'?'Watch the engine unfold.':'Look inside every decision.';
  $('mode-description').textContent=mode==='play'?'A real poker engine. A transparent playground. All chips simulated.':mode==='spectate'?'Two scripted players. Public information. Every transition from Python.':'Selected state, mathematical assumptions and verifiable accounting.';
  $('spectate-controls').hidden=mode!=='spectate';$('research').hidden=mode!=='inspect';$('analysis-panel').hidden=current?.mode==='spectate';
- $('loading').hidden=ready;$('runtime-light').classList.toggle('ready',ready);
- $('runtime-status').textContent=!ready?'Preparing browser Python…':busy?'Engine executing…':'Python runtime ready';
+ $('loading').hidden=ready;$('load-progress').hidden=!busy;
+ $('load-title').textContent=busy?'Bringing Python to the table':'Runtime unavailable';
+ $('load-detail').textContent=busy?'The first load downloads a local browser runtime.':'Reset the runtime to start a new simulation.';$('runtime-light').classList.toggle('ready',ready);
+ $('runtime-status').textContent=!ready?(busy?'Preparing browser Python…':'Runtime unavailable'):busy?'Engine executing…':'Python runtime ready';
  for(const id of ['new-hand','step','replay-open','replay-prefix','begin','previous','next','end','replay-play','live','calculate','reveal'])($(id) as HTMLButtonElement).disabled=busy||!ready;
  if(!current){
   $('board').innerHTML=cards([],5);

@@ -24,3 +24,14 @@ Only current README/CHANGELOG/AGENTS/architecture/roadmap and additive packaging
 workflow inputs are updated. Eleven historical annotated tags and ten GitHub
 release records remain preserved; local main/originmain stay at releasede76610d.
 No force-push/history rewriting/paid service; total expenditure$0. No V0.4.
+
+## Subsequent independent-review corrections
+
+The original eight commits through cbfa7ed remain ancestors. Corrections continue
+on the same branch/PR, without squash/history edits. See
+[additive correction record](review-corrections-v0.3f.md): owned frontend generations,
+derived result provenance, complete discarded-state rendering, staged inventory/
+read-only hashes and29 isolated build regressions. Updated browser suite is51
+cases across Chromium/Firefox/WebKit; all original908 Python cases and106 native
+response boundaries per browser remain retained. Final-head CI is linked from PR#21
+and the completion report; prior-head green runs alone are insufficient.

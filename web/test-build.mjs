@@ -27,11 +27,16 @@ try{
   const missing={...lock};delete missing[key];writeFileSync(lockpath,JSON.stringify(missing));result=run();assert.notEqual(result.status,0,'missing lock '+key);assert.deepEqual(readFileSync(path.join(target,'dist/manifest.json')),second);checks++;
  }
  writeFileSync(lockpath,original);
- const bad={...lock,pokerkit:'0'.repeat(64)};writeFileSync(lockpath,JSON.stringify(bad));assert.notEqual(run().status,0);checks++;
+ for(const key of ['pokerkit','pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json']){const bad={...lock,[key]:'0'.repeat(64)};writeFileSync(lockpath,JSON.stringify(bad));assert.notEqual(run().status,0);checks++;}
  writeFileSync(lockpath,original);
  for(const name of ['PYODIDE_LICENSE.txt','CPYTHON_LICENSE.txt','EMSCRIPTEN_LICENSE.txt','pokerkit-0.7.8-py3-none-any.whl','packaging-24.2-py3-none-any.whl','micropip-0.9.0-py3-none-any.whl']){
   const file=path.join(target,'.cache',name),data=readFileSync(file);writeFileSync(file,'corrupt');assert.notEqual(run().status,0,'corrupt '+name);writeFileSync(file,data);checks++;
  }
  assert.deepEqual(readFileSync(lockpath),original);assert.deepEqual(readFileSync(path.join(target,'dist/manifest.json')),second);checks++;
+ const project=path.join(root,'pyproject.toml'),projectBytes=readFileSync(project,'utf8');
+ writeFileSync(project,projectBytes.replace('version = \"0.3.0\"','version = \"0.3.1\"'));
+ result=run();assert.equal(result.status,0,result.stderr);assert.equal(JSON.parse(readFileSync(path.join(target,'dist/manifest.json'))).engine,'0.3.1');
+ assert.deepEqual(readdirSync(path.join(target,'dist/wheels')).sort(),['poker_pro_ai-0.3.1-py3-none-any.whl','pokerkit-0.7.8-py3-none-any.whl']);checks++;
+ writeFileSync(project,projectBytes);result=run();assert.equal(result.status,0,result.stderr);assert.deepEqual(readFileSync(path.join(target,'dist/manifest.json')),second);checks++;
  console.log(JSON.stringify({checks,inventory_assets:19,byte_identical_repeated_build:true,locks_unchanged:true,failed_build_preserves_previous_output:true}));
 }finally{rmSync(root,{recursive:true,force:true});}

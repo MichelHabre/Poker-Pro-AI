@@ -35,3 +35,9 @@ Terminate/reload worker cancels synchronous Python; no SharedArrayBuffer/COOP/CO
 required on Pages. Cancellation loses hand and cache; never relabel partial equity.
 Budgets/counts are research limits, not allocator guarantees. Browser visitor owns
 local runtime; selected projections do not secure competitive multiplayer.
+
+Frontend generation ownership additionally guards every continuation and worker
+callback/timer. Selected-state changes clear math/research output; returned math
+includes original binding/replay/mode and supplied inputs. Pending assumptions
+edits invalidate result display. These are frontend envelopes, not core replay or
+Python protocol schema changes. See review-corrections-v0.3f.md.
