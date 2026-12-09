@@ -135,3 +135,9 @@ The first remote build-regression run exposed a harness-only portability defect:
 it assumed a local .venv even though Actions uses setup-python on PATH. The harness
 now resolves the selected interpreter to its absolute executable before entering
 the isolated fixture. All29 checks are rerun; no product/hash/CI check is bypassed.
+
+Failure-path audit also covers a worker that returns a fixed runtime-failed reply
+without emitting a Worker error event. Runtime-failed/unavailable replies and owned
+startup/request exceptions now discard the worker and all visuals consistently.
+An actual worker JSON-bridge failure (unrepresentable cyclic input) exercises this
+path in the existing failure scenario without mocking an engine response.

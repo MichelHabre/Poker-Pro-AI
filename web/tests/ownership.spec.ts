@@ -104,4 +104,8 @@ test('idle active worker failure immediately discards the visible hand',async({p
  await controlled(page);await ready(page);
  await page.evaluate(()=>{(window as any).gate.workers[0].onerror(new ErrorEvent('error'));});
  await empty(page);await expect(page.locator('#notice')).toContainText('could not initialize');
+ await page.locator('#reset').click();await ready(page);
+ // Real worker JSON serialization failure, not a fabricated engine response.
+ await page.evaluate(async()=>{const payload:any={};payload.cycle=payload;await (window as any).pp.send('view',payload);});
+ await empty(page);await expect(page.locator('#notice')).toContainText('could not initialize');
 });

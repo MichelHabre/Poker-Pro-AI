@@ -77,7 +77,11 @@ async function perform(op:string,payload:Record<string,unknown>={}):Promise<bool
  try{
   const r=await engine.send(op,payload);if(!owns(owner))return false;
   lastWorkerMs=r.worker_ms??null;
-  if(!r.ok){message(error(r.error??'engine-failed'));stop();return false;}
+  if(!r.ok){
+   if(r.error==='runtime-failed'||r.error==='runtime-unavailable'){discard();message(error('runtime-failed'));}
+   else{message(error(r.error??'engine-failed'));stop();}
+   return false;
+  }
   if(r.data.rejected){message(error(r.data.rejected));stop();if(r.data.view){clearDerived();current=r.data.view;}return false;}
   if(op==='analysis'){
    if(context!==contextRevision||assumptions!==assumptionsRevision)return false;
@@ -90,7 +94,7 @@ async function perform(op:string,payload:Record<string,unknown>={}):Promise<bool
   return true;
  }catch(e){
   if(!owns(owner))return false;
-  stop();ready=false;current=null;bootData=null;lastWorkerMs=null;clearDerived();message(error((e as Error).message));return false;
+  discard();message(error((e as Error).message));return false;
  }finally{
   if(owns(owner)){busy=false;render();if(op!=='analysis'&&op!=='inspect')schedule();}
  }
@@ -117,7 +121,7 @@ async function initialize(){
   const r=await engine.start();if(!owns(owner))return;
   if(!r.ok)throw Error(r.error);
   bootData=r.data;ready=true;busy=false;await newHand();
- }catch(e){if(!owns(owner))return;busy=false;ready=false;message(error((e as Error).message));}
+ }catch(e){if(!owns(owner))return;discard();message(error((e as Error).message));}
  if(owns(owner))render();
 }
 document.addEventListener('click',e=>{const b=(e.target as HTMLElement).closest<HTMLButtonElement>('button');if(!b||b.disabled)return;
