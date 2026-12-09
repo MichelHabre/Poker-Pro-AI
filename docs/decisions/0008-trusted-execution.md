@@ -1,7 +1,8 @@
 # ADR 0008 — Profile-led trusted execution with an audited reference
 
-Status: acceptance specification before production optimization; architecture selection
-will follow reproduced baseline and profiles. Scope V0.3E only; nlhe-cash-v1 unchanged.
+Status: implemented V0.3E candidate after reproduced baseline/profiles and local
+critical review, awaiting owner approval. The pre-optimization specification below
+is preserved. Scope V0.3E only; nlhe-cash-v1 unchanged.
 
 HandEngine remains the fully audited correctness reference and untrusted-state
 boundary. A selected internal path must compose the same betting-rule, lifecycle
@@ -54,3 +55,17 @@ state internally. Existing reference replay still returns all states. Only verif
 reconstruction issues a handle; parsing or a FullHand value never does. No evaluator
 optimization selected: attribution does not justify compatibility/maintenance risk.
 No new dependency, cache, incremental hash format or persistent history schema.
+
+
+## Validated candidate outcome
+
+Equivalent checkdown2.443ms, raise after90 actions2.620ms and393.53 sustained hands/s
+meet the three local targets. Retained all existing validation; no further betting/
+evaluator/hash/history optimization selected. Full reference implementation bodies
+remain unchanged except delegating its AST-identical selected projection to the shared
+private helper. Actual final-only replay uses the shared bounded decoder and exact
+record comparison; no format change. 822 normal tests plus exhaustive validation,
+independent10,000-node/1,000-hand evidence and bounded resource/concurrency experiments
+support this candidate, not universal semantic proof or training readiness. See
+[validation](../validation-v0.3e.md) and [readiness](../training-readiness-v0.3e.md).
+No merge/tag/version bump/release without final approval.

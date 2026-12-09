@@ -285,3 +285,20 @@ def test_threaded_independence_small_ci_sample(workers,monkeypatch):
         rows=list(pool.map(r.worker,[(tuple(range(i,8,workers)),True) for i in range(workers)]))
     actual=sorted(row for output in rows for row in output['results'])
     assert actual==expected
+
+
+@pytest.mark.parametrize('street',['preflop','flop','turn','river'])
+@pytest.mark.parametrize('button',[0,1])
+def test_actual_allin_runout_equivalence_at_each_street(street,button):
+    a,b,x,y=pair(button=button)
+    while snapshot(x).betting.round.value!=street:
+        actor=snapshot(x).betting.snapshot.table.actor
+        d=next(t for t in a.observe(x,actor).legal if t.kind in (ActionKind.CHECK,ActionKind.CALL))
+        x=a.take(x,d.kind,d.minimum);y=b.take(y,d.kind,d.minimum)
+        equivalent(a,b,x,y)
+    actor=snapshot(x).betting.snapshot.table.actor
+    d=next(t for t in a.observe(x,actor).legal if t.kind in (ActionKind.BET,ActionKind.RAISE))
+    x=a.take(x,d.kind,d.maximum);y=b.take(y,d.kind,d.maximum)
+    x=a.passive(x);y=b.passive(y)
+    equivalent(a,b,x,y)
+    assert snapshot(y).settlement is not None and len(snapshot(y).betting.snapshot.table.board)==5

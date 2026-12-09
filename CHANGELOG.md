@@ -4,6 +4,32 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.3E Simulator Optimization & Training Readiness Assessment
+
+Authorized feature development from alpha.4; Python remains0.3.0a4. Intended after
+final approval: alpha.5 /0.3.0a5. No merge/tag/release or next milestone yet.
+
+- Pre-optimization acceptance/resource budgets and ADR0008; reproduced baseline and
+  workload-specific profiles preserve historical evidence unchanged.
+- Engine-owned opaque trusted handles reuse lifecycle/rules without repeated full-
+  hand reconstruction; audited HandEngine and all existing street/physical/settlement
+  checks remain. No arbitrary snapshot trust or public validation bypass.
+- Actual complete-evidence final-only replay with unchanged codec/schema/binding/
+  event/representative semantics; exact decision information without operational IDs.
+- 822 normal tests, retained exhaustive2,598,960 hands/7,462 ordered values, strict
+  typing30 production modules/22 scripts, both installed-wheel modes.
+- Bounded10,000-node and1,000-complete-hand independent equivalence, wrong-path/error,
+  actual replay, memory/RSS and1/2/4-worker validation; durable fixtures preserved.
+- Same measured checkdown2.443ms/90-action raise2.620ms/sustained393.53hands/s meet
+  investigation targets; initialization regressed3.50%. No evaluator optimization,
+  training-throughput or strategic-strength claim. History costs remain.
+- Critical review corrected experiment RSS reporting to distinguish selected-process
+  peak totals from sampled whole-family RSS; old raw run and memory pilot preserved.
+- [Validation](docs/validation-v0.3e.md), [readiness](docs/training-readiness-v0.3e.md),
+  [information contract](docs/information-set-v1.md) and raw before/after artifacts.
+- Proposed V0.3F playground is separately gated after consolidatedV0.3.0, beforeV0.4;
+  no UI/API/deployment/training/multiway betting implemented. Paid expenditure$0.
+
 ## v0.3.0-alpha.4 — V0.3D (approved prerelease, 2026-12-08)
 
 Final technical/publication approval covers PR #15 head 7c69a04, merged as

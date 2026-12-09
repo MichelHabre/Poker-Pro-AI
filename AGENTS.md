@@ -12,6 +12,10 @@
   Retain exact nlhe-cash-v1, binding/event/replay semantics, deterministic evaluation,
   independent/exhaustive validation, strict typing and both installed-wheel modes.
   Experiments follow docs/acceptance-v0.3e.md budgets. Version stays0.3.0a4.
+  Preserve HandEngine audit as reference; TrustedHandEngine handles carry owner
+  provenance only through supported issuance/actual replay. Exact decision keys
+  exclude operational IDs and hidden data. No training-readiness generalization
+  from simulation throughput. Proposed V0.3F follows consolidation and separate approval.
   Commit incrementally, push and publish a validated PR. No merge/version bump/tag/
   release until final approval. No training/strategy, multiway betting, new variant,
   interface/API, deployment, paid service, consolidated V0.3.0, V0.3F or V0.4.
