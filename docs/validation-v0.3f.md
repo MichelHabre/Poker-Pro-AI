@@ -32,9 +32,9 @@ no hidden opposing cards or automatic strategic recommendation.
 
 ## Executed local checks
 
-- `python -m pytest`: **907 passed,1 deselected**,24.11s;69 new cases and all838
+- `python -m pytest`: **908 passed,1 deselected**,25.19s;70 new cases and all838
   existing cases unchanged. Python3.12.16, macOS M4 Max36GiB.
-- `python -m pytest -m slow`: **1 passed,907 deselected**,24.63s. Retained exhaustive
+- `python -m pytest -m slow`: **1 passed,908 deselected**, final run recorded in completion report. Retained exhaustive
   all2,598,960 five-card hands/distribution and all7,462 ordered comparison values.
 - `python -m mypy`: **32 production modules**; scripts glob **22 scripts**, success.
 - `python -m pip check`: no broken requirements.
@@ -88,7 +88,10 @@ for that matrix. Do not consider an older green head sufficient.
 6. First remote browser run exposed ubuntu-latest moving to26.04, unsupported
    by pinned Playwright1.56.1. Pinned new browser/deployment runners to24.04;
    existing Python matrix stays unchanged. Final-head rerun is required.
-7. Repeated metric retention is capped512; UI64-decision/10-hand bounds and worker
+7. Final atomicity review found a failing scripted attempt could consume its RNG.
+   Steps now use a private candidate RNG committed only after accepted engine state;
+   a regression injects a consuming/failing script and verifies hand/RNG unchanged.
+8. Repeated metric retention is capped512; UI64-decision/10-hand bounds and worker
    watchdogs constrain supported usage. Browser owner can modify their own runtime.
 
 ## Limits and preservation

@@ -1,6 +1,7 @@
 # V0.3F actual browser resource measurements
 
-Raw: [resource/workload JSON](benchmarks/v0.3f-browser-resources.json),
+Raw: [final resource/workload JSON](benchmarks/v0.3f-browser-resources-final.json),
+[pre-atomicity-correction measurements](benchmarks/v0.3f-browser-resources.json),
 [initial three-browser feasibility](benchmarks/v0.3f-browser-poc.json).
 Harness: web/benchmark.mjs, actual worker + built engine0.3.0 wheel; manifest records
 SHA256 of every runtime/wheel asset. Candidate feature tree, not released source.
@@ -15,9 +16,9 @@ not percentile estimates or a statistically characterized performance guarantee.
 
 | Browser/version | Fresh/warm boot s | Init ms | Selected view median ms (20 each) | 8-action complete hand ms | Actual replay ms | 100-sample math ms |
 | --- | --- | --- | --- | --- | --- | --- |
-| Chromium141.0.7390.37 |1.356 /1.324|2.5 /2.6|1.5 /1.5|30.1 /29.9|26.3 /26.5|67.5 /67.1|
-| Firefox142.0.1 |7.242 /7.219|10 /12|8 /9|186 /202|179 /188|479 /487|
-| WebKit26.0 |1.468 /1.350|3 /3|1 /2|31 /31|27 /27|68 /71|
+|chromium141.0.7390.37|1.4 / 1.4|2.9 / 2.8|1.6 / 1.7|32.2 / 32.7|29.7 / 27.7|75.1 / 70.7|
+|firefox142.0.1|7.4 / 7.2|11.0 / 11.0|8.0 / 8.0|198.0 / 185.0|186.0 / 176.0|459.0 / 459.0|
+|webkit26.0|1.4 / 1.4|4.0 / 3.0|2.0 / 2.0|32.0 / 31.0|28.0 / 27.0|68.0 / 68.0|
 
 All operations cross actual postMessage/JSON/Python boundary. Selected view includes
 engine-generated current legal descriptors. Raw per-action worker/wall times are
@@ -27,6 +28,10 @@ Replay uses actual audited load/current record with all stable states. Math is
 on a completed board, seed12345; no hidden opponent hand input. It is not a flop/
 preflop worst-case benchmark. No strategic full-decision latency is established.
 
+The table uses the final RNG-atomicity-corrected build. Transfer/heartbeat detail
+below records the retained pre-correction run; final exact figures and asset hashes
+are independently retained in final raw JSON.
+
 Boot includes integrity reads of runtime assets/wheels, Python loading/import,
 local wheel installation and real durable fixture verification. Worker-load times
 span1.321–7.232s. Boot-wall minus internal-load residual1–10ms combines worker
@@ -35,7 +40,7 @@ Durable fixture replay is separately recorded in raw boot results.
 
 ## Transfer, memory and responsiveness
 
-Static application **14,337,052 bytes** (13.67MiB), including uncompressed runtime,
+The retained pre-correction run measured static application **14,337,052 bytes** (13.67MiB), including uncompressed runtime,
 wheels, notices and fixture. SHA256 manifest pins actual measured asset set.
 Worker ResourceTiming fresh transfer totals: Chromium24,400,760 bytes,
 Firefox28,529,963 bytes; warm20,217,990 /14,679,375. Encoded bodies total28,523,063

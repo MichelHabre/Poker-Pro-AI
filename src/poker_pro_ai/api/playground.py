@@ -151,6 +151,7 @@ class Playground:
             actor = state.betting.snapshot.table.actor
             if actor is None:
                 return {'rejected': 'settled', 'view': self.view()}
+            demo_rng: Random | None = None
             if op == 'action':
                 if self.mode != 'play' or actor != PlayerId('p0'):
                     return {'rejected': 'wrong-turn', 'view': self.view()}
@@ -164,11 +165,15 @@ class Playground:
                 if observation is None:
                     raise ValueError('No selected actor')
                 # Script input is exclusively selected information, not state/evaluator.
-                action = scripted_action(observation, self.demo, self.rng)
+                demo_rng = Random(0)
+                demo_rng.setstate(self.rng.getstate())
+                action = scripted_action(observation, self.demo, demo_rng)
             result = self.engine.act(self.handle, HandRequest(binding(state), actor, action))
             if result.state is None:
                 return {'rejected': result.error.value if result.error else 'engine-failed', 'view': self.view()}
             self.handle = result.state
+            if demo_rng is not None:
+                self.rng = demo_rng
             return self.view()
         if op == 'inspect':
             exact_keys(p, {'confirmed'}, {'confirmed'})

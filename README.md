@@ -30,17 +30,19 @@ merge/version/tag/release/public hosting await final approval. V0.4 has not begu
 [Information boundaries](docs/playground-information-boundaries.md) ·
 [Protocol1](docs/playground-protocol-v1.md)
 
-Local validation: **907 normal tests** (all838 original tests retained), exhaustive
+Local validation: **908 normal tests** (all838 original tests retained), exhaustive
 2,598,960 hands/7,462 values, strict typing32 production modules/22 scripts,
 **18 actual browser tests** across Chromium/Firefox/WebKit, each comparing106
 native response/action/replay boundaries. Browser Python3.12.7; native compatibility
 3.11–3.13 is independently checked by CI. Desktop/tablet/mobile viewports are tested;
 physical iOS/Android devices are not certified. See report for final-head CI.
 
-Measured local loopback startup spans1.32–7.24s, bounded checkdown hand30–202ms,
-100-sample mathematical workload67–487ms, committed WASM heap34.625MiB. Workload,
-cache, transfer/memory caveats and raw data are in the browser report. These are
-neither strategic decision latency nor production internet/mobile guarantees.
+Measured final local loopback startup spans1.37–7.44s,
+bounded checkdown hand31–198ms,
+100-sample mathematical workload68–459ms, committed WASM heap34.625MiB.
+Workload, cache, transfer/memory caveats and original/final raw data are in the
+browser report. These are neither strategic decision latency nor production
+internet/mobile guarantees.
 
 ## Overview
 
@@ -471,7 +473,7 @@ The latest historical mathematical prerelease is [**v0.2.0-alpha.3 — Expected 
 - V0.2B release evidence: **168 normal tests** plus one slow test. Python 3.11/3.12/3.13 compatibility is covered locally and in remote CI; strict typing and dependency checks pass.
 - Retained exhaustive validation covers all **2,598,960** five-card hands, exact category counts, all **7,462** comparison values and their complete ordering. Independent sampled seven-card checks include 10,000 hands and 10,000 suit relabelings; they are not exhaustive seven-card validation.
 - Exact combinatorics, hypergeometric probabilities and board runouts; static weighted ranges; joint conditioning on legal disjoint holdings; exact and Monte Carlo showdown equity with fractional multiway ties, explicit budgets and sampling uncertainty. Draw completion and showdown equity are distinct from strategic action value.
-- Independent test-only equity enumeration and analytic fixtures validate common-pot shares, including all 990 known-opponent flop runouts (907/990 hero equity), joint-range collision conditioning and multiway ties.
+- Independent test-only equity enumeration and analytic fixtures validate common-pot shares, including all 990 known-opponent flop runouts (908/990 hero equity), joint-range collision conditioning and multiway ties.
 - Calibration used preselected seeds 0–19 at 100/1,000/10,000 samples. Observed RMSE was 0.03516430/0.00916348/0.00313254; approximate normal 95% interval coverage was 18/20,20/20,20/20 and Hoeffding coverage 20/20 at each size. This is descriptive evidence, not a calibration guarantee or a measure of range-model error.
 - V0.2C is completed: **297 normal tests plus one exhaustive test**, strict production/script typing, independent cashflow and affine uncertainty checks; Python 3.11–3.13 compatibility. Sampling uncertainty and source provenance remain explicit.
 - Those historical mathematical prereleases include no strategic policy, betting simulator, website, API or training run. Current heads-up simulation is described above; professional strategic strength, GTO convergence and trained intelligence remain unestablished. Total paid-service expenditure: **$0**.

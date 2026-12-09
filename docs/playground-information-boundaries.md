@@ -26,8 +26,7 @@ One outstanding UI request; one worker-owned session; monotonic IDs and exact ac
 bindings. Buttons disable while pending. Worker rejects concurrent execution; UI
 rejects another request rather than queueing. Reset terminates worker and discards
 hand; old session/request replies cannot replace current state. Python rejection
-preserves the hand, although monotonic request IDs are consumed and scripted RNG
-may advance if a scripted attempt were rejected. No global RNG mutation.
+preserves the hand and scripted RNG; monotonic request IDs are consumed. No global RNG mutation.
 
 Limits: request16KiB, serialized private replay128KiB, one current hand/replay,
 64 accepted decisions and at most65 replay boundaries, 10 consecutive UI hands,

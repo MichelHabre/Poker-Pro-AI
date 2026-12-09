@@ -13,7 +13,7 @@ final approval. No merge/tag/release/public deployment or V0.4.
   and four observation-only scripted demos outside unchanged core.
 - Responsive original CSS table/cards, Play/Spectate/explicit research Inspect,
   authoritative action controls/settlement, bounded math and actual audited replay.
-- 69 new Python cases;907 normal total, retained exhaustive mathematics,18 actual
+- 70 new Python cases;908 normal total, retained exhaustive mathematics,18 actual
   browser cases and106 native-WASM response comparisons per engine.
 - Raw browser resource/workload evidence, screenshots, ADR0009/protocol1/notices,
   source packaging and manual exact-approved-revision deployment preparation.

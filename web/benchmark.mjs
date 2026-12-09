@@ -20,4 +20,4 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  },cache));
  report.browsers.push({name,version:browser.version(),runs});console.log(name,'measured');await browser.close();
 }
-writeFileSync('../docs/benchmarks/v0.3f-browser-resources.json',JSON.stringify(report,null,2)+'\n');
+writeFileSync('../docs/benchmarks/v0.3f-browser-resources-final.json',JSON.stringify(report,null,2)+'\n');

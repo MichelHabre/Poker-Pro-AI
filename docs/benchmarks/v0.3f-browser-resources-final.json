@@ -1,0 +1,1781 @@
+{
+  "schema": 1,
+  "measured_at": "2026-12-09T19:04:50.638Z",
+  "source": "89037d439e41e50967b9bef7586b6d64b55e84e1",
+  "note": "Uncommitted candidate tree; exact asset SHA256 manifest retained. Local loopback, no throttling. WASM committed linear heap is not RSS. No decision/strategy latency measurement.",
+  "environment": {
+    "platform": "darwin",
+    "release": "24.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M4 Max",
+    "ram_bytes": 38654705664,
+    "node": "v22.17.1"
+  },
+  "manifest": {
+    "v": 1,
+    "pyodide": "0.27.7",
+    "engine": "0.3.0",
+    "wheel": "wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+    "pokerkit": "wheels/pokerkit-0.7.8-py3-none-any.whl",
+    "hashes": {
+      "runtime/CPYTHON_LICENSE.txt": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "runtime/EMSCRIPTEN_LICENSE.txt": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "runtime/PYODIDE_LICENSE.txt": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "runtime/micropip-0.9.0-py3-none-any.whl": "034f22763607744f982d2911170c50b496a38b8ba0535e5a09618475b1d7b051",
+      "runtime/packaging-24.2-py3-none-any.whl": "fbf6a5ace596eb8e28fe0089ecfc0bca2eb3930563e9ca06acb98ea5302b99f7",
+      "runtime/pyodide-lock.json": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c",
+      "runtime/pyodide.asm.js": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51",
+      "runtime/pyodide.asm.wasm": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+      "runtime/pyodide.js": "b4cb23a53aba19c221659b9fb40a2f18281d685691dc06647fb0afd0681baf98",
+      "runtime/python_stdlib.zip": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16",
+      "wheels/poker_pro_ai-0.3.0-py3-none-any.whl": "86d1856d307dba4d25341552fdb85716c7857137d04b54fc6d3dc22c08b03047",
+      "wheels/pokerkit-0.7.8-py3-none-any.whl": "e95fbe6b4aac97ac90511e622be6040fd26bbee082b29d64c633834bac1a1779"
+    }
+  },
+  "assets": [
+    {
+      "path": "ENGINE_NOTICES.txt",
+      "bytes": 1408
+    },
+    {
+      "path": "NOTICES.txt",
+      "bytes": 1574
+    },
+    {
+      "path": "checkdown.json",
+      "bytes": 16358
+    },
+    {
+      "path": "index.html",
+      "bytes": 7975
+    },
+    {
+      "path": "main.js",
+      "bytes": 18752
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 1455
+    },
+    {
+      "path": "runtime/CPYTHON_LICENSE.txt",
+      "bytes": 13936
+    },
+    {
+      "path": "runtime/EMSCRIPTEN_LICENSE.txt",
+      "bytes": 5093
+    },
+    {
+      "path": "runtime/PYODIDE_LICENSE.txt",
+      "bytes": 16725
+    },
+    {
+      "path": "runtime/micropip-0.9.0-py3-none-any.whl",
+      "bytes": 114896
+    },
+    {
+      "path": "runtime/packaging-24.2-py3-none-any.whl",
+      "bytes": 71930
+    },
+    {
+      "path": "runtime/pyodide-lock.json",
+      "bytes": 112205
+    },
+    {
+      "path": "runtime/pyodide.asm.js",
+      "bytes": 1255688
+    },
+    {
+      "path": "runtime/pyodide.asm.wasm",
+      "bytes": 10105545
+    },
+    {
+      "path": "runtime/pyodide.js",
+      "bytes": 14913
+    },
+    {
+      "path": "runtime/python_stdlib.zip",
+      "bytes": 2360737
+    },
+    {
+      "path": "style.css",
+      "bytes": 15736
+    },
+    {
+      "path": "wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+      "bytes": 83831
+    },
+    {
+      "path": "wheels/pokerkit-0.7.8-py3-none-any.whl",
+      "bytes": 115745
+    },
+    {
+      "path": "worker.js",
+      "bytes": 3690
+    }
+  ],
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "141.0.7390.37",
+      "runs": [
+        {
+          "cache": "fresh-context",
+          "boot_wall_ms": 1365.3999999761581,
+          "worker_load_ms": 1362.3999999761581,
+          "resources": [
+            {
+              "path": "/Poker-Pro-AI/manifest.json",
+              "transfer_bytes": 1755,
+              "encoded_body_bytes": 1455,
+              "duration_ms": 0.5999999642372131
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/CPYTHON_LICENSE.txt",
+              "transfer_bytes": 14236,
+              "encoded_body_bytes": 13936,
+              "duration_ms": 0.6000000238418579
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/EMSCRIPTEN_LICENSE.txt",
+              "transfer_bytes": 5393,
+              "encoded_body_bytes": 5093,
+              "duration_ms": 0.5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/PYODIDE_LICENSE.txt",
+              "transfer_bytes": 17025,
+              "encoded_body_bytes": 16725,
+              "duration_ms": 0.5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+              "transfer_bytes": 115196,
+              "encoded_body_bytes": 114896,
+              "duration_ms": 0.5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+              "transfer_bytes": 72230,
+              "encoded_body_bytes": 71930,
+              "duration_ms": 0.5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 112505,
+              "encoded_body_bytes": 112205,
+              "duration_ms": 0.5999999642372131
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 1255988,
+              "encoded_body_bytes": 1255688,
+              "duration_ms": 1.399999976158142
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 10105845,
+              "encoded_body_bytes": 10105545,
+              "duration_ms": 5.400000035762787
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 15213,
+              "encoded_body_bytes": 14913,
+              "duration_ms": 0.800000011920929
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 2361037,
+              "encoded_body_bytes": 2360737,
+              "duration_ms": 2.099999964237213
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 84131,
+              "encoded_body_bytes": 83831,
+              "duration_ms": 0.800000011920929
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 116045,
+              "encoded_body_bytes": 115745,
+              "duration_ms": 0.5999999642372131
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 14913,
+              "duration_ms": 0.699999988079071
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 2360737,
+              "duration_ms": 33.80000001192093
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 10105845,
+              "encoded_body_bytes": 10105545,
+              "duration_ms": 43.59999996423721
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 1255688,
+              "duration_ms": 2.400000035762787
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 112205,
+              "duration_ms": 1.100000023841858
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 114896,
+              "duration_ms": 1.300000011920929
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 71930,
+              "duration_ms": 1.300000011920929
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 83831,
+              "duration_ms": 1.800000011920929
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 115745,
+              "duration_ms": 1.600000023841858
+            },
+            {
+              "path": "/Poker-Pro-AI/checkdown.json",
+              "transfer_bytes": 16658,
+              "encoded_body_bytes": 16358,
+              "duration_ms": 1
+            }
+          ],
+          "startup_and_ipc_residual_ms": 3,
+          "durable_fixture_replay_ms": 28.59999999999996,
+          "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+          "wasm_heap_bytes": 36306944,
+          "init_ms": 2.900000035762787,
+          "observations": [
+            {
+              "wall_ms": 2.199999988079071,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 1.800000011920929,
+              "worker_ms": 1.800000011920929
+            },
+            {
+              "wall_ms": 1.699999988079071,
+              "worker_ms": 1.600000023841858
+            },
+            {
+              "wall_ms": 1.5999999642372131,
+              "worker_ms": 1.5999999642372131
+            },
+            {
+              "wall_ms": 1.699999988079071,
+              "worker_ms": 1.699999988079071
+            },
+            {
+              "wall_ms": 1.7000000476837158,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.5999999642372131,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.600000023841858,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.800000011920929,
+              "worker_ms": 1.800000011920929
+            },
+            {
+              "wall_ms": 1.7999999523162842,
+              "worker_ms": 1.7999999523162842
+            },
+            {
+              "wall_ms": 1.4000000357627869,
+              "worker_ms": 1.4000000357627869
+            },
+            {
+              "wall_ms": 1.5999999642372131,
+              "worker_ms": 1.5999999642372131
+            },
+            {
+              "wall_ms": 1.5,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.800000011920929,
+              "worker_ms": 1.800000011920929
+            },
+            {
+              "wall_ms": 1.600000023841858,
+              "worker_ms": 1.600000023841858
+            },
+            {
+              "wall_ms": 1.5,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.600000023841858,
+              "worker_ms": 1.600000023841858
+            },
+            {
+              "wall_ms": 1.600000023841858,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.5,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.399999976158142,
+              "worker_ms": 1.399999976158142
+            }
+          ],
+          "actions": [
+            {
+              "wall_ms": 2.5,
+              "worker_ms": 2.399999976158142
+            },
+            {
+              "wall_ms": 3.100000023841858,
+              "worker_ms": 3.100000023841858
+            },
+            {
+              "wall_ms": 3.5,
+              "worker_ms": 3.199999988079071
+            },
+            {
+              "wall_ms": 4,
+              "worker_ms": 4
+            },
+            {
+              "wall_ms": 4.5,
+              "worker_ms": 4.399999976158142
+            },
+            {
+              "wall_ms": 5,
+              "worker_ms": 5
+            },
+            {
+              "wall_ms": 5.699999988079071,
+              "worker_ms": 5.699999988079071
+            },
+            {
+              "wall_ms": 3.899999976158142,
+              "worker_ms": 3.700000047683716
+            }
+          ],
+          "complete_hand_ms": 32.19999998807907,
+          "replay_ms": 29.69999998807907,
+          "math_100_samples_ms": 75.10000002384186,
+          "math_method": "monte_carlo",
+          "math_outcomes": 100,
+          "main_thread": {
+            "ticks": 100,
+            "max_interval_ms": 17.5,
+            "nominal_interval_ms": 16
+          },
+          "memory": {
+            "used_js_heap_bytes": 10000000,
+            "scope": "Chromium nonstandard main-page JS heap only"
+          }
+        },
+        {
+          "cache": "warm-worker",
+          "boot_wall_ms": 1385.300000011921,
+          "worker_load_ms": 1382.1000000238419,
+          "resources": [
+            {
+              "path": "/Poker-Pro-AI/manifest.json",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 1455,
+              "duration_ms": 0.8999999761581421
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/CPYTHON_LICENSE.txt",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 13936,
+              "duration_ms": 0.6000000238418579
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/EMSCRIPTEN_LICENSE.txt",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 5093,
+              "duration_ms": 0.5999999642372131
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/PYODIDE_LICENSE.txt",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 16725,
+              "duration_ms": 0.6000000238418579
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 114896,
+              "duration_ms": 0.40000003576278687
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 71930,
+              "duration_ms": 0.3999999761581421
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 112205,
+              "duration_ms": 0.5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 1255688,
+              "duration_ms": 0.5999999642372131
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 10105845,
+              "encoded_body_bytes": 10105545,
+              "duration_ms": 6.5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 14913,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 2360737,
+              "duration_ms": 0.8999999761581421
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 83831,
+              "duration_ms": 0.699999988079071
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 115745,
+              "duration_ms": 0.5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 14913,
+              "duration_ms": 0.6000000238418579
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 2360737,
+              "duration_ms": 34.5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 10105845,
+              "encoded_body_bytes": 10105545,
+              "duration_ms": 44.39999997615814
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 112205,
+              "duration_ms": 0.5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 1255688,
+              "duration_ms": 2.100000023841858
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 114896,
+              "duration_ms": 1.199999988079071
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 71930,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 83831,
+              "duration_ms": 1.199999988079071
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 115745,
+              "duration_ms": 0.8999999761581421
+            },
+            {
+              "path": "/Poker-Pro-AI/checkdown.json",
+              "transfer_bytes": 300,
+              "encoded_body_bytes": 16358,
+              "duration_ms": 1
+            }
+          ],
+          "startup_and_ipc_residual_ms": 3.199999988079071,
+          "durable_fixture_replay_ms": 29.299999999999883,
+          "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+          "wasm_heap_bytes": 36306944,
+          "init_ms": 2.800000011920929,
+          "observations": [
+            {
+              "wall_ms": 1.800000011920929,
+              "worker_ms": 1.699999988079071
+            },
+            {
+              "wall_ms": 1.699999988079071,
+              "worker_ms": 1.5999999642372131
+            },
+            {
+              "wall_ms": 1.699999988079071,
+              "worker_ms": 1.600000023841858
+            },
+            {
+              "wall_ms": 1.699999988079071,
+              "worker_ms": 1.699999988079071
+            },
+            {
+              "wall_ms": 1.7000000476837158,
+              "worker_ms": 1.7000000476837158
+            },
+            {
+              "wall_ms": 1.699999988079071,
+              "worker_ms": 1.699999988079071
+            },
+            {
+              "wall_ms": 1.800000011920929,
+              "worker_ms": 1.699999988079071
+            },
+            {
+              "wall_ms": 1.5999999642372131,
+              "worker_ms": 1.5999999642372131
+            },
+            {
+              "wall_ms": 1.600000023841858,
+              "worker_ms": 1.600000023841858
+            },
+            {
+              "wall_ms": 1.899999976158142,
+              "worker_ms": 1.7000000476837158
+            },
+            {
+              "wall_ms": 1.600000023841858,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.699999988079071,
+              "worker_ms": 1.5999999642372131
+            },
+            {
+              "wall_ms": 1.600000023841858,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.5999999642372131,
+              "worker_ms": 1.5999999642372131
+            },
+            {
+              "wall_ms": 1.699999988079071,
+              "worker_ms": 1.600000023841858
+            },
+            {
+              "wall_ms": 1.5,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.7000000476837158,
+              "worker_ms": 1.7000000476837158
+            },
+            {
+              "wall_ms": 1.5,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.5,
+              "worker_ms": 1.5
+            },
+            {
+              "wall_ms": 1.899999976158142,
+              "worker_ms": 1.699999988079071
+            }
+          ],
+          "actions": [
+            {
+              "wall_ms": 2.699999988079071,
+              "worker_ms": 2.699999988079071
+            },
+            {
+              "wall_ms": 3.300000011920929,
+              "worker_ms": 3.199999988079071
+            },
+            {
+              "wall_ms": 3.5,
+              "worker_ms": 3.399999976158142
+            },
+            {
+              "wall_ms": 4.199999988079071,
+              "worker_ms": 4.100000023841858
+            },
+            {
+              "wall_ms": 4.5,
+              "worker_ms": 4.400000035762787
+            },
+            {
+              "wall_ms": 5.100000023841858,
+              "worker_ms": 5
+            },
+            {
+              "wall_ms": 5.800000011920929,
+              "worker_ms": 5.699999988079071
+            },
+            {
+              "wall_ms": 3.599999964237213,
+              "worker_ms": 3.5
+            }
+          ],
+          "complete_hand_ms": 32.69999998807907,
+          "replay_ms": 27.69999998807907,
+          "math_100_samples_ms": 70.69999998807907,
+          "math_method": "monte_carlo",
+          "math_outcomes": 100,
+          "main_thread": {
+            "ticks": 100,
+            "max_interval_ms": 17.299999952316284,
+            "nominal_interval_ms": 16
+          },
+          "memory": {
+            "used_js_heap_bytes": 10000000,
+            "scope": "Chromium nonstandard main-page JS heap only"
+          }
+        }
+      ]
+    },
+    {
+      "name": "firefox",
+      "version": "142.0.1",
+      "runs": [
+        {
+          "cache": "fresh-context",
+          "boot_wall_ms": 7440,
+          "worker_load_ms": 7433,
+          "resources": [
+            {
+              "path": "/Poker-Pro-AI/manifest.json",
+              "transfer_bytes": 1755,
+              "encoded_body_bytes": 1455,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/CPYTHON_LICENSE.txt",
+              "transfer_bytes": 14236,
+              "encoded_body_bytes": 13936,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/EMSCRIPTEN_LICENSE.txt",
+              "transfer_bytes": 5393,
+              "encoded_body_bytes": 5093,
+              "duration_ms": 3
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/PYODIDE_LICENSE.txt",
+              "transfer_bytes": 17025,
+              "encoded_body_bytes": 16725,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+              "transfer_bytes": 115196,
+              "encoded_body_bytes": 114896,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+              "transfer_bytes": 72230,
+              "encoded_body_bytes": 71930,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 112505,
+              "encoded_body_bytes": 112205,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 1255988,
+              "encoded_body_bytes": 1255688,
+              "duration_ms": 5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 10105845,
+              "encoded_body_bytes": 10105545,
+              "duration_ms": 6
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 15213,
+              "encoded_body_bytes": 14913,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 2361037,
+              "encoded_body_bytes": 2360737,
+              "duration_ms": 3
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 84131,
+              "encoded_body_bytes": 83831,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 116045,
+              "encoded_body_bytes": 115745,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 15213,
+              "encoded_body_bytes": 14913,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 1255988,
+              "encoded_body_bytes": 1255688,
+              "duration_ms": 4
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 112505,
+              "encoded_body_bytes": 112205,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 2361037,
+              "encoded_body_bytes": 2360737,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 10105845,
+              "encoded_body_bytes": 10105545,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+              "transfer_bytes": 115196,
+              "encoded_body_bytes": 114896,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+              "transfer_bytes": 72230,
+              "encoded_body_bytes": 71930,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 84131,
+              "encoded_body_bytes": 83831,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 116045,
+              "encoded_body_bytes": 115745,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/checkdown.json",
+              "transfer_bytes": 16658,
+              "encoded_body_bytes": 16358,
+              "duration_ms": 2
+            }
+          ],
+          "startup_and_ipc_residual_ms": 7,
+          "durable_fixture_replay_ms": 182.0000000000004,
+          "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+          "wasm_heap_bytes": 36306944,
+          "init_ms": 11,
+          "observations": [
+            {
+              "wall_ms": 8,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 7,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 7,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 9
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 7,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 9
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 6
+            },
+            {
+              "wall_ms": 7,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 7,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 7,
+              "worker_ms": 8
+            }
+          ],
+          "actions": [
+            {
+              "wall_ms": 13,
+              "worker_ms": 12
+            },
+            {
+              "wall_ms": 19,
+              "worker_ms": 19
+            },
+            {
+              "wall_ms": 20,
+              "worker_ms": 20
+            },
+            {
+              "wall_ms": 26,
+              "worker_ms": 26
+            },
+            {
+              "wall_ms": 28,
+              "worker_ms": 28
+            },
+            {
+              "wall_ms": 34,
+              "worker_ms": 34
+            },
+            {
+              "wall_ms": 37,
+              "worker_ms": 36
+            },
+            {
+              "wall_ms": 21,
+              "worker_ms": 21
+            }
+          ],
+          "complete_hand_ms": 198,
+          "replay_ms": 186,
+          "math_100_samples_ms": 459,
+          "math_method": "monte_carlo",
+          "math_outcomes": 100,
+          "main_thread": {
+            "ticks": 460,
+            "max_interval_ms": 21,
+            "nominal_interval_ms": 16
+          },
+          "memory": null
+        },
+        {
+          "cache": "warm-worker",
+          "boot_wall_ms": 7176,
+          "worker_load_ms": 7171,
+          "resources": [
+            {
+              "path": "/Poker-Pro-AI/manifest.json",
+              "transfer_bytes": 1755,
+              "encoded_body_bytes": 1455,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/CPYTHON_LICENSE.txt",
+              "transfer_bytes": 14236,
+              "encoded_body_bytes": 13936,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/EMSCRIPTEN_LICENSE.txt",
+              "transfer_bytes": 5393,
+              "encoded_body_bytes": 5093,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/PYODIDE_LICENSE.txt",
+              "transfer_bytes": 17025,
+              "encoded_body_bytes": 16725,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+              "transfer_bytes": 115196,
+              "encoded_body_bytes": 114896,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+              "transfer_bytes": 72230,
+              "encoded_body_bytes": 71930,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 112505,
+              "encoded_body_bytes": 112205,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 1255988,
+              "encoded_body_bytes": 1255688,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 10105845,
+              "encoded_body_bytes": 10105545,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 15213,
+              "encoded_body_bytes": 14913,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 2361037,
+              "encoded_body_bytes": 2360737,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 84131,
+              "encoded_body_bytes": 83831,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 116045,
+              "encoded_body_bytes": 115745,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 14913,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 1255688,
+              "duration_ms": 5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 112205,
+              "duration_ms": 3
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 2360737,
+              "duration_ms": 4
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 10105545,
+              "duration_ms": 10
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+              "transfer_bytes": 72230,
+              "encoded_body_bytes": 71930,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+              "transfer_bytes": 115196,
+              "encoded_body_bytes": 114896,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 84131,
+              "encoded_body_bytes": 83831,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 116045,
+              "encoded_body_bytes": 115745,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/checkdown.json",
+              "transfer_bytes": 16658,
+              "encoded_body_bytes": 16358,
+              "duration_ms": 2
+            }
+          ],
+          "startup_and_ipc_residual_ms": 5,
+          "durable_fixture_replay_ms": 179.99999999999972,
+          "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+          "wasm_heap_bytes": 36306944,
+          "init_ms": 11,
+          "observations": [
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 7,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 9,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 7,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 7,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 7
+            },
+            {
+              "wall_ms": 8,
+              "worker_ms": 8
+            },
+            {
+              "wall_ms": 7,
+              "worker_ms": 8
+            }
+          ],
+          "actions": [
+            {
+              "wall_ms": 13,
+              "worker_ms": 13
+            },
+            {
+              "wall_ms": 18,
+              "worker_ms": 18
+            },
+            {
+              "wall_ms": 19,
+              "worker_ms": 19
+            },
+            {
+              "wall_ms": 25,
+              "worker_ms": 24
+            },
+            {
+              "wall_ms": 26,
+              "worker_ms": 27
+            },
+            {
+              "wall_ms": 32,
+              "worker_ms": 32
+            },
+            {
+              "wall_ms": 32,
+              "worker_ms": 32
+            },
+            {
+              "wall_ms": 20,
+              "worker_ms": 20
+            }
+          ],
+          "complete_hand_ms": 185,
+          "replay_ms": 176,
+          "math_100_samples_ms": 459,
+          "math_method": "monte_carlo",
+          "math_outcomes": 100,
+          "main_thread": {
+            "ticks": 443,
+            "max_interval_ms": 21,
+            "nominal_interval_ms": 16
+          },
+          "memory": null
+        }
+      ]
+    },
+    {
+      "name": "webkit",
+      "version": "26.0",
+      "runs": [
+        {
+          "cache": "fresh-context",
+          "boot_wall_ms": 1389,
+          "worker_load_ms": 1380,
+          "resources": [
+            {
+              "path": "/Poker-Pro-AI/manifest.json",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/CPYTHON_LICENSE.txt",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/EMSCRIPTEN_LICENSE.txt",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/PYODIDE_LICENSE.txt",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 3.9999999999999964
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 3
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 3
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 5
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/checkdown.json",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            }
+          ],
+          "startup_and_ipc_residual_ms": 9,
+          "durable_fixture_replay_ms": 30.999999999999915,
+          "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+          "wasm_heap_bytes": 36306944,
+          "init_ms": 4,
+          "observations": [
+            {
+              "wall_ms": 1.0000000000002274,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 2.9999999999997726,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 1.0000000000002274
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 1.0000000000002274
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 0.9999999999997726
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 1
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 1
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 1
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 1
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 1
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 1
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 1
+            }
+          ],
+          "actions": [
+            {
+              "wall_ms": 3,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 3,
+              "worker_ms": 3
+            },
+            {
+              "wall_ms": 3,
+              "worker_ms": 3
+            },
+            {
+              "wall_ms": 4,
+              "worker_ms": 4
+            },
+            {
+              "wall_ms": 5,
+              "worker_ms": 4
+            },
+            {
+              "wall_ms": 5,
+              "worker_ms": 6
+            },
+            {
+              "wall_ms": 5,
+              "worker_ms": 5
+            },
+            {
+              "wall_ms": 3,
+              "worker_ms": 4
+            }
+          ],
+          "complete_hand_ms": 32,
+          "replay_ms": 28,
+          "math_100_samples_ms": 68,
+          "math_method": "monte_carlo",
+          "math_outcomes": 100,
+          "main_thread": {
+            "ticks": 96,
+            "max_interval_ms": 18,
+            "nominal_interval_ms": 16
+          },
+          "memory": null
+        },
+        {
+          "cache": "warm-worker",
+          "boot_wall_ms": 1368,
+          "worker_load_ms": 1365,
+          "resources": [
+            {
+              "path": "/Poker-Pro-AI/manifest.json",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/CPYTHON_LICENSE.txt",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/EMSCRIPTEN_LICENSE.txt",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/PYODIDE_LICENSE.txt",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1.0000000000000018
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 4
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.js",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.js",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide-lock.json",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/python_stdlib.zip",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 2
+            },
+            {
+              "path": "/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 5
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/wheels/poker_pro_ai-0.3.0-py3-none-any.whl",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 1
+            },
+            {
+              "path": "/Poker-Pro-AI/checkdown.json",
+              "transfer_bytes": 0,
+              "encoded_body_bytes": 0,
+              "duration_ms": 0
+            }
+          ],
+          "startup_and_ipc_residual_ms": 3,
+          "durable_fixture_replay_ms": 30.00000000000003,
+          "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+          "wasm_heap_bytes": 36306944,
+          "init_ms": 3,
+          "observations": [
+            {
+              "wall_ms": 2,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 1
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 1
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 2.0000000000002274
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 1.0000000000004547,
+              "worker_ms": 0.9999999999997726
+            },
+            {
+              "wall_ms": 1.9999999999995453,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 1.0000000000002274
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 0.9999999999997726
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 0.9999999999997726
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 1.0000000000002274
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 0.9999999999997726
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 0.9999999999997726
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 1.0000000000002274
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 0.9999999999997726
+            },
+            {
+              "wall_ms": 1,
+              "worker_ms": 1.0000000000002274
+            },
+            {
+              "wall_ms": 2,
+              "worker_ms": 2
+            }
+          ],
+          "actions": [
+            {
+              "wall_ms": 2,
+              "worker_ms": 2
+            },
+            {
+              "wall_ms": 3,
+              "worker_ms": 2.9999999999997726
+            },
+            {
+              "wall_ms": 4,
+              "worker_ms": 4
+            },
+            {
+              "wall_ms": 4,
+              "worker_ms": 4
+            },
+            {
+              "wall_ms": 4,
+              "worker_ms": 4
+            },
+            {
+              "wall_ms": 5,
+              "worker_ms": 5
+            },
+            {
+              "wall_ms": 6,
+              "worker_ms": 5
+            },
+            {
+              "wall_ms": 3.0000000000004547,
+              "worker_ms": 3
+            }
+          ],
+          "complete_hand_ms": 31.000000000000455,
+          "replay_ms": 26.999999999999545,
+          "math_100_samples_ms": 67.99999999999955,
+          "math_method": "monte_carlo",
+          "math_outcomes": 100,
+          "main_thread": {
+            "ticks": 95,
+            "max_interval_ms": 18,
+            "nominal_interval_ms": 16
+          },
+          "memory": null
+        }
+      ]
+    }
+  ]
+}

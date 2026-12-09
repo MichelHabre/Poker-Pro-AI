@@ -190,3 +190,18 @@ def test_demo_cap_rejects_without_fabricating_terminal():
     before=p.handle.snapshot
     r=call(p,'action',dict(binding=v['binding'],kind='fold'))
     assert r['data']['rejected']=='budget' and p.handle.snapshot==before and before.settlement is None
+
+
+def test_rejected_script_step_preserves_rng_and_hand(monkeypatch):
+    """Even a failing script may not consume the session's deterministic RNG."""
+    import poker_pro_ai.api.playground as module
+    p, _ = new(mode='spectate', demo='seeded-random')
+    handle, before = p.handle, p.rng.getstate()
+    def broken(observation, schedule, rng):
+        rng.random()
+        raise ValueError('private detail')
+    monkeypatch.setattr(module, 'scripted_action', broken)
+    result = call(p, 'step')
+    assert result['error'] == 'invalid-input'
+    assert p.handle is handle and p.rng.getstate() == before
+    assert 'private detail' not in json.dumps(result)

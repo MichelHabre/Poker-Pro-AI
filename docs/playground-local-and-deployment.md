@@ -41,7 +41,7 @@ node web/visual-check.mjs
 
 Linux CI installs browser OS prerequisites using `playwright install --with-deps`.
 Local test browsers may use `PLAYWRIGHT_BROWSERS_PATH` for a writable cache.
-Raw workload output goes to docs/benchmarks/v0.3f-browser-resources.json; screenshots
+Raw workload output goes to docs/benchmarks/v0.3f-browser-resources-final.json; screenshots
 come from the running actual application, never a mockup.
 
 ## Future owner-approved publication (not authorized/executed now)
