@@ -130,3 +130,8 @@ publication approval. No account/repository settings were changed.
 Final unavailable-status presentation was additionally rebuilt and checked with two
 focused real-browser cancel/error cases (2 passed,5.0s). Original/full ownership
 coverage remains51 cases; final-head remote CI runs the complete latest build.
+
+The first remote build-regression run exposed a harness-only portability defect:
+it assumed a local .venv even though Actions uses setup-python on PATH. The harness
+now resolves the selected interpreter to its absolute executable before entering
+the isolated fixture. All29 checks are rerun; no product/hash/CI check is bypassed.

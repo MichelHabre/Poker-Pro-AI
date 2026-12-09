@@ -1,12 +1,15 @@
 /** Isolated clean-build regression; never edits the checkout's reviewed locks. */
 import assert from 'node:assert/strict';
-import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,readdirSync,symlinkSync,rmSync} from 'node:fs';
+import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,readdirSync,symlinkSync,rmSync,existsSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 const web=fileURLToPath(new URL('.',import.meta.url)),repo=path.dirname(web.slice(0,-1));
 const root=mkdtempSync(path.join(web,'.cache/build-check-')),target=path.join(root,'web');mkdirSync(target);
-const python=process.env.PYTHON??path.join(repo,'.venv/bin/python');
+const candidate=process.env.PYTHON??(existsSync(path.join(repo,'.venv/bin/python'))?path.join(repo,'.venv/bin/python'):'python');
+const interpreter=spawnSync(candidate,['-c','import sys;print(sys.executable)'],{encoding:'utf8'});
+assert.equal(interpreter.status,0,'Python interpreter must be available');
+const python=interpreter.stdout.trim();
 const run=()=>spawnSync(process.execPath,['build.mjs'],{cwd:target,env:{...process.env,PYTHON:python},encoding:'utf8',timeout:120000});
 let checks=0;
 try{
