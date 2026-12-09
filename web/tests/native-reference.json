@@ -1,0 +1,1798 @@
+{
+  "engine": "0.3.0",
+  "session": "equivalence",
+  "cases": [
+    {
+      "config": {
+        "mode": "play",
+        "button": 0
+      },
+      "schedule": "passive",
+      "request_start": 0,
+      "request_end": 20,
+      "final": {
+        "reason": "showdown",
+        "entries": [
+          {
+            "player": "p0",
+            "final_stack": 202,
+            "profit": 2,
+            "award": 4,
+            "new_refund": 0,
+            "old_returns": 0
+          },
+          {
+            "player": "p1",
+            "final_stack": 198,
+            "profit": -2,
+            "award": 0,
+            "new_refund": 0,
+            "old_returns": 0
+          }
+        ],
+        "pots": [
+          {
+            "amount": 4,
+            "eligible": [
+              "p0",
+              "p1"
+            ]
+          }
+        ],
+        "winners": [
+          "p0"
+        ]
+      }
+    },
+    {
+      "config": {
+        "mode": "play",
+        "button": 1
+      },
+      "schedule": "passive",
+      "request_start": 20,
+      "request_end": 40,
+      "final": {
+        "reason": "showdown",
+        "entries": [
+          {
+            "player": "p0",
+            "final_stack": 198,
+            "profit": -2,
+            "award": 0,
+            "new_refund": 0,
+            "old_returns": 0
+          },
+          {
+            "player": "p1",
+            "final_stack": 202,
+            "profit": 2,
+            "award": 4,
+            "new_refund": 0,
+            "old_returns": 0
+          }
+        ],
+        "pots": [
+          {
+            "amount": 4,
+            "eligible": [
+              "p0",
+              "p1"
+            ]
+          }
+        ],
+        "winners": [
+          "p1"
+        ]
+      }
+    },
+    {
+      "config": {
+        "mode": "spectate",
+        "stacks": [
+          1,
+          200
+        ]
+      },
+      "schedule": "passive",
+      "request_start": 40,
+      "request_end": 44,
+      "final": {
+        "reason": "showdown",
+        "entries": [
+          {
+            "player": "p0",
+            "final_stack": 2,
+            "profit": 1,
+            "award": 2,
+            "new_refund": 0,
+            "old_returns": 0
+          },
+          {
+            "player": "p1",
+            "final_stack": 199,
+            "profit": -1,
+            "award": 0,
+            "new_refund": 0,
+            "old_returns": 1
+          }
+        ],
+        "pots": [
+          {
+            "amount": 2,
+            "eligible": [
+              "p0",
+              "p1"
+            ]
+          }
+        ],
+        "winners": [
+          "p0"
+        ]
+      }
+    },
+    {
+      "config": {
+        "mode": "spectate",
+        "stacks": [
+          7,
+          200
+        ],
+        "button": 1,
+        "demo": "all-in"
+      },
+      "schedule": "passive",
+      "request_start": 44,
+      "request_end": 52,
+      "final": {
+        "reason": "showdown",
+        "entries": [
+          {
+            "player": "p0",
+            "final_stack": 0,
+            "profit": -7,
+            "award": 0,
+            "new_refund": 0,
+            "old_returns": 0
+          },
+          {
+            "player": "p1",
+            "final_stack": 207,
+            "profit": 7,
+            "award": 14,
+            "new_refund": 0,
+            "old_returns": 193
+          }
+        ],
+        "pots": [
+          {
+            "amount": 14,
+            "eligible": [
+              "p0",
+              "p1"
+            ]
+          }
+        ],
+        "winners": [
+          "p1"
+        ]
+      }
+    },
+    {
+      "config": {
+        "mode": "spectate",
+        "stacks": [
+          200,
+          7
+        ],
+        "button": 0,
+        "demo": "all-in"
+      },
+      "schedule": "passive",
+      "request_start": 52,
+      "request_end": 60,
+      "final": {
+        "reason": "showdown",
+        "entries": [
+          {
+            "player": "p0",
+            "final_stack": 207,
+            "profit": 7,
+            "award": 14,
+            "new_refund": 0,
+            "old_returns": 193
+          },
+          {
+            "player": "p1",
+            "final_stack": 0,
+            "profit": -7,
+            "award": 0,
+            "new_refund": 0,
+            "old_returns": 0
+          }
+        ],
+        "pots": [
+          {
+            "amount": 14,
+            "eligible": [
+              "p0",
+              "p1"
+            ]
+          }
+        ],
+        "winners": [
+          "p0"
+        ]
+      }
+    },
+    {
+      "config": {
+        "mode": "play"
+      },
+      "schedule": "fold-preflop",
+      "request_start": 60,
+      "request_end": 66,
+      "final": {
+        "reason": "last-player",
+        "entries": [
+          {
+            "player": "p0",
+            "final_stack": 199,
+            "profit": -1,
+            "award": 0,
+            "new_refund": 0,
+            "old_returns": 0
+          },
+          {
+            "player": "p1",
+            "final_stack": 201,
+            "profit": 1,
+            "award": 2,
+            "new_refund": 0,
+            "old_returns": 1
+          }
+        ],
+        "pots": [
+          {
+            "amount": 2,
+            "eligible": [
+              "p1"
+            ]
+          }
+        ],
+        "winners": [
+          "p1"
+        ]
+      }
+    },
+    {
+      "config": {
+        "mode": "play",
+        "button": 1
+      },
+      "schedule": "fold-flop",
+      "request_start": 66,
+      "request_end": 76,
+      "final": {
+        "reason": "last-player",
+        "entries": [
+          {
+            "player": "p0",
+            "final_stack": 198,
+            "profit": -2,
+            "award": 0,
+            "new_refund": 0,
+            "old_returns": 0
+          },
+          {
+            "player": "p1",
+            "final_stack": 202,
+            "profit": 2,
+            "award": 4,
+            "new_refund": 0,
+            "old_returns": 0
+          }
+        ],
+        "pots": [
+          {
+            "amount": 4,
+            "eligible": [
+              "p1"
+            ]
+          }
+        ],
+        "winners": [
+          "p1"
+        ]
+      }
+    },
+    {
+      "config": {
+        "mode": "play"
+      },
+      "schedule": "allin-flop",
+      "request_start": 76,
+      "request_end": 90,
+      "final": {
+        "reason": "showdown",
+        "entries": [
+          {
+            "player": "p0",
+            "final_stack": 400,
+            "profit": 200,
+            "award": 400,
+            "new_refund": 0,
+            "old_returns": 0
+          },
+          {
+            "player": "p1",
+            "final_stack": 0,
+            "profit": -200,
+            "award": 0,
+            "new_refund": 0,
+            "old_returns": 0
+          }
+        ],
+        "pots": [
+          {
+            "amount": 400,
+            "eligible": [
+              "p0",
+              "p1"
+            ]
+          }
+        ],
+        "winners": [
+          "p0"
+        ]
+      }
+    },
+    {
+      "config": {
+        "mode": "spectate",
+        "button": 0,
+        "stacks": [
+          7,
+          200
+        ],
+        "demo": "all-in",
+        "research": true,
+        "deck": "2c3c4c5c6dAsKsQs7dJs8dTs2d2h2s3d3h3s4d4h4s5d5h5s6c6h6s7c7h7s8c8h8s9c9d9h9sTcTdThJcJdJhQcQdQhKcKdKhAcAdAh"
+      },
+      "schedule": "passive",
+      "request_start": 90,
+      "request_end": 98,
+      "final": {
+        "reason": "showdown",
+        "entries": [
+          {
+            "player": "p0",
+            "final_stack": 7,
+            "profit": 0,
+            "award": 7,
+            "new_refund": 0,
+            "old_returns": 0
+          },
+          {
+            "player": "p1",
+            "final_stack": 200,
+            "profit": 0,
+            "award": 7,
+            "new_refund": 0,
+            "old_returns": 0
+          }
+        ],
+        "pots": [
+          {
+            "amount": 14,
+            "eligible": [
+              "p0",
+              "p1"
+            ]
+          }
+        ],
+        "winners": [
+          "p0",
+          "p1"
+        ]
+      }
+    },
+    {
+      "config": {
+        "mode": "spectate",
+        "button": 1,
+        "stacks": [
+          7,
+          200
+        ],
+        "demo": "all-in",
+        "research": true,
+        "deck": "2c3c4c5c6dAsKsQs7dJs8dTs2d2h2s3d3h3s4d4h4s5d5h5s6c6h6s7c7h7s8c8h8s9c9d9h9sTcTdThJcJdJhQcQdQhKcKdKhAcAdAh"
+      },
+      "schedule": "passive",
+      "request_start": 98,
+      "request_end": 106,
+      "final": {
+        "reason": "showdown",
+        "entries": [
+          {
+            "player": "p0",
+            "final_stack": 7,
+            "profit": 0,
+            "award": 7,
+            "new_refund": 0,
+            "old_returns": 0
+          },
+          {
+            "player": "p1",
+            "final_stack": 200,
+            "profit": 0,
+            "award": 7,
+            "new_refund": 0,
+            "old_returns": 193
+          }
+        ],
+        "pots": [
+          {
+            "amount": 14,
+            "eligible": [
+              "p0",
+              "p1"
+            ]
+          }
+        ],
+        "winners": [
+          "p0",
+          "p1"
+        ]
+      }
+    }
+  ],
+  "operations": [
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 1,
+        "op": "new",
+        "payload": {
+          "mode": "play",
+          "button": 0
+        }
+      },
+      "expected_sha256": "0325b3ad5f3ddfe257d82dadea9cbd8f75f46691f2f81b7581ba03bfabf2fbb4"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 2,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand1"
+            },
+            "revision": 7,
+            "path": "04d698c96b567f62cebd74c71946f2cd8ba766c7c122716cea080d700f568d27"
+          },
+          "kind": "call",
+          "amount": 1
+        }
+      },
+      "expected_sha256": "bb8ec1c0e238ba3334b183eb11188c3dfef8693346ec6b94ad7ad091928be059"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 3,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "ea66431d1fbfc16ba632ddde4e8b497fd98be490dc262ef7d0e1ba11641cb82f"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 4,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "e4ff594383fdc6ec5aa78a6f2a3ba461a9688488b3e1c909d8f0a90a07a674c0"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 5,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand1"
+            },
+            "revision": 13,
+            "path": "4dd83a8f4753a2a94222181ccaad9759f0183b8d3601a0ef1273c731e64fcf56"
+          },
+          "kind": "check",
+          "amount": null
+        }
+      },
+      "expected_sha256": "398cec3e127cfdedd69a7a99bd1b401f0d2a52450b070e9bd4598bbc5ad9e6b9"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 6,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "c970c4f904809b2dd7c1f979f205714f455a00e293d1f935e8e01893ce139d28"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 7,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand1"
+            },
+            "revision": 18,
+            "path": "1d88c8fab061d427804ed34d9e92b9f3a35cba6d229238f0b9914297d3ad0237"
+          },
+          "kind": "check",
+          "amount": null
+        }
+      },
+      "expected_sha256": "24fd9fa171e9651292ec27adfd2d1021ed778a6896e8416e34799dbe91433bf3"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 8,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "1da8c5daf7f9f56a69704712b477484230a1d4115e49ba2cc7208cdef046fd79"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 9,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand1"
+            },
+            "revision": 23,
+            "path": "70de22bd657873c6f9447f95256c0344e27a03e7b1053246d30b6db3aada646d"
+          },
+          "kind": "check",
+          "amount": null
+        }
+      },
+      "expected_sha256": "3ed279e91d3ac57d6537eaef9f4341302dcba03201f62ecb1df46219a81cb8cf"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 10,
+        "op": "replay",
+        "payload": {}
+      },
+      "expected_sha256": "cb2c6787a84c43945bb2e395bdcb65c80385ba3616eafeea9dcb3c191d67f37f"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 11,
+        "op": "seek",
+        "payload": {
+          "index": 0
+        }
+      },
+      "expected_sha256": "66298b7783dede1d3b58b966d225b55fef142dc101a05bf971696fd8b8499e30"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 12,
+        "op": "seek",
+        "payload": {
+          "index": 1
+        }
+      },
+      "expected_sha256": "9e17fc91f5585151f550e4b2627a80537f843e311b2f9357e18d1232cf0d31dd"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 13,
+        "op": "seek",
+        "payload": {
+          "index": 2
+        }
+      },
+      "expected_sha256": "77b36ec8179537466a694070eed450883616157f991f6a15e52ea9b78d95391d"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 14,
+        "op": "seek",
+        "payload": {
+          "index": 3
+        }
+      },
+      "expected_sha256": "5c14b287af9db53e684b89a40e80e15338c8db917ccbad16eab74c2e18c35cc7"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 15,
+        "op": "seek",
+        "payload": {
+          "index": 4
+        }
+      },
+      "expected_sha256": "5dac8c559bac4d7fc89747216516147563832245f0065ed027562833af47b4e6"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 16,
+        "op": "seek",
+        "payload": {
+          "index": 5
+        }
+      },
+      "expected_sha256": "65bfb7793f7877bd8de4fc1cdee2df98e4fb5b957e2180b8274b4b5f9f5a1031"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 17,
+        "op": "seek",
+        "payload": {
+          "index": 6
+        }
+      },
+      "expected_sha256": "e463b9d2ccaa605819bfce504e20304318774c6dbb6e21eeeba317be15ee6e74"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 18,
+        "op": "seek",
+        "payload": {
+          "index": 7
+        }
+      },
+      "expected_sha256": "7736123a2da20a049e95746490f4a0f336d6d6126a090489a09a17d27ff2a563"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 19,
+        "op": "seek",
+        "payload": {
+          "index": 8
+        }
+      },
+      "expected_sha256": "5563838ebaf06ee1977ad97087b2e7ea5345dfabf9ca2545ffd2fc5742bf7d6f"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 20,
+        "op": "live",
+        "payload": {}
+      },
+      "expected_sha256": "a38b844800974a6eccace9a53fec2bb7601d4420cd985560817944c2006e8de4"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 21,
+        "op": "new",
+        "payload": {
+          "mode": "play",
+          "button": 1
+        }
+      },
+      "expected_sha256": "800017ed319f62343501399d7d1423d10c36f4ef3e9b4dee597c7da00d77b800"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 22,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "2780c16241cd0a94e402877c2e93cf51bceffe8c4b3f082535b150987391426d"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 23,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand2"
+            },
+            "revision": 8,
+            "path": "bcbfeac9311a525c5bbcb0bd1409fe7b44b99c1db4d02c69c770f5d2309c096d"
+          },
+          "kind": "check",
+          "amount": null
+        }
+      },
+      "expected_sha256": "cccbc4a42e0a4c0d9d38d1b179678cb0a0de55fb7c28e99bf5675955e83e1c36"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 24,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand2"
+            },
+            "revision": 12,
+            "path": "ecb9b1dbb855ff53e1d8a26b59b655ab038bd59e2a644411c8759bb6a7065345"
+          },
+          "kind": "check",
+          "amount": null
+        }
+      },
+      "expected_sha256": "19e67b721f5f3de75f4cd38747a8ac3ebbfe89d68e3e9710767df271a7121d33"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 25,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "10fa1ea93ffc2c1d3b7e92d592aef4a8a44cd09d51bc83d376240cff425ffa33"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 26,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand2"
+            },
+            "revision": 17,
+            "path": "f28143a49946c22c0073e1fe42befa0f3acda23db7b75f4aff7a8d77405f6685"
+          },
+          "kind": "check",
+          "amount": null
+        }
+      },
+      "expected_sha256": "3df670a333eec41da5e2dc697db8842c098565e0498f25bfe197411583cbab40"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 27,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "2d3c2cd96da533598e9cc2623755ce81b029a038d0ea24772128887fd753da66"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 28,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand2"
+            },
+            "revision": 22,
+            "path": "f419e694071c04940c429d673ebb99fffc797a8d4286caf47f85486fd4fd594a"
+          },
+          "kind": "check",
+          "amount": null
+        }
+      },
+      "expected_sha256": "cab5366d3697c22f216e501d54922ba06e5b3b73befeb92d6a3ef91350fd87fb"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 29,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "923acff3c37f51ced8ff8117e99c69fa29ae878f053d0be02bf427247e9a78aa"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 30,
+        "op": "replay",
+        "payload": {}
+      },
+      "expected_sha256": "2f1e09925e607384428ff1a9b5e74309c6fa7cd27c90059874d8106f09b463aa"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 31,
+        "op": "seek",
+        "payload": {
+          "index": 0
+        }
+      },
+      "expected_sha256": "ca0cb6fbd02f1c510dcd178403b0da0c716add74bb3d3f7a43d0c53c0dd95e95"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 32,
+        "op": "seek",
+        "payload": {
+          "index": 1
+        }
+      },
+      "expected_sha256": "0d347ac8aeda8935cb3cb9084294241708c65867629f72d4b5784270927de668"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 33,
+        "op": "seek",
+        "payload": {
+          "index": 2
+        }
+      },
+      "expected_sha256": "fdf77ef5703f1d227ebba6a2bdc43a266aa6fd0d4ec49801399e70b6f57d0699"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 34,
+        "op": "seek",
+        "payload": {
+          "index": 3
+        }
+      },
+      "expected_sha256": "2c9e7b60042ab2aeb95d6458eafefd27c357025b768572420514bac597e88250"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 35,
+        "op": "seek",
+        "payload": {
+          "index": 4
+        }
+      },
+      "expected_sha256": "423ad26ae48778adb25ce9e32d8478cc2c03343eb3a3519008ebad354b498364"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 36,
+        "op": "seek",
+        "payload": {
+          "index": 5
+        }
+      },
+      "expected_sha256": "db6d9231e1693348ca1aa74b63023b7f9e569d354a830c675dfb9e79f1782a7e"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 37,
+        "op": "seek",
+        "payload": {
+          "index": 6
+        }
+      },
+      "expected_sha256": "7c0a9af57bbb665559c90da0a02c66a88d2d989e66a540d5bf1f60825d3cab26"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 38,
+        "op": "seek",
+        "payload": {
+          "index": 7
+        }
+      },
+      "expected_sha256": "b4d724095a8ad74e88f163ff43c204c31b2cc70b88d022c65668affe553dd1fd"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 39,
+        "op": "seek",
+        "payload": {
+          "index": 8
+        }
+      },
+      "expected_sha256": "152f061c6568f8e090562afa959b5f10740d0e87df0dc25bb8b85785e9786a9a"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 40,
+        "op": "live",
+        "payload": {}
+      },
+      "expected_sha256": "91d290af5b92370b535a1da7808a2c977dd5d02df11dde6810b13e1d9bab8874"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 41,
+        "op": "new",
+        "payload": {
+          "mode": "spectate",
+          "stacks": [
+            1,
+            200
+          ]
+        }
+      },
+      "expected_sha256": "44e9865404b9c71f58b4545f77ac7a79e35b10d2527d3363b4ae3404c25bfe55"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 42,
+        "op": "replay",
+        "payload": {}
+      },
+      "expected_sha256": "e1df58d2d5f48e83a9e316c64b5d5a700ce8e784f9008f12b35acc46c977d190"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 43,
+        "op": "seek",
+        "payload": {
+          "index": 0
+        }
+      },
+      "expected_sha256": "6db027692adda37029ec6c473ac332057cd21b56d8fc2fa8b9cd1950b9a270fe"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 44,
+        "op": "live",
+        "payload": {}
+      },
+      "expected_sha256": "0c309369f15ad42a4f36e8d9fafcb4325b63c057e495f91e2d8bfeccf4d7fd7c"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 45,
+        "op": "new",
+        "payload": {
+          "mode": "spectate",
+          "stacks": [
+            7,
+            200
+          ],
+          "button": 1,
+          "demo": "all-in"
+        }
+      },
+      "expected_sha256": "852f37257f11bcad308ac44acaa091648fd1453bb3ea63b285976b4cc37bf787"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 46,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "80dbaf8673aaddbe893251365a2048cf489cc9462e63375deb3a0f411a5adc07"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 47,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "8203598f2bc2a95c746f0422d3abd5d8d9f887babb31bcd84b19cafc0e8a3a1d"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 48,
+        "op": "replay",
+        "payload": {}
+      },
+      "expected_sha256": "cb82d7c720f88f1e670019f21e71dfc2408bec685876f0cf98edf29b9dcf7f84"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 49,
+        "op": "seek",
+        "payload": {
+          "index": 0
+        }
+      },
+      "expected_sha256": "d9b604f8130e306b2e5bfa67a94a0f6adf7c7929ad884f0993009cfdebeef8f7"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 50,
+        "op": "seek",
+        "payload": {
+          "index": 1
+        }
+      },
+      "expected_sha256": "a963dd2ae459d8bb30d3eb38ec1ef5986eea04bbbe3b3ead7330ca60593c530b"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 51,
+        "op": "seek",
+        "payload": {
+          "index": 2
+        }
+      },
+      "expected_sha256": "35717d0640a1edc498bb33493758ad7b8693a4649a2423bc7525743ecf92ec86"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 52,
+        "op": "live",
+        "payload": {}
+      },
+      "expected_sha256": "056e1a145dfd51ec1d049f19e5dfbb5ac40fb661b11ae1ada8dd9f52d7b3f1b8"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 53,
+        "op": "new",
+        "payload": {
+          "mode": "spectate",
+          "stacks": [
+            200,
+            7
+          ],
+          "button": 0,
+          "demo": "all-in"
+        }
+      },
+      "expected_sha256": "f06c37c5b2795e2a787528ffcc1533d0278da021a7d1e47aebd3a59b75ec80f0"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 54,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "43eb36094d4b98575fb5621e07c48e285862c474ddfa4f3bfd8c07a91509d5cf"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 55,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "62ee6223b52888509990cb5e8a0a6ab160bfe01fb223b3b5de9583b23a53e1cc"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 56,
+        "op": "replay",
+        "payload": {}
+      },
+      "expected_sha256": "e1737c3cf1d9baf2b14f741b474fbd1e39e52ed657e91d8530a96d0ad6f552eb"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 57,
+        "op": "seek",
+        "payload": {
+          "index": 0
+        }
+      },
+      "expected_sha256": "a559a8361ccffe3070b6b7a68a466809199e5457b8896d74813bc6a549f8281e"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 58,
+        "op": "seek",
+        "payload": {
+          "index": 1
+        }
+      },
+      "expected_sha256": "4773210c966778f09c3b33ea8bc22b7d6bbde90c083c2f5b4c2fff6ba00eecc7"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 59,
+        "op": "seek",
+        "payload": {
+          "index": 2
+        }
+      },
+      "expected_sha256": "7e158d685f7097c9f612432d13636eca696d9bada8c1bc6df89b97deefe4b316"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 60,
+        "op": "live",
+        "payload": {}
+      },
+      "expected_sha256": "e0652838e0d668eb073f1032534dee2fae57effd92c0d54ea6ee6203507acc3f"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 61,
+        "op": "new",
+        "payload": {
+          "mode": "play"
+        }
+      },
+      "expected_sha256": "a23a92e181620e32a0e97fc644a0148653b819abf09c4d9ee12d7b10a8f8e775"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 62,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand6"
+            },
+            "revision": 7,
+            "path": "74b675ea5206126b4dc70caa7042e0ff1b998729fb3029e6f64950005a3c37cd"
+          },
+          "kind": "fold",
+          "amount": null
+        }
+      },
+      "expected_sha256": "c11a1aa09d8761fecb3c6d2ca768092ca4ada5726c21805a889023b6b1ed45c3"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 63,
+        "op": "replay",
+        "payload": {}
+      },
+      "expected_sha256": "ffaf9a5ff2f08f7a16db9d4b96dc8b8755c200ac920085b059701a71d5f1ab87"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 64,
+        "op": "seek",
+        "payload": {
+          "index": 0
+        }
+      },
+      "expected_sha256": "b0f729769de4c275f7580cdf6d77fe91d8e5d8a423e6a7299edeb159f4c2100e"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 65,
+        "op": "seek",
+        "payload": {
+          "index": 1
+        }
+      },
+      "expected_sha256": "431bac909b1b372d45875b9ad48f8c51d393dd3a5cc4bac6ed16e05b0edd24db"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 66,
+        "op": "live",
+        "payload": {}
+      },
+      "expected_sha256": "0c742cc80f6dafd174b3eca979da58101013f364ce0e7d34338f4a621e16024e"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 67,
+        "op": "new",
+        "payload": {
+          "mode": "play",
+          "button": 1
+        }
+      },
+      "expected_sha256": "6083cec27af02ffa5ead2166da150923de790b0ff2119801b734f800bc410531"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 68,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "36cbf30a01c4768ed657ed1778432fa3448f8131644f5eea3d27083c36c42445"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 69,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand7"
+            },
+            "revision": 8,
+            "path": "7784b33e73e505d7d2ec89c0b88b32bb3f089f18c87cabc077939b3ce95ed63d"
+          },
+          "kind": "check",
+          "amount": null
+        }
+      },
+      "expected_sha256": "235d9e8786b4ac85b5299af42df7b3133ad82ba5693985ac8ba082922e259a3d"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 70,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand7"
+            },
+            "revision": 12,
+            "path": "4ed1d19b4daa91a43264348b2fac52c2e678e7392014a6d2ae056a676f37b9b0"
+          },
+          "kind": "fold",
+          "amount": null
+        }
+      },
+      "expected_sha256": "c0604dfc58f62a87a8ca9262aa0d1a21d57f621fe4dad579593fa3df8b65ea5f"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 71,
+        "op": "replay",
+        "payload": {}
+      },
+      "expected_sha256": "8b51340e89d9922185db285e93265dc84d45a7f3b2c3fbc60bcecd76b6e21634"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 72,
+        "op": "seek",
+        "payload": {
+          "index": 0
+        }
+      },
+      "expected_sha256": "977ccdc1d0ae2ab1bfcb96d7ff84bba4784dcbf9fc3d08f898b4170585b605cc"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 73,
+        "op": "seek",
+        "payload": {
+          "index": 1
+        }
+      },
+      "expected_sha256": "bcea50aef9a4ce21944c783c618071d37230c90c7bbd8698dafe5710e1871fa7"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 74,
+        "op": "seek",
+        "payload": {
+          "index": 2
+        }
+      },
+      "expected_sha256": "7091908f68ac6f5dda7f0cb411d14099bc4339c91cfc8b2d722e53e258732215"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 75,
+        "op": "seek",
+        "payload": {
+          "index": 3
+        }
+      },
+      "expected_sha256": "f308ab805361acedf5a81f4f61f07777ff636c62153a657376a678cb723b4cab"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 76,
+        "op": "live",
+        "payload": {}
+      },
+      "expected_sha256": "b8493c343289fc6184b3bfe000301caff835ddc51950cffe8896ffc02a87c7bd"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 77,
+        "op": "new",
+        "payload": {
+          "mode": "play"
+        }
+      },
+      "expected_sha256": "45d2de503216889d0118a8eca93fca4ce1ae4a1be9ca58dffa7fa2c2d4fccb1e"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 78,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand8"
+            },
+            "revision": 7,
+            "path": "b40291fd3c677e312a75d88bbf99352a4d3d89f3d8d630bcce56978165396329"
+          },
+          "kind": "call",
+          "amount": 1
+        }
+      },
+      "expected_sha256": "c410cfee0d6c84eb52a610b937ea869b6d589cee3d73e519a604a7bd24827a7c"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 79,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "0512ee5d6cc5069e6d0c187a4b0e6619c061a8bd14fd1d8f10fd80e8f150698b"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 80,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "04104131e0385a9a053cecefbbb2d0864289838b800b0f399de548f44b4b3422"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 81,
+        "op": "action",
+        "payload": {
+          "binding": {
+            "hand": {
+              "namespace": "equivalence",
+              "value": "hand8"
+            },
+            "revision": 13,
+            "path": "5d2be0f3aee723e8c918f3a77fc4a7cfc5c864584c2a96658a0590f1e21f77ff"
+          },
+          "kind": "bet",
+          "amount": 198
+        }
+      },
+      "expected_sha256": "79bd561b1395a02a8991782d241175851d01f5a42aca7b97c860c4b94afc9368"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 82,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "420c8e3b90deccbb8c1550acd179cac8ed5cf63984a4dd8cd87248163c5bf121"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 83,
+        "op": "replay",
+        "payload": {}
+      },
+      "expected_sha256": "6ad1ef6fa9828ec49cb191d1fb4cb0a25798fe6a7245249c47990ad624d2126e"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 84,
+        "op": "seek",
+        "payload": {
+          "index": 0
+        }
+      },
+      "expected_sha256": "f67e290a8ceb507962e27caa3605b4e5a984629dce8b61a29db8cf7f5c003d0d"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 85,
+        "op": "seek",
+        "payload": {
+          "index": 1
+        }
+      },
+      "expected_sha256": "ab1b358a93b329d89f98a8df8fafaa9671fb4241fb641915cb0678f5626fad9a"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 86,
+        "op": "seek",
+        "payload": {
+          "index": 2
+        }
+      },
+      "expected_sha256": "8e6301a69fb1fec788ccc38333361e2e8dcb07f08e197cb9cd7d414147deec4c"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 87,
+        "op": "seek",
+        "payload": {
+          "index": 3
+        }
+      },
+      "expected_sha256": "93ec5b3bc14b4c39c8e9009a5c7a541872dd363caefab9e79ad2f32113b0448b"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 88,
+        "op": "seek",
+        "payload": {
+          "index": 4
+        }
+      },
+      "expected_sha256": "6763038a46464b09f838300b3229bab423fc731c75b4ced892f672540ed4b178"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 89,
+        "op": "seek",
+        "payload": {
+          "index": 5
+        }
+      },
+      "expected_sha256": "9fc3f7928125bd1b169a4851761679700c73c77acfb8749694ac2dffbc8eebf5"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 90,
+        "op": "live",
+        "payload": {}
+      },
+      "expected_sha256": "f0d9c8f591f4b355992c37d55417c9d59649bde4361e14fd7a092cd81a36fe22"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 91,
+        "op": "new",
+        "payload": {
+          "mode": "spectate",
+          "button": 0,
+          "stacks": [
+            7,
+            200
+          ],
+          "demo": "all-in",
+          "research": true,
+          "deck": "2c3c4c5c6dAsKsQs7dJs8dTs2d2h2s3d3h3s4d4h4s5d5h5s6c6h6s7c7h7s8c8h8s9c9d9h9sTcTdThJcJdJhQcQdQhKcKdKhAcAdAh"
+        }
+      },
+      "expected_sha256": "7e79e006e83756ab8fc6d05250c6c921125f77a0c5d27e6d17868df4704c32cc"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 92,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "96904daedc9d83d85d1133c19719544239909c45248a574f61034811cc21f835"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 93,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "164ef7aa1a0ce7f9947553aa9d216c66f56f92d9e93919e16b211a69b8bbbf03"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 94,
+        "op": "replay",
+        "payload": {}
+      },
+      "expected_sha256": "41599bc4bfd66d14adbf15a0409973563a95997ab31772b836c54f835971cee6"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 95,
+        "op": "seek",
+        "payload": {
+          "index": 0
+        }
+      },
+      "expected_sha256": "6570020a14e4709e191ed4b5f7e927a8e8b8aa3946f61640d043b8a1bc287f61"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 96,
+        "op": "seek",
+        "payload": {
+          "index": 1
+        }
+      },
+      "expected_sha256": "d881ac0423c8ad42b0fc96175b5dbed7d0c524836092833f9542749fc052cf08"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 97,
+        "op": "seek",
+        "payload": {
+          "index": 2
+        }
+      },
+      "expected_sha256": "226f118d28019dccd6033f7be0cdb59a2e477aae8fbd52066b82f07781ef65b9"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 98,
+        "op": "live",
+        "payload": {}
+      },
+      "expected_sha256": "1a2cd6a6570811f14ae6c4e8125fed930561cedfb4384da0bd5a155177b08126"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 99,
+        "op": "new",
+        "payload": {
+          "mode": "spectate",
+          "button": 1,
+          "stacks": [
+            7,
+            200
+          ],
+          "demo": "all-in",
+          "research": true,
+          "deck": "2c3c4c5c6dAsKsQs7dJs8dTs2d2h2s3d3h3s4d4h4s5d5h5s6c6h6s7c7h7s8c8h8s9c9d9h9sTcTdThJcJdJhQcQdQhKcKdKhAcAdAh"
+        }
+      },
+      "expected_sha256": "33d56ab9fb61c88a66a24eca6f225d9492fee20011078b1fd1b057b66b28c0b8"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 100,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "0544da16c50f9956f15a8f307d226ba3cc56a1d9bbd8618ea49252868de40178"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 101,
+        "op": "step",
+        "payload": {}
+      },
+      "expected_sha256": "82e62c8c884630ef8429cff996059eea1db6ea842a298775f1c634e11100f570"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 102,
+        "op": "replay",
+        "payload": {}
+      },
+      "expected_sha256": "6976c63404dd0b92b78533432281f35de24a440fde68c12a3f5326d5f991db18"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 103,
+        "op": "seek",
+        "payload": {
+          "index": 0
+        }
+      },
+      "expected_sha256": "f3c5647fb7c952f2373a2b2867321cc32f27ef9f9a21ab9041b65556a6c19a1a"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 104,
+        "op": "seek",
+        "payload": {
+          "index": 1
+        }
+      },
+      "expected_sha256": "3df4e9ef6f76ad6db9c819f5127dce22541eb48130f5b2ef4405a501c1ea9ab2"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 105,
+        "op": "seek",
+        "payload": {
+          "index": 2
+        }
+      },
+      "expected_sha256": "867c36d7b8656a094a8686fa58504a59e10adbb1aff59012022cc953b01c3adf"
+    },
+    {
+      "request": {
+        "v": 1,
+        "session": "equivalence",
+        "id": 106,
+        "op": "live",
+        "payload": {}
+      },
+      "expected_sha256": "63487ba55396ca0d8b854aee51929deda6ded00ef0ee56781a76219e74e8dea0"
+    }
+  ],
+  "scope": "Full selected protocol response digests; native and browser execute same authoritative engine; independent core correctness references remain in retained Python tests."
+}
