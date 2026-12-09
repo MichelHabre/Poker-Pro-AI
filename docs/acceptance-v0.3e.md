@@ -59,3 +59,7 @@ preserve full legitimate observation/action recall, not merely current pot/stack
 Readiness matrix distinguishes small formally specified games, bounded heads-up NLHE
 and large-scale solving/training. No CFR/training is implemented to demonstrate it.
 PR publication and final-head CI are authorized; merging/tagging/releasing are not.
+
+Baseline completed within180 s. Profile selection is recorded in ADR0008. Preserve
+existing per-street/physical validation in the initial candidate; do not silently
+weaken it to meet a target. Reevaluate only if necessary and justified by new evidence.
