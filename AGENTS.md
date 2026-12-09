@@ -1,24 +1,32 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- V0.3E development is authorized on feature/v0.3e-simulator-readiness from
-  released alpha.4 82d27f2. Preserve nine historical annotated tags/releases,
-  reports, mathematical references, raw artifacts and durable replay fixtures.
-  Profile/reproduce baselines before optimization; specify ADR/acceptance criteria
-  first. Keep HandEngine fully audited as reference/untrusted boundary. Trusted
-  internal execution must reuse rules, preserve semantic equivalence and never
-  privilege caller-constructed/replaced states merely for being immutable.
-  No public skip_validation, global trust registry, hidden counter or unbounded cache.
-  Retain exact nlhe-cash-v1, binding/event/replay semantics, deterministic evaluation,
-  independent/exhaustive validation, strict typing and both installed-wheel modes.
-  Experiments follow docs/acceptance-v0.3e.md budgets. Version stays0.3.0a4.
-  Preserve HandEngine audit as reference; TrustedHandEngine handles carry owner
-  provenance only through supported issuance/actual replay. Exact decision keys
-  exclude operational IDs and hidden data. No training-readiness generalization
-  from simulation throughput. Proposed V0.3F follows consolidation and separate approval.
-  Commit incrementally, push and publish a validated PR. No merge/version bump/tag/
-  release until final approval. No training/strategy, multiway betting, new variant,
-  interface/API, deployment, paid service, consolidated V0.3.0, V0.3F or V0.4.
+- V0.3E is technically approved and completed for v0.3.0-alpha.5 (Python0.3.0a5).
+  Approved PR #17 head05fbb15 merged as a4034fd with six commits preserved.
+  Final publication requires a separately validated release-preparation PR, merge
+  commit, final-main CI, annotated tag and Python3.11–3.13 tag CI before prerelease.
+  Preserve nine previous tags/releases, all production, fixtures, reports, references
+  and raw benchmark artifacts. No further optimization or new dependency in publication.
+  HandEngine remains the fully audited reference/untrusted boundary; TrustedHandEngine
+  handles inherit engine-owned provenance through supported issuance/actual replay.
+  Never trust arbitrary FullHand values merely for immutability. Keep all existing
+  betting/physical/chip/settlement checks and shared authoritative lifecycle/rules.
+  No unrestricted public skip-validation, global trust registry or unbounded cache.
+  Preserve nlhe-cash-v1, heads-up execution, general2–9-player settlement math,
+  bindings/event numbering/replay schema/canonical best-five semantics and optional
+  PokerKit evaluation/research role. No production PokerKit simulator adoption.
+  Supported ownership is not a hostile-Python sandbox; replay consistency is not
+  authentication. Actual final-only replay and existing all-state replay have distinct
+  output-retention contracts and require full compatible evaluation/evidence checks.
+  DecisionInformation1 is approved for exact research preparation with conditional
+  recall assumptions, operational identity independence and hidden-data exclusion;
+  no machine-checked full-game proof, abstraction or game-theoretic framework claim.
+  Readiness stays LIMITED for small-game preparation and bounded heads-up research;
+  large-scale solving/training NOT EVALUATED / NOT READY. Simulation throughput is
+  not training throughput or established strategic decision latency.
+  Consolidated V0.3.0 checklist is planning only. V0.3F follows consolidation and
+  separate approval; V0.4 also needs approval. No consolidation/playground/strategy/
+  training/multiway betting/interface/API/deployment implementation or paid services.
 - Follow ADR0007: no hidden-derived public identifiers, no raw exceptions in policy
   results, no trusted imported postflop origins in normal execution. Replay recomputes
   evidence and requires explicit private deck; seed alone is insufficient.
@@ -39,7 +47,7 @@
   multiway rule fixtures do not imply executable multiway games. Keep schema-1
   snapshots compatible through explicit schema-2 betting composition.
 - V0.3C general 2–9-player settlement mathematics does not authorize multiway
-  betting. V0.3D heads-up progression/replay is authorized; V0.3E optimization/readiness work is now authorized.
+  betting. V0.3D heads-up progression/replay is authorized; V0.3E is completed; no further optimization is authorized in publication.
   No strategy, CFR, training, neural networks,
   websites or APIs now. Follow ADR 0006 net-escrow accounting; never credit old
   refunds twice or force final balances into pre-settlement snapshots.

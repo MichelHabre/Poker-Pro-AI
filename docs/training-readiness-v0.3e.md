@@ -1,6 +1,7 @@
 # V0.3E readiness assessment — bounded evidence, not training authorization
 
-Status: implementation candidate pending owner review, not merged or released.
+Status: owner-approved V0.3E bounded assessment for v0.3.0-alpha.5 (Python0.3.0a5).
+The matrix/measurements retain their finite scope; publication does not expand readiness.
 Rules nlhe-cash-v1; exactly two executable seats; general2–9-player settlement math
 remains separate. No CFR, self-play training, policy, learned model or UI was built.
 PASS below means the declared finite acceptance evidence passes; it is not a formal
@@ -55,7 +56,9 @@ justify that additional correctness/compatibility surface. Existing physical and
 per-street checks remain history-dependent; persistent prefixes or a separately
 proved incremental rule path remain future candidates, not this implementation.
 
-Owner review is required before merge, Python0.3.0a5, annotated alpha.5 or prerelease.
+Final owner approval authorizes history-preserving merge and separately validated
+Python0.3.0a5 / annotated alpha.5 publication. The official prerelease record retains
+final commit, release-preparation PR and main/tag CI evidence.
 Consolidated V0.3.0 must then be separately approved and regression/integration/
 documentation/version consistency validated. Proposed V0.3F visual playground comes
 only after consolidation and separate approval, ahead of V0.4 research; no interface,

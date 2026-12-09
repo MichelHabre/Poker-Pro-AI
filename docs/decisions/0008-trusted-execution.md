@@ -1,8 +1,9 @@
 # ADR 0008 — Profile-led trusted execution with an audited reference
 
-Status: implemented V0.3E candidate after reproduced baseline/profiles and local
-critical review, awaiting owner approval. The pre-optimization specification below
-is preserved. Scope V0.3E only; nlhe-cash-v1 unchanged.
+Status: approved by the project owner for V0.3E publication as v0.3.0-alpha.5
+(Python0.3.0a5). Approved PR #17 head05fbb15 merged as a4034fd, preserving six
+commits. The pre-optimization specification/evidence below is preserved.
+Scope is bounded heads-up research; nlhe-cash-v1 unchanged.
 
 HandEngine remains the fully audited correctness reference and untrusted-state
 boundary. A selected internal path must compose the same betting-rule, lifecycle
@@ -69,3 +70,28 @@ independent10,000-node/1,000-hand evidence and bounded resource/concurrency expe
 support this candidate, not universal semantic proof or training readiness. See
 [validation](../validation-v0.3e.md) and [readiness](../training-readiness-v0.3e.md).
 No merge/tag/version bump/release without final approval.
+
+
+## Final technical approval record
+
+HandEngine remains the fully audited reference and untrusted-FullHand boundary.
+TrustedHandEngine uses engine-owned immutable handles; arbitrary snapshots cannot
+acquire privileges through supported construction/replacement/import. No unrestricted
+public skip-validation option, global trust registry or unbounded cache. Both paths
+reuse authoritative betting/lifecycle logic. All betting, physical-card, chip and
+settlement checks remain enabled; atomic rejection and immutable siblings are retained.
+
+Replay imports invoke actual compatible evaluation and compare complete evidence.
+Final-only replay retains less output than the existing all-state contract; those
+allocation workloads are distinct. Replay schema/canonical serialization, request
+bindings, event numbering and deterministic best-five semantics remain compatible.
+PokerKit remains optional evaluation/research infrastructure, with no production
+simulator adoption. Rules stay nlhe-cash-v1, executable heads-up only; general2–9-
+player settlement mathematics remains independently available. Engine ownership is
+supported-interface trust, not a hostile-Python sandbox or authentication system.
+
+DecisionInformation1 is approved within its exact observation-based research scope,
+including conditional recall assumptions; no machine-checked full-game proof,
+strategy abstraction, CFR, trained intelligence or unrestricted readiness is implied.
+See [release notes](../release-notes-v0.3e.md) for publication/validation evidence.
+No further optimization, consolidation, V0.3F or V0.4 implementation is authorized.

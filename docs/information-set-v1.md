@@ -1,6 +1,7 @@
 # Exact heads-up decision information — version 1
 
-V0.3E specification, preparation for future algorithms only. No policy/CFR/training.
+Approved DecisionInformation version1 specification for V0.3E / v0.3.0-alpha.5.
+Research preparation only; no policy/CFR/training or completed game-theoretic framework.
 The constructor accepts an already selected HandObservation, never a privileged
 FullHand or replay. An observation is a value contract, not authenticated provenance;
 use an engine-produced selected observation at an actual acting-player boundary.
@@ -40,3 +41,14 @@ IDs/source/seeds/fork labels yield equal keys. Hidden-card/deck changes preservi
 own/public cards yield equal keys. Tests must distinguish different observed cards,
 board/action/order/position/blind/stack context and preserve remembered histories.
 Exact key equality is separate from future abstraction and from request authentication.
+
+
+## Approval and limits
+
+Owner final technical approval preserves own-card/public-board information, initial
+position/blind/stack context, current public finances, exact legal descriptors and
+complete remembered public betting sequence. Operational identities and hidden data
+remain excluded. The conditional perfect-recall argument above depends on the stated
+single-board/current-rules/observation assumptions; it is not a machine-checked full-
+game proof. No strategy abstraction, CFR or training is approved. Historical validation
+and durable replay fixtures remain preserved. See [release notes](release-notes-v0.3e.md).

@@ -4,10 +4,15 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — V0.3E Simulator Optimization & Training Readiness Assessment
+## v0.3.0-alpha.5 — V0.3E (approved prerelease, 2026-12-09)
 
-Authorized feature development from alpha.4; Python remains0.3.0a4. Intended after
-final approval: alpha.5 /0.3.0a5. No merge/tag/release or next milestone yet.
+Final technical/publication approval covers PR #17 head05fbb15, merged as
+a4034fdff348044b6ef4a801bf942fa6316d958e with all six incremental commits intact.
+A separate validated release-preparation PR aligns Python **0.3.0a5**, installed
+assertions, both wheel smoke modes and approved documentation.
+[Release notes](docs/release-notes-v0.3e.md) and the
+[official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.5)
+retain final commit, PRs and main/tag CI. Consolidation/V0.3F/V0.4 remain separately gated.
 
 - Pre-optimization acceptance/resource budgets and ADR0008; reproduced baseline and
   workload-specific profiles preserve historical evidence unchanged.

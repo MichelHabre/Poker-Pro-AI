@@ -302,7 +302,7 @@ also grow. [Measurements](validation-v0.3d.md) and future V0.3E gates preserve t
 limitation. No broad performance redesign, strategy/training or multiway execution.
 
 
-## V0.3E candidate — inherited provenance without changing rules
+## V0.3E completed — inherited provenance without changing rules
 
 [ADR0008](decisions/0008-trusted-execution.md) selects an engine-owned capability
 boundary after reproduced baseline/profiling. TrustedHandEngine issues immutable
@@ -323,4 +323,5 @@ See [contract](information-set-v1.md), [validation](validation-v0.3e.md) and
 [readiness matrix](training-readiness-v0.3e.md). Trusted transitions still replay the
 current street and scan/copy histories/hash bytes: O(n) per transition/quadratic paths
 remain. No evaluator optimization, multiway betting, CFR/training or interface.
-Candidate branch only; alpha.5 metadata/tag/release require final approval.
+Final technical approval establishes ADR0008 and DecisionInformation1 within their
+bounded scope; alpha.5 uses Python0.3.0a5. No consolidation/V0.3F/V0.4 implementation.

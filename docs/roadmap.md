@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E development is authorized; merge/publication requires final approval. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidation and later milestones require separate approval. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | V0.3B (completed, alpha.2 prerelease) | Betting mechanics | Reviewed provider choice; legal actions, per-player reopening, short blinds, chip-conserving atomic betting transitions |
 | V0.3C (completed, alpha.3 prerelease) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
 | V0.3D (completed, alpha.4 prerelease) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
-| V0.3E (development, awaiting review) | Simulator optimization, independent validation and readiness assessment | Profile-led engine-owned trusted path, exact recall contract, bounded equivalence/resource/concurrency evidence and workload-specific targets; no training authorization |
+| V0.3E (completed, alpha.5 prerelease) | Simulator optimization, independent validation and readiness assessment | Profile-led engine-owned trusted path, exact recall contract, bounded equivalence/resource/concurrency evidence and workload-specific targets; no training authorization |
 | V0.3.0 (approval required) | Consolidated simulator release | Full regression, compatibility, evidence preservation and separately approved publication |
 | V0.3F (proposed; separate approval after consolidation) | Visual simulator playground | Separate interface consumes engine authority; no implementation/hosting choice authorized |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
@@ -244,7 +244,7 @@ and unresolved blockers before any consolidated V0.3.0 release or readiness clai
   readiness. No V0.3E implementation, optimization or training during alpha.4 publication.
 
 
-## V0.3E authorized development outcome
+## V0.3E completed — alpha.5 prerelease
 
 The earlier V0.3E planning checklist is now investigated within owner-authorized scope.
 [ADR0008](decisions/0008-trusted-execution.md) and [acceptance budgets](acceptance-v0.3e.md)
@@ -260,13 +260,17 @@ and bounded concurrent workers are documented in [validation](validation-v0.3e.m
 LIMITED, large-scale solving/training NOT EVALUATED. Histories and resource limits
 remain substantive blockers; simulation throughput is not training throughput.
 
-Package stays0.3.0a4; intended alpha.5 requires final approval, separate release
-preparation and full workflow. Do not begin consolidatedV0.3.0 publication yet.
+Final technical/publication approval covers PR #17 head05fbb15 merged as a4034fd
+with all six commits preserved. Alpha.5 uses Python0.3.0a5 through a separately
+validated release-preparation PR. [Release notes](release-notes-v0.3e.md) retain
+post-commit publication evidence. [Consolidation checklist](release-v0.3.0-checklist.md)
+is planning only; do not begin consolidatedV0.3.0 implementation/publication yet.
 
 ## Proposed V0.3F — Visual Simulator Playground
 
-Sequence: complete/approve V0.3E, separately publish consolidatedv0.3.0, separately
-approve/implement V0.3F, then begin V0.4 small-game game-theoretic research. Existing
+Planning sequence: publish v0.3.0-alpha.5; separately approve/publish consolidated
+v0.3.0; separately
+approve/implement V0.3F; begin V0.4 small-game research only under applicable approval. Existing
 V0.4 CFR, V0.5 bounded NLHE research and V0.6 official offline API/client scopes remain.
 
 Proposed graphical heads-up table, manual simulated actions, visible cards/stacks/
