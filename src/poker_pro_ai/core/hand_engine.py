@@ -274,17 +274,7 @@ class HandEngine:
             failure = self.audit(state)
             if failure is not None:
                 return ObservationOutcome(error=failure)
-            snapshot = state.betting.snapshot
-            if state.settlement is not None:
-                ids = {h.player for h in state.settlement.exposed}
-                snapshot = replace(snapshot,table=replace(snapshot.table,players=tuple(
-                    replace(p,revealed=p.player in ids) for p in snapshot.table.players)))
-            view = observe(snapshot,player)
-            public = tuple(PublicHandEvent(e.revision,e.data)
-                           for e in state.events if isinstance(e.data,PUBLIC_KINDS))
-            legal = legal_actions(state.betting) if state.settlement is None and snapshot.table.actor == player else ()
-            ledger = state.settlement.observation() if state.settlement is not None else None
-            return ObservationOutcome(HandObservation(binding(state),state.stage,view,public,state.refunds,legal,ledger))
+            return _observe_produced(state,player)
         except Exception:
             return ObservationOutcome(error=HandError.INVALID_INPUT)
 
@@ -302,3 +292,21 @@ class HandEngine:
                                                 view.events,view.refunds,view.settlement))
         except Exception:
             return PublicOutcome(error=HandError.INVALID_INPUT)
+
+
+def _observe_produced(state: FullHand, player: PlayerId) -> ObservationOutcome:
+    """Shared selected projection; caller must establish full-hand provenance first."""
+    try:
+        snapshot = state.betting.snapshot
+        if state.settlement is not None:
+            ids = {h.player for h in state.settlement.exposed}
+            snapshot = replace(snapshot,table=replace(snapshot.table,players=tuple(
+                replace(p,revealed=p.player in ids) for p in snapshot.table.players)))
+        view = observe(snapshot,player)
+        public = tuple(PublicHandEvent(e.revision,e.data)
+                       for e in state.events if isinstance(e.data,PUBLIC_KINDS))
+        legal = legal_actions(state.betting) if state.settlement is None and snapshot.table.actor == player else ()
+        ledger = state.settlement.observation() if state.settlement is not None else None
+        return ObservationOutcome(HandObservation(binding(state),state.stage,view,public,state.refunds,legal,ledger))
+    except Exception:
+        return ObservationOutcome(error=HandError.INVALID_INPUT)

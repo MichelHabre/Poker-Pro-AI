@@ -262,19 +262,24 @@ def _not_number(text: str) -> object:
     raise ValueError('Non-integer JSON numbers prohibited')
 
 
+def _parse_replay(text: str) -> ReplayRecord:
+    """Shared bounded decoder; callers map internal failures to fixed public errors."""
+    if type(text) is not str or len(text) > MAX_JSON_BYTES or len(text.encode('utf-8')) > MAX_JSON_BYTES:
+        raise _Resource('Input byte budget')
+    root = json.loads(text,object_pairs_hook=_pairs,parse_int=_integer,parse_float=_not_number,parse_constant=_not_number)
+    if not isinstance(root,dict) or set(root) != {'schema','rules','record'}:
+        raise ValueError('Malformed replay envelope')
+    if type(root['schema']) is not int or root['schema'] != 1 or root['rules'] != RULES_VERSION:
+        raise _Unsupported('Unsupported replay envelope')
+    decoded = _decode(root['record'],[0])
+    if not isinstance(decoded,ReplayRecord):
+        raise ValueError('Malformed replay envelope')
+    return decoded
+
+
 def load_private_replay(engine: HandEngine, text: str, *, require_complete: bool = True) -> ReplayOutcome:
     try:
-        if type(text) is not str or len(text) > MAX_JSON_BYTES or len(text.encode('utf-8')) > MAX_JSON_BYTES:
-            return ReplayOutcome(error=HandError.BUDGET)
-        root = json.loads(text,object_pairs_hook=_pairs,parse_int=_integer,parse_float=_not_number,parse_constant=_not_number)
-        if not isinstance(root,dict) or set(root) != {'schema','rules','record'}:
-            return ReplayOutcome(error=HandError.MALFORMED_REPLAY)
-        if type(root['schema']) is not int or root['schema'] != 1 or root['rules'] != RULES_VERSION:
-            return ReplayOutcome(error=HandError.UNSUPPORTED_REPLAY)
-        decoded = _decode(root['record'],[0])
-        if not isinstance(decoded,ReplayRecord):
-            return ReplayOutcome(error=HandError.MALFORMED_REPLAY)
-        return replay(engine,decoded,require_complete=require_complete)
+        return replay(engine,_parse_replay(text),require_complete=require_complete)
     except (_Resource,RecursionError):
         return ReplayOutcome(error=HandError.BUDGET)
     except _Unsupported:
