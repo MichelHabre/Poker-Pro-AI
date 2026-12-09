@@ -200,3 +200,61 @@ def test_information_rejects_nonactor_and_terminal():
     with pytest.raises(ValueError):decision_information(b.observe(x,p))
     x=b.take(x,ActionKind.FOLD)
     with pytest.raises(ValueError):decision_information(b.observe(x,p))
+
+
+def test_modified_snapshot_never_inherits_parent_capability():
+    _,b,_,y=pair()
+    state=snapshot(y)
+    changed=replace(state,hand=HandId('constructed','different'))
+    assert b.reference.audit(changed) is HandError.INVALID_STATE
+    r=HandRequest(binding(changed),changed.betting.snapshot.table.actor,Action(ActionKind.CALL,1))
+    assert b.trusted.act(changed,r).error is HandError.INVALID_STATE
+    assert b.trusted.observe(changed,r.player).error is HandError.INVALID_STATE
+    assert b.trusted.public(changed).error is HandError.INVALID_STATE
+    assert snapshot(y)==state
+
+
+def test_hidden_card_replacement_preserves_exact_selected_views():
+    b=Execution('trusted');x=b.start()
+    deck=list(snapshot(x).initial_deck);deck[0],deck[10]=deck[10],deck[0]
+    y=b.start(cards=tuple(deck))
+    actor=snapshot(x).betting.snapshot.table.actor
+    assert snapshot(x)!=snapshot(y)
+    assert b.public(x)==b.public(y)
+    assert b.observe(x,actor)==b.observe(y,actor)
+
+
+@pytest.mark.parametrize('field',['schema','rules','type','enum','duplicate','float','integer','depth','nodes'])
+def test_import_error_classification_unchanged(field):
+    a,b,x,_=pair()
+    text=dump_private_replay(a.reference,snapshot(x)).text
+    d=json.loads(text)
+    if field=='schema':d['schema']=True
+    elif field=='rules':d['rules']='unsupported'
+    elif field=='type':d['record']['type']='NotAllowed'
+    elif field=='enum':d['record']['fields']['complete']={'enum':'Unknown','value':'x'}
+    elif field=='duplicate':text='{"schema":1,"schema":1,"rules":"nlhe-cash-v1","record":null}'
+    elif field=='float':text='{"schema":1,"rules":"nlhe-cash-v1","record":1.5}'
+    elif field=='integer':text='{"schema":1,"rules":"nlhe-cash-v1","record":123456789012345678901}'
+    elif field=='depth':text='{"schema":1,"rules":"nlhe-cash-v1","record":'+'['*60+'0'+']'*60+'}'
+    else:text='{"schema":1,"rules":"nlhe-cash-v1","record":['+','.join(['0']*100001)+']}'
+    if field in ('schema','rules','type','enum'):text=json.dumps(d)
+    assert b.trusted.load_replay(text,require_complete=False).error is load_private_replay(a.reference,text,require_complete=False).error
+
+
+def test_bounded_independent_harness_ci_subset():
+    from scripts.validate_readiness import bounded,randomized
+    tree=bounded(60);sample=randomized(4)
+    assert tree['processed_nodes']==60 and tree['node_cap_reached']
+    assert sample['completed_hands']==4
+
+
+def test_worker_failure_isolation_and_deterministic_evidence(monkeypatch):
+    from scripts import resource_readiness
+    # Real peak RSS is a conservative local guard; ps is sandbox-restricted here.
+    # Dedicated resource experiments measure actual current RSS without this substitution.
+    monkeypatch.setattr(resource_readiness,'rss',resource_readiness.peak_rss)
+    from scripts.resource_readiness import worker
+    a=worker((tuple(range(8)),True));b=worker((tuple(reversed(range(8))),True))
+    assert sorted(a['results'])==sorted(b['results'])
+    assert sum(r[2] is not None for r in a['results'])==1
