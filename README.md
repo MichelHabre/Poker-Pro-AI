@@ -10,6 +10,38 @@
 
 ---
 
+## V0.3F visual playground — review candidate
+
+Play simulated heads-up hands, watch bounded scripted demonstrations, inspect
+selected engine outputs and replay actual audited hands in the browser. The same
+Python **0.3.0** engine runs in a dedicated Pyodide worker with PokerKit0.7.8;
+TypeScript only presents authoritative values. No strategic AI is implemented.
+
+**Local preview:** http://127.0.0.1:4173/Poker-Pro-AI/ after following the
+[local build instructions](docs/playground-local-and-deployment.md).
+There is no verified public live demo yet. Proposed future release **v0.3.1**;
+merge/version/tag/release/public hosting await final approval. V0.4 has not begun.
+
+![Actual desktop playground](docs/screenshots/v0.3f-desktop.png)
+
+[Mobile screenshot](docs/screenshots/v0.3f-mobile.png) ·
+[Validation](docs/validation-v0.3f.md) ·
+[Browser measurements](docs/browser-performance-v0.3f.md) ·
+[Information boundaries](docs/playground-information-boundaries.md) ·
+[Protocol1](docs/playground-protocol-v1.md)
+
+Local validation: **907 normal tests** (all838 original tests retained), exhaustive
+2,598,960 hands/7,462 values, strict typing32 production modules/22 scripts,
+**18 actual browser tests** across Chromium/Firefox/WebKit, each comparing106
+native response/action/replay boundaries. Browser Python3.12.7; native compatibility
+3.11–3.13 is independently checked by CI. Desktop/tablet/mobile viewports are tested;
+physical iOS/Android devices are not certified. See report for final-head CI.
+
+Measured local loopback startup spans1.32–7.24s, bounded checkdown hand30–202ms,
+100-sample mathematical workload67–487ms, committed WASM heap34.625MiB. Workload,
+cache, transfer/memory caveats and raw data are in the browser report. These are
+neither strategic decision latency nor production internet/mobile guarantees.
+
 ## Overview
 
 Poker Pro AI (PP) is an independent artificial intelligence research and engineering project focused on developing a professional-level No-Limit Texas Hold'em decision engine.
@@ -25,7 +57,7 @@ AI. [Official release](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/
 records final release-preparation PR/commit and verified main/tag CI.
 No trained strategy, professional strategic performance or GTO convergence is established.
 
-**V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. Those mathematical prereleases contain no executable betting. V0.3B below adds per-street betting; the released mathematical milestones contain no full simulator. V0.3D below adds bounded complete heads-up execution; no strategy, trained model, API service or user interface is implemented.**
+**V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. Those mathematical prereleases contain no executable betting. V0.3B below adds per-street betting; the released mathematical milestones contain no full simulator. V0.3D below adds bounded complete heads-up execution; no strategy, trained model or API service is implemented. The V0.3F candidate above adds an isolated browser interface.**
 
 > The objective is to evaluate decisions with incomplete information, rather than predict the winning cards. Optimality must be established for a specified game and method; it is not assumed.
 

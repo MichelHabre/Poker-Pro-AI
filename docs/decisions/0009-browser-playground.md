@@ -1,6 +1,6 @@
 # ADR 0009 — Browser-local engine playground
 
-Status: investigation before implementation, V0.3F authorized 2026-12-09.
+Status: selected after real-browser feasibility; V0.3F review candidate, 2026-12-09.
 Base v0.3.0/e76610d; engine package stays0.3.0. No merge/release/public deployment.
 
 Trial pinned Pyodide0.27.7 (Python3.12) in a dedicated worker, the locally built PP

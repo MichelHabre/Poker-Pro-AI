@@ -4,6 +4,23 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.3F Visual Simulator Playground
+
+Feature review candidate; engine remains0.3.0. Proposed releasev0.3.1 only after
+final approval. No merge/tag/release/public deployment or V0.4.
+
+- Real Python engine/PokerKit in pinned Pyodide worker; optional selected boundary
+  and four observation-only scripted demos outside unchanged core.
+- Responsive original CSS table/cards, Play/Spectate/explicit research Inspect,
+  authoritative action controls/settlement, bounded math and actual audited replay.
+- 69 new Python cases;907 normal total, retained exhaustive mathematics,18 actual
+  browser cases and106 native-WASM response comparisons per engine.
+- Raw browser resource/workload evidence, screenshots, ADR0009/protocol1/notices,
+  source packaging and manual exact-approved-revision deployment preparation.
+- Corrected prescribed-script repeated raising, missing JSON import test setup,
+  fixture boot-envelope assertion and controls remaining active while pending.
+- [Validation/limitations](docs/validation-v0.3f.md), [browser measurements](docs/browser-performance-v0.3f.md).
+
 ## v0.3.0 — Poker Simulation Engine (approved regular release, 2026-12-09)
 
 Final owner technical/publication approval covers PR #19 head46107b8, merged as

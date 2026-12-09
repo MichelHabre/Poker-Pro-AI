@@ -351,3 +351,22 @@ PR #19 merge365782c and separate version0.3.0 preparation using the preserved
 [inventory](version-alignment-v0.3.0.md). Official release records exact final-main/
 tag CI. V0.3F is next under separate approval, consuming engine authority without
 duplicated rules; no UI/API/hosting or V0.4 implementation in publication.
+
+## V0.3F candidate browser application
+
+See [ADR0009](decisions/0009-browser-playground.md) and
+[protocol1](playground-protocol-v1.md). TypeScript HTML/CSS -> one correlated worker
+-> optional api/playground.py -> unchanged TrustedHandEngine/PokerKitEvaluator.
+Audited HandEngine reconstructs actual replay and selected observation references.
+Scripted demos live in adapters and see selected actor observations only. All
+legality, transitions, dealing, ranking, refunds and payouts remain Python-owned.
+No mandatory dependency, browser import or I/O enters core. Private states/handles
+never enter ordinary JSON. Explicit research inspection is separate; no hostile
+visitor isolation claim. See [information boundary](playground-information-boundaries.md).
+
+Build tools vendor pinned runtime/wheels/notices with SHA256, serve relative
+repository-subpath assets and require no external backend. Browser Python3.12.7
+is distinct from supported native3.11–3.13. Resource caps and cancellation are
+application controls. Static deployment workflow is manual exact-release-revision
+preparation only; no Pages settings/public deployment performed. Package remains
+0.3.0 until separately reviewed futurev0.3.1 alignment.
