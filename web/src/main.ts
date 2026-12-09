@@ -1,4 +1,4 @@
-import {EngineClient,Wire} from './client';
+import {EngineClient} from './client';
 type Legal={kind:string;minimum:number|null;maximum:number|null;amount_kind:string};
 type Player={id:string;name:string;stack:number;starting:number;street_contribution:number;committed:number;folded:boolean;all_in:boolean;cards:string[]};
 type View={engine_version:string;rules:string;execution:string;binding:any;mode:string;stage:string;street:string;actor:string|null;button:number;blinds:number[];players:Player[];board:string[];escrow:number;legal:Legal[];events:any[];actions:any[];refunds:any[];settlement:any;final:any;information:any;chip_conservation:boolean;zero_sum_profit:boolean|null;replay:{active:boolean;index:number;length:number};commands:number;terminal_reason:string|null};
@@ -8,7 +8,12 @@ const esc=(s:unknown)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const pretty=(v:unknown)=>JSON.stringify(v,null,2);
 const cap=(s:string)=>s[0]?.toUpperCase()+s.slice(1);
 const engine=new EngineClient();let current:View|null=null;let ready=false;let busy=false;let mode='play';let running=false;let playback=false;let timer:ReturnType<typeof setTimeout>|null=null;let handCount=1;let bootData:any=null;let lastWorkerMs:number|null=null;
-function stop(){running=false;playback=false;if(timer)clearTimeout(timer);timer=null;}
+let generation=0,contextRevision=0,assumptionsRevision=0,timerTicket=0,newHandTicket=0;
+const owns=(owner:number)=>owner===generation;
+function clearAnalysis(){++assumptionsRevision;$('analysis-result').textContent='No current calculation. Explicit terminal common-pot assumptions only.';}
+function clearDerived(){++contextRevision;clearAnalysis();$('research-data').textContent='';}
+function discard(){++generation;++newHandTicket;stop();engine.cancel();ready=false;busy=false;current=null;bootData=null;lastWorkerMs=null;clearDerived();message('');render();}
+function stop(){++timerTicket;running=false;playback=false;if(timer)clearTimeout(timer);timer=null;}
 function message(s:string){$('notice').hidden=!s;$('notice').textContent=s;}
 function error(code:string){const names:Record<string,string>={'budget':'This calculation or demonstration exceeds the validated browser budget. Choose a smaller scenario or start a new hand.','invalid-input':'Check the supplied fields. The engine rejected this request without changing the hand.','stale':'This request belongs to an older state. Use the current controls.','timeout':'The worker exceeded its time budget and was stopped. Reset the runtime to continue.','cancelled':'Operation cancelled; private worker session discarded.','engine-failed':'The engine could not complete that operation. Reset the runtime to continue.','runtime-failed':'Browser Python could not initialize. Check local assets, then reset to retry.'};return names[code]??'The engine rejected this operation ('+code+').';}
 function cards(items:string[],count:number,backs=false){return Array.from({length:count},(_,i)=>{const c=items[i];if(!c)return `<span class="card ${backs?'back':'empty'}" aria-label="${backs?'Unrevealed card':'Empty board slot'}">${backs?'♠':'·'}</span>`;const suits:Record<string,string>={s:'♠',h:'♥',d:'♦',c:'♣'};const suit=suits[c[1]];return `<span class="card ${'hd'.includes(c[1])?'red':''}" aria-label="${esc(c)}"><span class="rank">${c[0]==='T'?'10':esc(c[0])}</span><span class="suit">${suit}</span><span class="center-suit" aria-hidden="true">${suit}</span></span>`;}).join('');}
@@ -22,7 +27,18 @@ function render(){
  $('loading').hidden=ready;$('runtime-light').classList.toggle('ready',ready);
  $('runtime-status').textContent=!ready?'Preparing browser Python…':busy?'Engine executing…':'Python runtime ready';
  for(const id of ['new-hand','step','replay-open','replay-prefix','begin','previous','next','end','replay-play','live','calculate','reveal'])($(id) as HTMLButtonElement).disabled=busy||!ready;
- if(!current){$('board').innerHTML=cards([],5);return;}
+ if(!current){
+  $('board').innerHTML=cards([],5);
+  for(const id of ['seat-hero','seat-other']){$(id).innerHTML='<div class="seat-info"><span class="name">Player unavailable</span><span class="balance">—</span></div>';$(id).classList.remove('active','folded');}
+  for(const id of ['actions','street-chips','result','research-data'])$(id).textContent='';
+  $('actions').hidden=true;$('result').hidden=true;
+  for(const id of ['pot','street-label','turn-status','facts','history','events','selected','ledger','replay-status'])$(id).textContent='Unavailable — no active hand';
+  $('analysis-result').textContent='No current calculation. Runtime unavailable.';
+  $('latency').textContent='No current engine timing';$('run-count').textContent='No active demonstration';
+  $('run').textContent='Start';($('run') as HTMLButtonElement).disabled=true;
+  $('replay-play').textContent='Play replay';return;
+ }
+
  const s=current;for(let i=0;i<2;i++){const id=i===0?'seat-hero':'seat-other';$(id).innerHTML=seat(s.players[i],i);$(id).classList.toggle('active',s.actor===s.players[i].id);$(id).classList.toggle('folded',s.players[i].folded);}
  $('board').innerHTML=cards(s.board,5);$('street-label').textContent=cap(s.street)+(s.final?' · settled':'');
  $('pot').innerHTML=s.final?`<span>Contested settlement ${s.final.pots.length===1?'pot':'pots'}</span><b>${s.final.pots.map((p:any)=>p.amount).join(' + ')} <small>chips</small></b>`:`<span>Committed escrow · pre-settlement</span><b><i class="chip"></i>${s.escrow}</b>`;
@@ -48,28 +64,64 @@ function render(){
  $('events').textContent=pretty(s.events);$('selected').textContent=pretty({execution:s.execution,legal:s.legal,information:s.information,players:s.players,board:s.board});$('ledger').textContent=pretty(s.final?{absolute:s.final,ledger:s.settlement}:'Awaiting terminal settlement');
 }
 async function perform(op:string,payload:Record<string,unknown>={}):Promise<boolean>{
- if(busy||!ready)return false;busy=true;message('');render();
- try{const r=await engine.send(op,payload);lastWorkerMs=r.worker_ms??null;if(!r.ok){message(error(r.error??'engine-failed'));stop();return false;}if(r.data.rejected){message(error(r.data.rejected));stop();if(r.data.view)current=r.data.view;return false;}
- if(op==='analysis'){$('analysis-result').innerHTML='<pre></pre>';$('analysis-result').querySelector('pre')!.textContent=pretty(r.data);}
- else if(op==='inspect')$('research-data').textContent=pretty(r.data);
- else current=r.data as View;
- return true;
- }catch(e){stop();ready=false;current=null;message(error((e as Error).message));return false;}
- finally{busy=false;render();if(op!=='analysis'&&op!=='inspect')schedule();}
+ if(busy||!ready)return false;
+ const owner=generation;
+ if(op!=='analysis'&&op!=='inspect')clearDerived();
+ else if(op==='analysis')clearAnalysis();
+ else $('research-data').textContent='';
+ const context=contextRevision,assumptions=assumptionsRevision;
+ const provenance={binding:current?.binding,replay:current?.replay,mode};
+ busy=true;message('');render();
+ try{
+  const r=await engine.send(op,payload);if(!owns(owner))return false;
+  lastWorkerMs=r.worker_ms??null;
+  if(!r.ok){message(error(r.error??'engine-failed'));stop();return false;}
+  if(r.data.rejected){message(error(r.data.rejected));stop();if(r.data.view){clearDerived();current=r.data.view;}return false;}
+  if(op==='analysis'){
+   if(context!==contextRevision||assumptions!==assumptionsRevision)return false;
+   $('analysis-result').innerHTML='<pre></pre>';
+   $('analysis-result').querySelector('pre')!.textContent=pretty({context:provenance,supplied_assumptions:payload,calculation:r.data});
+  }else if(op==='inspect'){
+   if(context!==contextRevision||mode!=='inspect')return false;
+   $('research-data').textContent=pretty({context:provenance,research:r.data});
+  }else current=r.data as View;
+  return true;
+ }catch(e){
+  if(!owns(owner))return false;
+  stop();ready=false;current=null;bootData=null;lastWorkerMs=null;clearDerived();message(error((e as Error).message));return false;
+ }finally{
+  if(owns(owner)){busy=false;render();if(op!=='analysis'&&op!=='inspect')schedule();}
+ }
 }
-function schedule(){if(timer)clearTimeout(timer);timer=null;if(!current||busy||!ready)return;
- if(playback){if(current.replay.index<current.replay.length-1)timer=setTimeout(()=>void perform('seek',{index:current!.replay.index+1}),Number(value('speed')));else{playback=false;render();}return;}
+function schedule(){
+ ++timerTicket;if(timer)clearTimeout(timer);timer=null;if(!current||busy||!ready)return;
+ const owner=generation,source=current,ticket=timerTicket;
+ const later=(task:()=>void)=>{timer=setTimeout(()=>{if(owns(owner)&&ticket===timerTicket&&current===source)task();},Number(value('speed')));};
+ if(playback){if(current.replay.index<current.replay.length-1){const index=current.replay.index+1;later(()=>void perform('seek',{index}));}else{playback=false;render();}return;}
  if(current.replay.active||mode==='inspect')return;
- if(current.final){if(mode==='spectate'&&running&&handCount<Number(value('hand-limit'))){timer=setTimeout(()=>{handCount++;void newHand(false);},Number(value('speed')));}else{running=false;render();}return;}
- if((mode==='play'&&current.actor==='p1')||(mode==='spectate'&&running))timer=setTimeout(()=>void perform('step'),Number(value('speed')));
+ if(current.final){if(mode==='spectate'&&running&&handCount<Number(value('hand-limit'))){later(()=>{handCount++;void newHand(false);});}else{running=false;render();}return;}
+ if((mode==='play'&&current.actor==='p1')||(mode==='spectate'&&running))later(()=>void perform('step'));
 }
-async function newHand(resetCount=true){if(busy||!ready)return;if(resetCount){stop();handCount=1;}if(!($('setup') as HTMLFormElement).reportValidity())return;
- const seed=Number(value('seed'));await perform('new',{mode:mode==='spectate'?'spectate':'play',stacks:[Number(value('hero-stack')),Number(value('other-stack'))],blinds:[Number(value('sb')),Number(value('bb'))],button:Number(value('button')),seed,demo:value('demo')});input('seed').value=String((seed+1)%2147483648);$('research-data').textContent='';$('analysis-result').textContent='No action recommendations. Explicit terminal common-pot assumptions only.';}
-async function initialize(){stop();busy=true;ready=false;current=null;$('research-data').textContent='';message('');render();try{const r=await engine.start();if(!r.ok)throw Error(r.error);bootData=r.data;ready=true;busy=false;await newHand();}catch(e){busy=false;message(error((e as Error).message));$('runtime-status').textContent='Runtime unavailable';}render();}
+async function newHand(resetCount=true){
+ if(busy||!ready)return;if(resetCount){stop();handCount=1;}if(!($('setup') as HTMLFormElement).reportValidity())return;
+ const owner=generation,ticket=++newHandTicket,seed=Number(value('seed'));
+ const accepted=await perform('new',{mode:mode==='spectate'?'spectate':'play',stacks:[Number(value('hero-stack')),Number(value('other-stack'))],blinds:[Number(value('sb')),Number(value('bb'))],button:Number(value('button')),seed,demo:value('demo')});
+ if(!owns(owner)||ticket!==newHandTicket||!accepted)return;
+ input('seed').value=String((seed+1)%2147483648);
+}
+async function initialize(){
+ discard();const owner=generation;busy=true;render();
+ try{
+  const r=await engine.start();if(!owns(owner))return;
+  if(!r.ok)throw Error(r.error);
+  bootData=r.data;ready=true;busy=false;await newHand();
+ }catch(e){if(!owns(owner))return;busy=false;ready=false;message(error((e as Error).message));}
+ if(owns(owner))render();
+}
 document.addEventListener('click',e=>{const b=(e.target as HTMLElement).closest<HTMLButtonElement>('button');if(!b||b.disabled)return;
- if(b.dataset.mode){const next=b.dataset.mode;if(next===mode)return;stop();mode=next;$('research-data').textContent='';if(next!=='inspect'&&current?.mode!==next)void newHand();else{render();schedule();}return;}
+ if(b.dataset.mode){const next=b.dataset.mode;if(next===mode)return;stop();mode=next;clearDerived();if(next!=='inspect'&&current?.mode!==next)void newHand();else{render();schedule();}return;}
  if(b.dataset.action&&current){const d=current.legal.find(d=>d.kind===b.dataset.action)!;const amount=['bet','raise'].includes(d.kind)?Number(value('wager')):d.minimum;if(['bet','raise'].includes(d.kind)&&!input('wager').reportValidity())return;void perform('action',{binding:current.binding,kind:d.kind,amount});return;}
- switch(b.id){case 'reset':engine.cancel();void initialize();break;case 'new-hand':void newHand();break;case 'setup-toggle':$('setup').hidden=!$('setup').hidden;b.setAttribute('aria-expanded',String(!$('setup').hidden));break;
+ switch(b.id){case 'reset':void initialize();break;case 'new-hand':void newHand();break;case 'setup-toggle':$('setup').hidden=!$('setup').hidden;b.setAttribute('aria-expanded',String(!$('setup').hidden));break;
  case 'maximum':{const d=current?.legal.find(d=>['bet','raise'].includes(d.kind));if(d)input('wager').value=String(d.maximum);break;}
  case 'run':running=!running;if(running&&current?.final){handCount=1;void newHand(false);}else{render();schedule();}break;case 'step':stop();void perform('step');break;
  case 'reveal':void perform('inspect',{confirmed:true});break;case 'replay-open':stop();void perform('replay');break;case 'replay-prefix':stop();void perform('replay',{partial:true});break;
@@ -77,8 +129,10 @@ document.addEventListener('click',e=>{const b=(e.target as HTMLElement).closest<
  case 'live':stop();void perform('live');break;case 'replay-play':playback=!playback;render();schedule();break;}
 });
 $('setup').addEventListener('submit',e=>{e.preventDefault();void newHand();});
+for(const event of ['input','change'])$('analysis-form').addEventListener(event,clearAnalysis);
 $('analysis-form').addEventListener('submit',e=>{e.preventDefault();stop();void perform('analysis',{method:value('method'),samples:100,opponent:value('opponent'),outs:value('outs'),draws:Number(value('draws')),pot:Number(value('model-pot')),cost:Number(value('model-cost'))});});
 for(const id of ['speed','hand-limit'])$(id).addEventListener('change',()=>{render();schedule();});
 // Public test/diagnostic facade still traverses the same validated worker boundary.
-Object.assign(window,{pp:{send:perform,get view(){return current;},get metrics(){return engine.metrics;},get boot(){return bootData;},cancel:()=>{engine.cancel();stop();ready=false;current=null;busy=false;render();}}});
+Object.assign(window,{pp:{send:perform,get view(){return current;},get metrics(){return engine.metrics;},get boot(){return bootData;},cancel:discard,initialize,get status(){return {generation,ready,busy,running,playback,contextRevision};}}});
+engine.onFailure=()=>{discard();message(error('runtime-failed'));};
 render();void initialize();
