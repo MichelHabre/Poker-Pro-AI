@@ -7,6 +7,9 @@ V0.3B heads-up betting is completed as v0.3.0-alpha.2 (Python 0.3.0a2); ADR 0005
 V0.3C settlement is completed as v0.3.0-alpha.3 (Python 0.3.0a3); ADR 0006 is approved.
 V0.3D complete heads-up orchestration/replay is approved as v0.3.0-alpha.4
 (Python 0.3.0a4); ADR 0007 and lifecycle/replay schema 1 are approved.
+V0.3E is published as alpha.5 (Python0.3.0a5); ADR0008 is approved. V0.3.0
+consolidation is an authorized development/validation candidate, not merged/released;
+metadata remains0.3.0a5. See [consolidated validation](validation-v0.3.0.md).
 No strategic intelligence is implemented.
 Card/deck/evaluator and showdown-scenario contracts exist. V0.3A adds typed game-state and action contracts; strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system
@@ -124,7 +127,7 @@ references, scripts, documentation and notices so a source archive retains the
 reproducibility inputs. See [consolidated validation](validation-v0.2.0.md).
 
 
-## V0.3A snapshot and observation boundary
+## V0.3A snapshot and observation boundary (historical alpha.1 scope)
 
 `core.game_config` owns typed stable PlayerId/SeatId, occupied-seat ordering, blind
 positions, initial stacks and rules/schema identifiers. Structural limits are 2–9
@@ -159,7 +162,8 @@ pot EquityResult cannot be reinterpreted as a side-pot payout value.
 
 The proposed Simulator protocol describes privileged initialization from an explicit
 Deck-generated sequence, future legal actions and transitions. No concrete production
-implementation exists. Future policies receive only PlayerObservation. The isolated
+implementation existed in alpha.1; current full-hand execution is described below.
+Future policies receive only PlayerObservation. The isolated
 research scripts import PokerKit directly without production cross-layer coupling;
 [ADR 0004](decisions/0004-simulator-feasibility.md) records two demonstrated convention
 mismatches and RNG/branching adoption gates. [Rules](game-rules-v1.md) and
@@ -180,7 +184,7 @@ justified independent implementation. No such resolution is implemented by this
 release. See [V0.3B prerequisites](roadmap.md#v03b-prerequisites--authorized-bounded-resolution).
 
 
-## V0.3B PP-owned per-street betting boundary
+## V0.3B PP-owned per-street betting boundary (historical alpha.2 scope)
 
 [ADR 0005](decisions/0005-betting-engine.md) documents evidence supporting the
 explicitly authorized independent heads-up betting fallback. PokerKit remains only
@@ -324,4 +328,22 @@ See [contract](information-set-v1.md), [validation](validation-v0.3e.md) and
 current street and scan/copy histories/hash bytes: O(n) per transition/quadratic paths
 remain. No evaluator optimization, multiway betting, CFR/training or interface.
 Final technical approval establishes ADR0008 and DecisionInformation1 within their
-bounded scope; alpha.5 uses Python0.3.0a5. No consolidation/V0.3F/V0.4 implementation.
+bounded scope; alpha.5 uses Python0.3.0a5. Consolidation review/validation is now
+separately authorized without production changes;
+no V0.3F/V0.4 implementation. See [review](review-v0.3.0.md).
+
+## V0.3.0 consolidation candidate
+
+Production and public contracts are byte-identical to alpha.5; this milestone adds
+cross-module tests, bounded revalidation and coherent current documentation, not
+another poker engine. [Review](review-v0.3.0.md) confirms acyclic dependency direction,
+standard-library core, optional evaluator, shared audited/trusted lifecycle, selected
+information boundaries and versioned composition. Common-pot equity/assumption-based
+terminal EV are explicitly distinct from integer contribution-layer settlement and
+whole-hand profit. No policy infers private opponents or action recommendations.
+
+Both replay contracts and exact DecisionInformation1 remain unchanged. Expanded
+historical evidence remains separate from consolidation reruns. Readiness is not
+upgraded; no strategy/training/production-certification claim. Keep0.3.0a5 until
+separately approved [version preparation](version-alignment-v0.3.0.md); validated
+feature PR requires final approval before merge/tag/release. V0.3F is separately gated.

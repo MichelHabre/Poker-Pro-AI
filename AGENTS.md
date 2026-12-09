@@ -5,11 +5,15 @@
   feature/v0.3.0-consolidation from alpha.5 c3d43df. Keep package0.3.0a5.
   Scope: cross-module review, focused integration regressions, bounded equivalent
   workload revalidation, installed wheel/source validation and documentation.
-  Preserve all ten annotated tags/releases and historical reports/fixtures/references/
-  raw artifacts. No redesign or optimization without a confirmed integration defect.
+  Preserve all ten annotated tags, nine existing GitHub releases and historical
+  reports/fixtures/references/raw artifacts. No redesign or optimization without a confirmed integration defect.
   Publish incremental commits and a PR with final-head Python3.11–3.13 CI, then STOP
   for final technical/publication approval before merge/version0.3.0/tag/release.
   V0.3E is released as alpha.5; its architecture/evidence below remains authoritative.
+  Consolidation has838 normal tests (822 retained+16 analysis/simulation/replay cases),
+  unchanged production and schemas; see docs/validation-v0.3.0.md and the exact future
+  version inventory docs/version-alignment-v0.3.0.md. Preserve common-pot equity versus
+  contribution-layer payouts and current-decision EV versus whole-hand profit.
   HandEngine remains the fully audited reference/untrusted boundary; TrustedHandEngine
   handles inherit engine-owned provenance through supported issuance/actual replay.
   Never trust arbitrary FullHand values merely for immutability. Keep all existing

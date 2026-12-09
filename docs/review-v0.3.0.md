@@ -59,3 +59,34 @@ explicit-deck entry, preserving ambient RNG and replay metadata.
 
 Final executed evidence, preservation inventory and remaining gates:
 [consolidated validation](validation-v0.3.0.md).
+
+## Consolidated critical review outcome
+
+All16 new cases passed locally on3.11–3.13 along with all822 retained cases.
+Integration compares real matched common-pot payouts to exact terminal EV without
+confusing whole-hand profits or granting hidden inputs to selected observations.
+Existing sibling/error/fold/all-in/hidden-data/recall regressions remain unchanged.
+No confirmed production mathematics, rules, replay, ownership or schema defect was
+found; production and old tests/scripts remain byte-identical to alpha.5. No new
+refactor, optimization or dependency was justified. Current-status documentation
+corrections are confined to live README/changelog/instructions/architecture/roadmap/
+checklist; historical reports/specifications/ADRs remain unchanged.
+
+Unchanged-harness local timings remain close to historical V0.3E. The largest median
+latency increases are3.12% audited initialization and1.23% trusted fold; this single
+bounded run suggests no material regression, not a statistical equivalence proof.
+Do not sum overlapping inclusive profile costs or compare distinct replay retention
+as identical allocation workloads. No new resource/concurrency experiment is claimed.
+
+Two auxiliary environments initially failed only the installed-version assertion
+(stale0.2.0 metadata) and were refreshed. A sysctl-restricted experiment attempt was
+rerun with authorized hardware access; no incomplete result was treated as passing.
+Final normal/slow/typing, clean installed-wheel/source checks and preservation evidence
+are detailed in the validation report. Final-head remote CI is a remaining PR gate.
+This is a targeted project review with independent reference checks, not external
+certification or machine-checked full-game correctness/recall proof.
+
+Historical publication inventory clarifies **ten annotated tags and nine GitHub
+release records**: V0.1 has a preserved tag without a separate GitHub release.
+All existing objects/targets and release records match the initial snapshot; no
+retroactive release is created during this consolidation.
