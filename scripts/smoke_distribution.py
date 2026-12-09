@@ -67,6 +67,46 @@ def settlement_smoke(evaluator: object = None) -> None:
         assert final.exposed
 
 
+def full_hand_smoke(evaluator: object = None) -> None:
+    """Installed full-hand fold/replay without dependencies; actual checkdown if supplied."""
+    from typing import cast
+    from poker_pro_ai.core.evaluation import HandEvaluator
+    from poker_pro_ai.core.hand_engine import HandEngine, binding
+    from poker_pro_ai.core.hand_replay import dump_private_replay, load_private_replay, dump_public
+    from poker_pro_ai.core.hand_types import HandId, HandRequest, EvaluatorIdentity, ReplayMetadata
+
+    identity = EvaluatorIdentity('installed-smoke-port','1',dependencies=(
+        (('pokerkit',distribution('pokerkit').version),) if evaluator is not None else ()))
+    engine = HandEngine(cast(HandEvaluator,evaluator) if evaluator is not None else ConstantEvaluator(),identity)
+    meta = ReplayMetadata(identity,'installed-wheel-'+distribution('poker-pro-ai').version,'isolated-Python',17)
+    root = engine.start(HandId('wheel','fold'),GameConfig.heads_up(),Deck(seed=17).remaining,meta).state
+    assert root is not None
+    actor = root.betting.snapshot.table.actor
+    assert actor is not None
+    final = engine.act(root,HandRequest(binding(root),actor,Action(ActionKind.FOLD))).state
+    assert final is not None and final.settlement is not None
+    assert sum(e.final_stack for e in final.settlement.entries) == 400
+    serialized = dump_private_replay(engine,final).text
+    assert serialized is not None
+    assert load_private_replay(engine,serialized).states[-1] == final
+    public = dump_public(engine,final).text
+    assert public is not None and 'initial_deck' not in public and 'metadata' not in public
+    if evaluator is not None:
+        state = root
+        while state.settlement is None:
+            actor = state.betting.snapshot.table.actor
+            assert actor is not None
+            view = engine.observe(state,actor).observation
+            assert view is not None
+            choice = next(d for d in view.legal if d.kind in (ActionKind.CALL,ActionKind.CHECK))
+            updated = engine.act(state,HandRequest(binding(state),actor,Action(choice.kind,choice.minimum))).state
+            assert updated is not None
+            state = updated
+        assert len(state.betting.snapshot.deck_order) == 40 and len(state.commands) == 8
+        text = dump_private_replay(engine,state).text
+        assert text is not None and load_private_replay(engine,text).states[-1] == state
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--expected-version', required=True)
@@ -109,11 +149,13 @@ def main() -> None:
     assert transition.state.snapshot.table.escrow == 2
     assert observe_betting(transition.state, actor).schema_version == 2
     settlement_smoke()
+    full_hand_smoke()
     if args.evaluation:
         from poker_pro_ai.adapters.pokerkit_evaluator import PokerKitEvaluator
 
         assert distribution('pokerkit').version == '0.7.8'
         settlement_smoke(PokerKitEvaluator())
+        full_hand_smoke(PokerKitEvaluator())
         actual = EquityEngine(PokerKitEvaluator()).exact(scenario)
         assert actual.equity == 1
         assert value_equity(actual, TerminalCall(150, 50).equity_model).net_value == 150

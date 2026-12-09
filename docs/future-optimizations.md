@@ -46,3 +46,20 @@ Candidates only, not implemented:
 Assess necessity during separately approved V0.3E training-readiness validation.
 Preserve independent closure/accounting, atomic rejection, replay audit, hidden-card
 isolation and deterministic behavior. No speedup or training readiness is promised.
+
+## V0.3D full-hand audit candidates — evaluate only in V0.3E
+
+The new full-hand envelope reconstructs accepted history before actions/observations,
+using cached evaluator evidence for terminal structural audit. Replaying each prior
+betting action invokes existing per-street audits. Worst-case work can be quadratic
+per orchestration call and cubic over repeated long paths; tuple histories also grow.
+Actual JSON replay invokes compatible evaluation and materializes stable states.
+
+[Full-hand measurements](validation-v0.3d.md) record long-history audit/branch timing,
+retained100 sibling allocations, serialization/replay and a bounded sustained checkdown
+workload. Investigate necessary incremental/trusted internal validation, persistent
+history sharing and explicit replay/resource-memory budgets only after independent
+semantic/provenance/privacy equivalence checks. No such optimization is implemented
+here. Source audit is not independent semantic evaluation; preserve actual replay
+checks and all prior mathematical/rule fixtures. Complete-hand operations/s is not
+training speed, full strategic decision latency or readiness for CFR.

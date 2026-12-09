@@ -1,11 +1,15 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- V0.3C is completed and publication-approved as v0.3.0-alpha.3 / Python 0.3.0a3.
-  Approved PR #13 head 35ea336 merged as 9a48ffd, retaining all six commits.
-  Release preparation requires a separate validated PR, history-preserving merge,
-  final-main CI, annotated tag and Python 3.11–3.13 tag CI before prerelease.
-  Preserve all historical commits/tags/evidence. Do not begin V0.3D; planning only.
+- Authorized V0.3D scope: immutable complete heads-up hand lifecycle, automatic
+  streets/all-in runouts/settlement, caller-owned hand identity, public-path branch
+  binding, complete refunds, typed public/private events and verified bounded JSON
+  replay. Work on feature/v0.3d-complete-simulation from alpha.3 0d2acd4. Preserve
+  all eight historical tags/commits/evidence. Keep package0.3.0a3; intendedalpha.4
+  needs final approval. Publish PR/CI; do not merge/tag/release or beginV0.3E/0.4.
+- Follow ADR0007: no hidden-derived public identifiers, no raw exceptions in policy
+  results, no trusted imported postflop origins in normal execution. Replay recomputes
+  evidence and requires explicit private deck; seed alone is insufficient.
 - ADR 0006 is approved: PP owns 2–9-player settlement mathematics; HandEvaluator
   remains the evaluation boundary. Executable integration is heads-up terminal-only.
   Settlement schema 1 composes game schema 1/betting schema 2; absolute balances
@@ -13,8 +17,8 @@
   Preserve selected winner exposure and all nlhe-cash-v1 conventions.
 - Future policy-facing boundaries must return selected safe error records, never
   raw privileged Python exceptions/evaluator exception chains. Displayed chaining
-  is suppressed today, but internal exception context may remain. V0.3D must plan
-  public refund-provenance completeness and complete hand/application identities.
+  is suppressed today, but internal exception context may remain. Full-hand public boundaries now return safe enums and provenance completeness.
+  Caller-owned hand identities exist; mutable external application ledgers remain out of scope.
 - ADR 0005 is approved for PP-owned heads-up betting rules, legality, transitions,
   accounting and observations; preserve bounded source/fixture selection evidence.
   PokerKit remains evaluation and research comparison only; no full production
@@ -23,8 +27,8 @@
   multiway rule fixtures do not imply executable multiway games. Keep schema-1
   snapshots compatible through explicit schema-2 betting composition.
 - V0.3C general 2–9-player settlement mathematics does not authorize multiway
-  betting. V0.3D complete progression/replay and V0.3E readiness need approval.
-  No full simulator/replay serialization, strategy, CFR, training, neural networks,
+  betting. V0.3D heads-up progression/replay is authorized; V0.3E needs approval.
+  No strategy, CFR, training, neural networks,
   websites or APIs now. Follow ADR 0006 net-escrow accounting; never credit old
   refunds twice or force final balances into pre-settlement snapshots.
 - Policy observations must be immutable selected public fields plus own cards,

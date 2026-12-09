@@ -262,3 +262,37 @@ return sanitized selected error records rather than raw exceptions or chains.
 [Proposed V0.3D requirements](roadmap.md#proposed-v03d-requirements--planning-only)
 include full lifecycle/hand identity/cross-street refunds/replay and public provenance
 completeness. They remain planning only; no production behavior changes in publication.
+
+
+## V0.3D complete heads-up envelope (development, awaiting review)
+
+Three new standard-library core modules: hand_types (schema1 identities/bound commands,
+typed event histories and selected outcomes/views), hand_engine (atomic initialization,
+progression, settlement, complete refunds and cached-evidence reachability audit),
+hand_replay (bounded deterministic whitelist JSON and actual evaluator-based replay).
+[ADR0007](decisions/0007-full-hand-replay.md), [lifecycle](lifecycle-v1.md) and
+[format](replay-format-v1.md) document compatibility, logical/stable stages and limits.
+
+Normal full-hand execution derives new street origins from its previous state; it
+never imports trusted externally prepared postflop snapshots. Lower-level trusted
+interfaces remain unchanged. Cumulative refunds are carried and verified against gross
+posted/action spending before completeness is asserted. Final absolute balances remain
+in the settlement ledger rather than overwriting pre-settlement table invariants.
+
+PublicHandView excludes all unrevealed holes and privileged events; HandObservation
+adds exactly own cards and actor legal descriptors. HandOutcome/ObservationOutcome/
+PublicOutcome/ReplayOutcome/SerializedOutcome failures contain fixed enums, never
+privileged exception objects/context. Replay JSON is explicitly private, while
+selected public/player serializers whitelist their safe object graphs. Immutable
+values/redacted repr are not a security sandbox or authentication mechanism.
+
+Caller-owned HandId and public-choice/fork-path bindings prevent stale/cross-hand/
+incompatible-sibling requests without hidden-derived IDs. A new settled lifecycle
+rejects actions/forks; there is no additive bankroll application. Full-hand audit uses
+captured evaluator outputs for structure/provenance, not semantic reevaluation;
+untrusted replay must run actual compatible evaluation and compare all evidence.
+
+Existing per-street audit is O(history). Reconstructing the full path can be quadratic
+per orchestration call and cumulative calls potentially cubic; tuple history copies
+also grow. [Measurements](validation-v0.3d.md) and future V0.3E gates preserve this
+limitation. No broad performance redesign, strategy/training or multiway execution.

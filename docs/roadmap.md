@@ -17,7 +17,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | V0.3A (completed, alpha.1 prerelease) | Game-state architecture and simulator feasibility | Immutable contracts, formal cash rules, hidden-information projection, bounded independently derived fixtures, measured prototypes; owner-approved further hybrid investigation, no production simulator |
 | V0.3B (completed, alpha.2 prerelease) | Betting mechanics | Reviewed provider choice; legal actions, per-player reopening, short blinds, chip-conserving atomic betting transitions |
 | V0.3C (completed, alpha.3 prerelease) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
-| V0.3D (approval required) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
+| V0.3D (development, awaiting review) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
 | V0.3E (approval required) | Simulator validation and training readiness | Cross-module independent validation, bounded memory/throughput and information-set review; no training authorization implied |
 | V0.3.0 (approval required) | Consolidated simulator release | Full regression, compatibility, evidence preservation and separately approved publication |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
@@ -186,3 +186,23 @@ Future V0.3D requires separate implementation approval and must address:
 
 This list is a design gate, not an implementation or readiness claim. No V0.3D
 functionality or performance optimization is introduced during publication.
+
+
+## V0.3D authorized development outcome
+
+[ADR0007](decisions/0007-full-hand-replay.md) implements the previously proposed
+requirements within heads-up scope: full immutable progression/runout/settlement,
+caller-owned identities, complete refunds, public/private events, bound requests,
+selected safe errors and bounded deterministic replay. See [lifecycle](lifecycle-v1.md),
+[replay format](replay-format-v1.md) and [validation](validation-v0.3d.md).
+Normal execution no longer depends on trusted caller postflop origins; the standalone
+lower-level import boundary remains available without a full-hand provenance claim.
+
+Package stays0.3.0a3. Proposed v0.3.0-alpha.4 needs final approval after feature PR
+and successful final-head CI. Preserve all eight historical tags/versions/evidence.
+No V0.3E or V0.4 work is authorized. V0.3E must independently review information sets,
+full replay compatibility/resource limits, caller identity/application requirements,
+large-tree/retained-history memory and sustained workloads. It must assess historical
+evaluator/betting audit costs plus this layer's quadratic-per-call/potentially cubic-
+path audits before any training-readiness claim. Optimizations/training require their
+own authorization; measured complete-hand throughput is not strategic performance.
