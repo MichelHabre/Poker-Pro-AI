@@ -63,3 +63,28 @@ semantic/provenance/privacy equivalence checks. No such optimization is implemen
 here. Source audit is not independent semantic evaluation; preserve actual replay
 checks and all prior mathematical/rule fixtures. Complete-hand operations/s is not
 training speed, full strategic decision latency or readiness for CFR.
+
+
+## V0.3E investigated outcome and deferred candidates
+
+[ADR0008](decisions/0008-trusted-execution.md) selects only engine-owned inherited
+full-hand provenance. Existing rule/physical/settlement validation remains enabled;
+fully audited reference remains available. No untrusted FullHand can obtain a handle
+through supported construction/replacement/import. Final-only actual replay reduces
+retained states while preserving complete evidence verification.
+
+Measured complete-checkdown/90-action-raise/sustained targets were achieved without
+incremental betting validators, changed hashes, persistent-history schema or evaluator
+replacement. Baseline current evaluator share~1.8%, optimized~10.5% for checkdown,
+not historical95%. Do not optimize based on unrelated older profiles. Init overhead
+regressed3.50%, current street reconstruction/hash/tuple costs remain O(n) per call.
+
+Future separately approved research may assess persistent prefixes, independently
+proved incremental rule/physical validation, bounded replay decoding and evaluator
+improvements only under measured need and complete semantic/privacy/replay equivalence.
+No public skip_validation or immutable-object-as-trust shortcut. Keep current actual
+independent ranking, best-five representatives and exhaustive7,462/2,598,960 evidence.
+Large trees, sustained concurrent services, process RSS, algorithmic information-set
+storage and solver/training resource feasibility remain limited/unestablished.
+No arbitrary speedup, strategic strength or training readiness promised. See
+[validation](validation-v0.3e.md) and [readiness assessment](training-readiness-v0.3e.md).

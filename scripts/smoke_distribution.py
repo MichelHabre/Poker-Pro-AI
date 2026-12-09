@@ -91,6 +91,17 @@ def full_hand_smoke(evaluator: object = None) -> None:
     assert load_private_replay(engine,serialized).states[-1] == final
     public = dump_public(engine,final).text
     assert public is not None and 'initial_deck' not in public and 'metadata' not in public
+    from poker_pro_ai.core.trusted_hand import TrustedHandEngine
+    from poker_pro_ai.core.information_set import decision_information
+    trusted = TrustedHandEngine(engine.evaluator,identity)
+    owned = trusted.start(root.hand,root.config,root.initial_deck,root.metadata).state
+    assert owned is not None
+    selected = trusted.observe(owned,actor).observation
+    assert selected is not None and decision_information(selected).acting_seat == 0
+    owned_final = trusted.act(owned,HandRequest(binding(root),actor,Action(ActionKind.FOLD))).state
+    assert owned_final is not None and owned_final.snapshot == final
+    verified = trusted.load_replay(serialized).state
+    assert verified is not None and verified.snapshot == final
     if evaluator is not None:
         state = root
         while state.settlement is None:
@@ -105,6 +116,8 @@ def full_hand_smoke(evaluator: object = None) -> None:
         assert len(state.betting.snapshot.deck_order) == 40 and len(state.commands) == 8
         text = dump_private_replay(engine,state).text
         assert text is not None and load_private_replay(engine,text).states[-1] == state
+        verified_actual = trusted.load_replay(text).state
+        assert verified_actual is not None and verified_actual.snapshot == state
 
 
 def main() -> None:

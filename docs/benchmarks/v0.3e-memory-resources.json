@@ -1,0 +1,197 @@
+{
+  "source": "b69764d8c28d63ff70c592e741c77770113e66a7",
+  "working_tree": "M tests/test_trusted_hand.py\n?? docs/benchmarks/v0.3e-audited-workloads.json\n?? docs/benchmarks/v0.3e-concurrency-resources.json\n?? docs/benchmarks/v0.3e-memory-pilot.json\n?? docs/benchmarks/v0.3e-memory-resources.json\n?? docs/benchmarks/v0.3e-optimized-profiles.json\n?? docs/benchmarks/v0.3e-random-validation.json\n?? docs/benchmarks/v0.3e-replay-resources.json\n?? docs/benchmarks/v0.3e-tree-validation.json\n?? docs/benchmarks/v0.3e-trusted-workloads.json\n?? scripts/profile_readiness.py\n?? scripts/resource_readiness.py\n?? scripts/validate_readiness.py",
+  "sha256": {
+    "src/poker_pro_ai/__init__.py": "e935b035033d2701654b7f35da2cd5ec9ac8383022e74b48a13c6294df26e1c0",
+    "src/poker_pro_ai/adapters/__init__.py": "0a670b3cdf23ccb7d6c386ebe42ba3e3f45de872a1b242240053fe81dd37af39",
+    "src/poker_pro_ai/adapters/pokerkit_evaluator.py": "39cf40a68816a0f2f7a9c160d0afb2e46cf1d9a0914e08420fb46e5a9de13217",
+    "src/poker_pro_ai/api/__init__.py": "eef458c68b3f325110d8192253a5d512a7cb68012598d5a14550675062974e81",
+    "src/poker_pro_ai/core/__init__.py": "9fa3eb5badd2fcae42cbe58aa678c0c5a24c2eb7a5533c99fadb41af54b19cbe",
+    "src/poker_pro_ai/core/betting.py": "6d8d00e5bea4f028e619dd964eabc1745ec5972017e2cf687d3f97d600cc4c68",
+    "src/poker_pro_ai/core/betting_rules.py": "28662367a21c805b7387b2f1b1e4dce1008f7352d68f9e3bcee8c90358e9a338",
+    "src/poker_pro_ai/core/betting_state.py": "067b676ba50ed9fa14d15dbc3a065595b9f4f20a1e8aca667ee4d1b5fc4ac431",
+    "src/poker_pro_ai/core/cards.py": "2866496edb8f7e9d713f40f172ae0554851fd1f434141722a5f7b72eee72eaeb",
+    "src/poker_pro_ai/core/decision_math.py": "f8f4bec84472af6adcb5a6608f3179a5cf227b05e261fa046663437e227f9dae",
+    "src/poker_pro_ai/core/deck.py": "e3ee969f12ae574a3a94847d65da0b65a161eefb4722e5daba64991c7d993e9d",
+    "src/poker_pro_ai/core/equity.py": "ccdeef4faa2d7a8dca5f2334ef6e4dfaf6fc3ba6351284bfd6630586bf3255a0",
+    "src/poker_pro_ai/core/equity_value.py": "39cf087fe2011b3a4289e5eb65ba55ee6b550ff7fe0a2fc88468b29d428eb803",
+    "src/poker_pro_ai/core/evaluation.py": "9e0757b19429f46540acf2fb73c8c80d2402420208d3c2eb777e344477fb064a",
+    "src/poker_pro_ai/core/expected_value.py": "c24c2d3c13c3e214ace1dec866e7a3c0d9e5b57b1fbf558db67e99ba4ee8fed5",
+    "src/poker_pro_ai/core/game_actions.py": "3cb4aa4aafe0e2bace053e48db908768b974a7ff16c7781b2ad88ccb88e22214",
+    "src/poker_pro_ai/core/game_config.py": "36d9d9b0bfadea8d8db5336fa8c19077be9d0d07a6b0a8fb74930a7a81a00e7b",
+    "src/poker_pro_ai/core/game_state.py": "4a7b1b5dcd62ab6621aa56684e061eddcf22163cd429b5368de49f50a4885d7e",
+    "src/poker_pro_ai/core/hand_engine.py": "4987a4808b3d9fb759c8578fc8ffcd9053db60bbe1286833dd32b12d6cbebb02",
+    "src/poker_pro_ai/core/hand_replay.py": "e0b3d38f9ebcb3bb84add547967afc669acbd1652d7cc6d720b5ccafbc355a28",
+    "src/poker_pro_ai/core/hand_types.py": "df042877e036034d1ad7add266105f9fdd33b0646326b660ce1cfb6282f0fa3a",
+    "src/poker_pro_ai/core/information_set.py": "24c5d167d58a2ffd82593b6983549694fa607b3d3431440b736203f0dd3c1a95",
+    "src/poker_pro_ai/core/probability.py": "b989931ec6ec655840e74aa88e20026c8bdd553f4f80f01669849aa3aaf0b442",
+    "src/poker_pro_ai/core/ranges.py": "b5629f371d726cbb963a7d14a920b1803b6506b4958a8845b172de71245e2b06",
+    "src/poker_pro_ai/core/settlement.py": "90019b1add98e72df65435ef931bc14b6a4e341c64d44d3ae436aa12420b3233",
+    "src/poker_pro_ai/core/settlement_integration.py": "412ed99a4ad1c6b51fe976df34a7ef8ad2d526122d248b137281ad39c99cc232",
+    "src/poker_pro_ai/core/settlement_types.py": "329fb6395ac61242b5199e11d99516f3099d15d80946d32169283d47d85d98c4",
+    "src/poker_pro_ai/core/trusted_hand.py": "9089421581f3791f802c442a2cdef9b256eeeaa4c13521fd278c05ecdeab3fa0",
+    "src/poker_pro_ai/interfaces/__init__.py": "f171b606cb77b05d3e4d0118f4dd280ff1f167312d16e22eb89232b0e3eb8323",
+    "src/poker_pro_ai/training/__init__.py": "4337e23424c18ef33a8380c5227bb45f32b122a4ea216483436b5350381dab23",
+    "scripts/benchmark_readiness.py": "567e7db1f4c5b0428cddc5a0d18da2a1bcc40aa2456af2bde196d5fe24a91b46",
+    "scripts/profile_readiness.py": "2f2aca3976437f130e491fc0b719a1878eb93129652a657432d235ece1b9e910",
+    "scripts/readiness_workloads.py": "e0290d9e63fe83524f0870ae0d52fcc9048b156be50f22fefcfe12b61012442f",
+    "scripts/resource_readiness.py": "803eec70b46c09ea4c89d39fa789bde6dea2e724e3bd9df98e89bf81fa22a832",
+    "scripts/validate_readiness.py": "349ef78cd22ea1c3e8529cae0f7d73cce77f12fd5aa73717c0cb6572b72ed889"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "hardware": "Apple M4 Max",
+  "physical_memory_bytes": "38654705664",
+  "kind": "memory",
+  "result": {
+    "sibling_growth": [
+      {
+        "parent_actions": 0,
+        "retained_siblings": 100,
+        "incremental_traced_bytes": 101217,
+        "peak_traced_bytes": 105338,
+        "current_rss_bytes": 42844160,
+        "baseline_rss_bytes": 42434560,
+        "process_peak_rss_bytes": 42844160
+      },
+      {
+        "parent_actions": 0,
+        "retained_siblings": 1000,
+        "incremental_traced_bytes": 911064,
+        "peak_traced_bytes": 915241,
+        "current_rss_bytes": 44285952,
+        "baseline_rss_bytes": 42434560,
+        "process_peak_rss_bytes": 44285952
+      },
+      {
+        "parent_actions": 2,
+        "retained_siblings": 100,
+        "incremental_traced_bytes": 114353,
+        "peak_traced_bytes": 118378,
+        "current_rss_bytes": 44285952,
+        "baseline_rss_bytes": 44285952,
+        "process_peak_rss_bytes": 44285952
+      },
+      {
+        "parent_actions": 2,
+        "retained_siblings": 1000,
+        "incremental_traced_bytes": 1039045,
+        "peak_traced_bytes": 1043222,
+        "current_rss_bytes": 45973504,
+        "baseline_rss_bytes": 44285952,
+        "process_peak_rss_bytes": 45973504
+      },
+      {
+        "parent_actions": 10,
+        "retained_siblings": 100,
+        "incremental_traced_bytes": 165617,
+        "peak_traced_bytes": 169258,
+        "current_rss_bytes": 46137344,
+        "baseline_rss_bytes": 46006272,
+        "process_peak_rss_bytes": 46137344
+      },
+      {
+        "parent_actions": 10,
+        "retained_siblings": 1000,
+        "incremental_traced_bytes": 1167291,
+        "peak_traced_bytes": 1171468,
+        "current_rss_bytes": 47218688,
+        "baseline_rss_bytes": 46006272,
+        "process_peak_rss_bytes": 47218688
+      },
+      {
+        "parent_actions": 30,
+        "retained_siblings": 100,
+        "incremental_traced_bytes": 245329,
+        "peak_traced_bytes": 249450,
+        "current_rss_bytes": 47333376,
+        "baseline_rss_bytes": 47218688,
+        "process_peak_rss_bytes": 47333376
+      },
+      {
+        "parent_actions": 30,
+        "retained_siblings": 1000,
+        "incremental_traced_bytes": 1487168,
+        "peak_traced_bytes": 1491345,
+        "current_rss_bytes": 48103424,
+        "baseline_rss_bytes": 47218688,
+        "process_peak_rss_bytes": 48103424
+      },
+      {
+        "parent_actions": 60,
+        "retained_siblings": 100,
+        "incremental_traced_bytes": 293329,
+        "peak_traced_bytes": 297777,
+        "current_rss_bytes": 48168960,
+        "baseline_rss_bytes": 48103424,
+        "process_peak_rss_bytes": 48168960
+      },
+      {
+        "parent_actions": 60,
+        "retained_siblings": 1000,
+        "incremental_traced_bytes": 1967411,
+        "peak_traced_bytes": 1972027,
+        "current_rss_bytes": 48562176,
+        "baseline_rss_bytes": 48103424,
+        "process_peak_rss_bytes": 48562176
+      },
+      {
+        "parent_actions": 90,
+        "retained_siblings": 100,
+        "incremental_traced_bytes": 341497,
+        "peak_traced_bytes": 349057,
+        "current_rss_bytes": 48627712,
+        "baseline_rss_bytes": 48562176,
+        "process_peak_rss_bytes": 48627712
+      },
+      {
+        "parent_actions": 90,
+        "retained_siblings": 1000,
+        "incremental_traced_bytes": 2447395,
+        "peak_traced_bytes": 2455123,
+        "current_rss_bytes": 49643520,
+        "baseline_rss_bytes": 48562176,
+        "process_peak_rss_bytes": 49643520
+      }
+    ],
+    "mixed_depth_tree": {
+      "retained_nodes": 9996,
+      "parent_actions": [
+        0,
+        2,
+        10
+      ],
+      "retained_including_four_prepared_parents": 10000,
+      "incremental_traced_bytes": 8023204,
+      "peak_traced_bytes": 8026885,
+      "current_rss_bytes": 63946752,
+      "baseline_rss_bytes": 49659904,
+      "process_peak_rss_bytes": 63946752
+    },
+    "retained_complete_paths": {
+      "complete_hands": 100,
+      "retained_states": 900,
+      "incremental_traced_bytes": 2860187,
+      "peak_traced_bytes": 2864428,
+      "current_rss_bytes": 60424192,
+      "baseline_rss_bytes": 57982976,
+      "process_peak_rss_bytes": 63946752
+    },
+    "discarded_complete_hands": {
+      "hands": 100,
+      "incremental_traced_bytes": 575800,
+      "peak_traced_bytes": 595437,
+      "current_rss_bytes": 60456960,
+      "baseline_rss_bytes": 60424192,
+      "process_peak_rss_bytes": 63946752
+    },
+    "seconds": 21.496128916041926,
+    "limits": {
+      "retained_node_cap": 10000,
+      "per_process_rss_ceiling": 1073741824
+    },
+    "methodology": "Separate tracemalloc runs, parent/input storage excluded; currentRSS psKiB*1024, ru_maxrss bytes on macOS/KiB*1024 Linux. RSS includes interpreter, allocator retention and modules; RSS delta not retained object size. Traced peaks include temporaries; no sum of unrelated peaks."
+  },
+  "seconds": 21.532504500006326,
+  "aggregate_additional_experiment_memory_ceiling_bytes": 4294967296
+}

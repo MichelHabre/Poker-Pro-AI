@@ -300,3 +300,27 @@ Existing per-street audit is O(history). Reconstructing the full path can be qua
 per orchestration call and cumulative calls potentially cubic; tuple history copies
 also grow. [Measurements](validation-v0.3d.md) and future V0.3E gates preserve this
 limitation. No broad performance redesign, strategy/training or multiway execution.
+
+
+## V0.3E candidate — inherited provenance without changing rules
+
+[ADR0008](decisions/0008-trusted-execution.md) selects an engine-owned capability
+boundary after reproduced baseline/profiling. TrustedHandEngine issues immutable
+opaque handles at initialization or verified actual replay; snapshots, parsed records,
+foreign owners and dataclass replacement do not acquire trusted privileges. Python
+introspection/private object mutation are not sandboxed. No global registry/cache.
+
+Actions reuse _take and all existing betting/physical/settlement checks, inheriting
+full-hand reachability from the issued parent instead of reconstructing the entire
+prefix. HandEngine remains fully audited. Shared private selected-view and bounded
+codec extractions retain defaults and schemas. Final-only replay reevaluates and
+compares all evidence; reference replay retains every stable state. Neither claims
+authentication or substitutes cached ranks for actual semantic verification.
+
+DecisionInformation1 retains legitimate exact observation/action recall, excludes
+operational IDs/metadata/hidden cards and does not implement abstraction or policies.
+See [contract](information-set-v1.md), [validation](validation-v0.3e.md) and
+[readiness matrix](training-readiness-v0.3e.md). Trusted transitions still replay the
+current street and scan/copy histories/hash bytes: O(n) per transition/quadratic paths
+remain. No evaluator optimization, multiway betting, CFR/training or interface.
+Candidate branch only; alpha.5 metadata/tag/release require final approval.

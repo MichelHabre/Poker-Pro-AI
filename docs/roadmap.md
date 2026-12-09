@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E requires separate approval. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E development is authorized; merge/publication requires final approval. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -18,8 +18,9 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | V0.3B (completed, alpha.2 prerelease) | Betting mechanics | Reviewed provider choice; legal actions, per-player reopening, short blinds, chip-conserving atomic betting transitions |
 | V0.3C (completed, alpha.3 prerelease) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
 | V0.3D (completed, alpha.4 prerelease) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
-| V0.3E (approval required) | Simulator validation and training readiness | Cross-module independent validation, bounded memory/throughput and information-set review; no training authorization implied |
+| V0.3E (development, awaiting review) | Simulator optimization, independent validation and readiness assessment | Profile-led engine-owned trusted path, exact recall contract, bounded equivalence/resource/concurrency evidence and workload-specific targets; no training authorization |
 | V0.3.0 (approval required) | Consolidated simulator release | Full regression, compatibility, evidence preservation and separately approved publication |
+| V0.3F (proposed; separate approval after consolidation) | Visual simulator playground | Separate interface consumes engine authority; no implementation/hosting choice authorized |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
 | V0.5 | Bounded NLHE abstraction and local self-play experiments | Documented abstraction error, resource limits, held-out evaluation; no claim of full-game equilibrium |
 | V0.6 | Offline hand-analysis API and authorized training client | Versioned serialization, validation, integration tests and authorization constraints |
@@ -205,7 +206,8 @@ Final technical/publication approval covers PR #15 head 7c69a04, merged as 57d05
 Python 0.3.0a4 and approved alpha.4 publication use a separate validated release PR.
 [Release notes](release-notes-v0.3d.md) retain publication evidence.
 Preserve all eight historical tags/versions/evidence.
-No V0.3E or V0.4 work is authorized. V0.3E must independently review information sets,
+At alpha.4 publication V0.3E/0.4 remained gated. Separate V0.3E authorization now
+covers the outcome below; V0.4 remains gated. V0.3E must independently review information sets,
 full replay compatibility/resource limits, caller identity/application requirements,
 large-tree/retained-history memory and sustained workloads. It must assess historical
 evaluator/betting audit costs plus this layer's quadratic-per-call/potentially cubic-
@@ -214,7 +216,8 @@ own authorization; measured complete-hand throughput is not strategic performanc
 
 ## V0.3E proposed readiness checklist — planning only
 
-These priorities require separate authorization before implementation. They must
+These historical alpha.4 planning priorities preceded separate V0.3E authorization;
+the investigated outcome is recorded below. They must
 establish workload-specific performance targets, memory limits, correctness criteria
 and unresolved blockers before any consolidated V0.3.0 release or readiness claim.
 
@@ -239,3 +242,39 @@ and unresolved blockers before any consolidated V0.3.0 release or readiness clai
   and transition throughput with equivalent reference/future optimized workloads.
 - Report unresolved limits and measured results without promised speedups or training
   readiness. No V0.3E implementation, optimization or training during alpha.4 publication.
+
+
+## V0.3E authorized development outcome
+
+The earlier V0.3E planning checklist is now investigated within owner-authorized scope.
+[ADR0008](decisions/0008-trusted-execution.md) and [acceptance budgets](acceptance-v0.3e.md)
+precede optimization. Engine-owned handles avoid redundant full-hand reconstruction
+while preserving all existing street/physical checks and audited reference execution.
+No new rule/evaluator, digest/schema change, cache, abstraction or training algorithm.
+
+Equivalent measured targets achieved: checkdown+observations2.443ms, raise after90
+2.620ms, sustained393.53hands/s on stated M4 Max workload. Independent10,000-node/
+1,000-hand evidence, final-only actual replay, exact information contract, memory/RSS
+and bounded concurrent workers are documented in [validation](validation-v0.3e.md).
+[Readiness](training-readiness-v0.3e.md): small-game preparation LIMITED, bounded NLHE
+LIMITED, large-scale solving/training NOT EVALUATED. Histories and resource limits
+remain substantive blockers; simulation throughput is not training throughput.
+
+Package stays0.3.0a4; intended alpha.5 requires final approval, separate release
+preparation and full workflow. Do not begin consolidatedV0.3.0 publication yet.
+
+## Proposed V0.3F — Visual Simulator Playground
+
+Sequence: complete/approve V0.3E, separately publish consolidatedv0.3.0, separately
+approve/implement V0.3F, then begin V0.4 small-game game-theoretic research. Existing
+V0.4 CFR, V0.5 bounded NLHE research and V0.6 official offline API/client scopes remain.
+
+Proposed graphical heads-up table, manual simulated actions, visible cards/stacks/
+pots/board, engine-generated legal controls, event/history inspector and replay
+playback. Clearly label any probability/equity work and scripted demonstration
+opponents as mathematical calculations/scripts, not trained AI. Keep ordinary
+player-visible and privileged inspection modes separate. The interface must call
+engine authority rather than duplicate poker rules. Simulated educational/authorized
+use only. Potential free browser access is an objective, not a deployment decision.
+Actual implementation, hosting, providers, external services and release numbering
+require separate approval. No website/API/playground/deployment is built inV0.3E.
