@@ -1,0 +1,26 @@
+{
+  "baseline": "c3d43df6de2cd7baf006495c295d3e3e89a8a577",
+  "tags": {
+    "refs/tags/v0.1.0": "e3c2eb4ef1553275112246915949f16e2ecf9df7",
+    "refs/tags/v0.1.0^{}": "71c769aff3919c934d1592b9eafbec03e198dc11",
+    "refs/tags/v0.2.0": "f7e6459506ba4327aeb9d0b11584b456902242a3",
+    "refs/tags/v0.2.0^{}": "1f1956abd931bf2325cdf6714154b3c838f8de6c",
+    "refs/tags/v0.2.0-alpha.1": "1183acfd3f631c0e33b3fc64a69c5fc3e41ef56e",
+    "refs/tags/v0.2.0-alpha.1^{}": "b43d78844116d7f7be9b05201a79a9a60b440c9a",
+    "refs/tags/v0.2.0-alpha.2": "e0352d21275500811ac283956f5f2f3303eb6622",
+    "refs/tags/v0.2.0-alpha.2^{}": "e24894f51f0496be85981f1c9483dd5c38ea125f",
+    "refs/tags/v0.2.0-alpha.3": "3f4e4faa64163df7dfddb8aa24c4c40ea1f2f57c",
+    "refs/tags/v0.2.0-alpha.3^{}": "4c1fe83f2a738a83ddd82bdd78673586c5e86380",
+    "refs/tags/v0.3.0-alpha.1": "b5d5a85b7031f29efb21e4fa64088b2bed0c1994",
+    "refs/tags/v0.3.0-alpha.1^{}": "6b850658c28992ad8be96e0b309d22f4815f5da3",
+    "refs/tags/v0.3.0-alpha.2": "4d8b567db5ddd896f3c3725ee83d4b4ba3c8d4f4",
+    "refs/tags/v0.3.0-alpha.2^{}": "887b18291cfcf4b35f82c01dd4b02ebe67cd10e6",
+    "refs/tags/v0.3.0-alpha.3": "e64db080305efe23f137e4261efeb0a4d66c408b",
+    "refs/tags/v0.3.0-alpha.3^{}": "0d2acd496e3bd4f76d7163a61ffc106eaa395eda",
+    "refs/tags/v0.3.0-alpha.4": "6605a7a7be32fe255c99690a2003769966186579",
+    "refs/tags/v0.3.0-alpha.4^{}": "82d27f233b4ddeb0a20dd4a271a29cd97d09db89",
+    "refs/tags/v0.3.0-alpha.5": "c51c031c9a6cc0c468afcd53d5cc69c37a590ae2",
+    "refs/tags/v0.3.0-alpha.5^{}": "c3d43df6de2cd7baf006495c295d3e3e89a8a577"
+  },
+  "purpose": "Preserve all ten annotated tag objects and peeled targets; no tag mutation authorized"
+}

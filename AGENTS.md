@@ -1,12 +1,15 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- V0.3E is technically approved and completed for v0.3.0-alpha.5 (Python0.3.0a5).
-  Approved PR #17 head05fbb15 merged as a4034fd with six commits preserved.
-  Final publication requires a separately validated release-preparation PR, merge
-  commit, final-main CI, annotated tag and Python3.11–3.13 tag CI before prerelease.
-  Preserve nine previous tags/releases, all production, fixtures, reports, references
-  and raw benchmark artifacts. No further optimization or new dependency in publication.
+- V0.3.0 consolidation development/validation is authorized on
+  feature/v0.3.0-consolidation from alpha.5 c3d43df. Keep package0.3.0a5.
+  Scope: cross-module review, focused integration regressions, bounded equivalent
+  workload revalidation, installed wheel/source validation and documentation.
+  Preserve all ten annotated tags/releases and historical reports/fixtures/references/
+  raw artifacts. No redesign or optimization without a confirmed integration defect.
+  Publish incremental commits and a PR with final-head Python3.11–3.13 CI, then STOP
+  for final technical/publication approval before merge/version0.3.0/tag/release.
+  V0.3E is released as alpha.5; its architecture/evidence below remains authoritative.
   HandEngine remains the fully audited reference/untrusted boundary; TrustedHandEngine
   handles inherit engine-owned provenance through supported issuance/actual replay.
   Never trust arbitrary FullHand values merely for immutability. Keep all existing
@@ -24,9 +27,10 @@
   Readiness stays LIMITED for small-game preparation and bounded heads-up research;
   large-scale solving/training NOT EVALUATED / NOT READY. Simulation throughput is
   not training throughput or established strategic decision latency.
-  Consolidated V0.3.0 checklist is planning only. V0.3F follows consolidation and
-  separate approval; V0.4 also needs approval. No consolidation/playground/strategy/
-  training/multiway betting/interface/API/deployment implementation or paid services.
+  Consolidation is review/validation only, not new simulator functionality. V0.3F
+  follows approved consolidation publication and separate approval; V0.4 also needs
+  approval. No playground/strategy/training/multiway betting/interface/API/deployment
+  implementation or paid services.
 - Follow ADR0007: no hidden-derived public identifiers, no raw exceptions in policy
   results, no trusted imported postflop origins in normal execution. Replay recomputes
   evidence and requires explicit private deck; seed alone is insufficient.
