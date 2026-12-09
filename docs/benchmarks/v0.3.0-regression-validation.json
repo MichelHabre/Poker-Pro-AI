@@ -1,0 +1,33 @@
+{
+  "baseline": "c3d43df6de2cd7baf006495c295d3e3e89a8a577",
+  "test_source": "d2da46072c9295bac826c9fc3783f9541c9f8319",
+  "normal": {
+    "3.11.18": "838 passed, 1 deselected in 25.04s",
+    "3.12.16": "838 passed, 1 deselected in 22.81s",
+    "3.13.18": "838 passed, 1 deselected in 24.70s"
+  },
+  "exhaustive": "1 passed, 838 deselected in 24.37s",
+  "five_card_counts": {
+    "0": 1302540,
+    "1": 1098240,
+    "2": 123552,
+    "3": 54912,
+    "4": 10200,
+    "5": 5108,
+    "6": 3744,
+    "7": 624,
+    "8": 40
+  },
+  "total_five_card_hands": 2598960,
+  "ordered_comparison_values": 7462,
+  "strict_mypy": {
+    "production_modules": 30,
+    "scripts": 22,
+    "result": "passed"
+  },
+  "dependency_check": "passed",
+  "retained_normal_tests": 822,
+  "added_integration_cases": 16,
+  "initial_environment_failures": "Auxiliary3.11/3.13 each837passed/1metadatafailure(stale0.2.0); editable installs refreshed and full suites passed. Sandbox sysctl prevented initial tree artifact; rerun with authorized metadata access passed.",
+  "note": "Local verification, not performance benchmark timings. Only3.12 slow suite rerun; no new calibration/resource/concurrency experiment."
+}

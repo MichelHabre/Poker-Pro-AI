@@ -4,6 +4,25 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.3.0 consolidation candidate
+
+Authorized review/validation on feature/v0.3.0-consolidation; **not merged or released**.
+Package remains0.3.0a5. Intended separately approved regular release: v0.3.0 — Poker
+Simulation Engine (Python0.3.0), not production certification or completed poker AI.
+
+- Integrates V0.2 mathematics and V0.3A–E without production/dependency/rule/schema changes.
+- Adds16 focused selected-observation/information→explicit scenario equity/EV→actual
+  betting/refunds/settlement/replay cases; retains all822 existing normal tests.
+- 838 normal tests on local3.11–3.13, retained exhaustive2,598,960/7,462 test,
+  typing30/22, fresh core-only/optional wheel checks and source packaging validation.
+- Bounded1,000-state/100-hand equivalence rerun and unchanged-harness performance
+  recheck; prior expanded memory/concurrency/profiling evidence retained distinctly.
+- Corrects stale current documentation; adds consolidated review, validation,
+  candidate summary, exact future version inventory and publication checklist.
+- Preserves all ten annotated tags and all existing releases and historical tests/references/fixtures/
+  reports/raw artifacts. Readiness stays LIMITED / NOT EVALUATED; V0.3F/V0.4 gated.
+- See [validation](docs/validation-v0.3.0.md) and [candidate summary](docs/release-notes-v0.3.0.md).
+
 ## v0.3.0-alpha.5 — V0.3E (approved prerelease, 2026-12-09)
 
 Final technical/publication approval covers PR #17 head05fbb15, merged as
