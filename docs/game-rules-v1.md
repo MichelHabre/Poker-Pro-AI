@@ -171,3 +171,18 @@ choice, showdown action order or early exposure behavior is introduced. Fold
 termination reveals no hands and needs neither a complete board nor an evaluator.
 Abstract 2–9-player accounting validation does not prove legal multiway histories;
 executable integration remains validated heads-up terminal states only.
+
+## V0.3D lifecycle/replay clarifications (same rules identifier)
+
+Normal full-hand execution derives successive postflop origins from the prior
+validated hand, burns/deals the already specified3/1/1 board and automatically runs
+out when no meaningful response remains. Fold deals no later cards. Settlement
+retains all old refunds across street boundaries and never credits them twice.
+Final absolute ledger remains separate from pre-settlement table balances.
+
+Full-hand IDs/fork-path bindings, event revisions and replay/serialization budgets
+are software provenance/resource conventions, not new poker rules. Public histories
+exclude hole/burn/deck/seed and hidden rank evidence; only required showdown exposure
+is added. See lifecycle-v1.md and replay-format-v1.md. Existing lower-level trusted
+snapshot imports are not a complete full-hand history claim. No tournament, rake,
+multiway betting, extra runout, strategy or house-rule behavior is introduced.

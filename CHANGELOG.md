@@ -4,6 +4,29 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.3D Complete Simulation & Deterministic Replay
+
+Package stays0.3.0a3. Intended alpha.4 / Python0.3.0a4 needs final approval;
+no merge/tag/release or V0.3E/0.4 work yet.
+
+- [ADR0007](docs/decisions/0007-full-hand-replay.md) specifies immutable complete
+  heads-up composition over unchanged betting, settlement and physical contracts.
+- Explicit/caller-private RNG initialization; automatic flop/turn/river burns/deals,
+  all-in runouts and terminal fold/showdown settlement with complete refund ledger.
+- Caller-owned namespace/hand IDs, public-path branch binding and typed public versus
+  privileged events; immutable branches, absolute final balances and fixed safe errors.
+- [Versioned JSON replay](docs/replay-format-v1.md) recomputes authoritative events,
+  checks evaluator compatibility and evidence, supports explicit partial prefixes,
+  rejects tampering/malformed/budget-exceeding records and excludes hidden data from
+  supported selected-observation serialization.
+- Critical review corrected asymmetric encoder/decoder budgets with six regressions.
+  No previously validated production module changed; no rule/provider changes.
+- Local720 normal tests, retained exhaustive hands/comparison ordering, strict typing,
+  both installed-wheel modes, bounded complete trees and seeded independent validation.
+- [Validation/raw measurements](docs/validation-v0.3d.md) distinguish simulation from
+  decision/training performance. Full audit costs can be quadratic per call/cubic
+  per path; no optimization, training, mutable bankroll service or paid services ($0).
+
 ## v0.3.0-alpha.3 — V0.3C (approved prerelease, 2026-12-08)
 
 Final approval at PR #13 head 35ea336; merge

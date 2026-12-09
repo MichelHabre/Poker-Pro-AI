@@ -17,8 +17,8 @@
   Preserve selected winner exposure and all nlhe-cash-v1 conventions.
 - Future policy-facing boundaries must return selected safe error records, never
   raw privileged Python exceptions/evaluator exception chains. Displayed chaining
-  is suppressed today, but internal exception context may remain. V0.3D must implement
-  public refund-provenance completeness and complete hand/application identities.
+  is suppressed today, but internal exception context may remain. Full-hand public boundaries now return safe enums and provenance completeness.
+  Caller-owned hand identities exist; mutable external application ledgers remain out of scope.
 - ADR 0005 is approved for PP-owned heads-up betting rules, legality, transitions,
   accounting and observations; preserve bounded source/fixture selection evidence.
   PokerKit remains evaluation and research comparison only; no full production

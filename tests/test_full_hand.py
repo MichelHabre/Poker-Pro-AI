@@ -550,3 +550,15 @@ def test_parsing_resource_failure_is_safe_budget_error(payload):
 
 def test_duplicate_keys_remain_malformed_not_supported_evidence():
     assert load_private_replay(ENGINE,'{"schema":1,"schema":1,"rules":"nlhe-cash-v1","record":null}').error is HandError.MALFORMED_REPLAY
+
+
+@pytest.mark.parametrize('name',['fold','checkdown'])
+def test_preserved_python312_replay_fixtures_on_supported_runtime(name):
+    from pathlib import Path
+    from scripts.hand_workloads import ENGINE as fixture_engine
+    text=(Path(__file__).parent/'fixtures'/f'full_hand_v1_{name}.json').read_text()
+    outcome=load_private_replay(fixture_engine,text)
+    assert outcome.error is None and outcome.states[-1].settlement is not None
+    assert dump_private_replay(fixture_engine,outcome.states[-1]).text==text.strip()
+    assert outcome.states[-1].metadata.runtime=='CPython 3.12.16'
+    assert sum(e.final_stack for e in outcome.states[-1].settlement.entries)==400

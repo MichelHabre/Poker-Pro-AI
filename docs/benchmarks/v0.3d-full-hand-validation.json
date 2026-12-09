@@ -1,0 +1,84 @@
+{
+  "source_revision": "7ee0444e9882e5d69959e8eb397599451eccea0f",
+  "source_tree_status": "?? docs/benchmarks/v0.3d-full-hand-validation.json",
+  "source_sha256": {
+    "src/poker_pro_ai/core/hand_engine.py": "b9ccedbb8041fba75e9746a58edbacce0d2a7a634ee3fc6c92b8fad98792e653",
+    "src/poker_pro_ai/core/hand_replay.py": "90f82a329281f28457fef93bb2e0346d7510c4d8f268008d9c068ba74147d795",
+    "src/poker_pro_ai/core/hand_types.py": "df042877e036034d1ad7add266105f9fdd33b0646326b660ce1cfb6282f0fa3a",
+    "scripts/validate_full_hand.py": "dcef5373be10c6bfe434da317a204f75c5f4628bb2dfc291cf30ba28f6bd6a4f",
+    "scripts/hand_workloads.py": "dc258cc627d20ed5ce6fe7e3b03b59e7b764ac20fc7dab727332f837ba8c19ec",
+    "tests/reference/full_hand.py": "ace01187cdef97c9615d8ab89d2399f0ead8170c0d2d1c27c6817eccae433ff1"
+  },
+  "bounded": {
+    "max_starting_stack": 3,
+    "deck_seeds": [
+      17,
+      29
+    ],
+    "configuration_count": 36,
+    "nodes": 220,
+    "accepted_edges": 184,
+    "rejected_requests": 228,
+    "complete_hands": 144,
+    "terminal_reasons": {
+      "last-player": 76,
+      "showdown": 68
+    },
+    "complete_replay_comparisons": 144,
+    "max_player_actions": 9,
+    "node_budget": 20000
+  },
+  "randomized": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "hands_per_seed": 5,
+    "complete_hands": 100,
+    "accepted_actions": 395,
+    "rejected_requests": 1185,
+    "sibling_wrong_branch_rejections": 96,
+    "replay_comparisons_including_two_partial_siblings": 292,
+    "terminal_reasons": {
+      "last-player": 36,
+      "showdown": 64
+    },
+    "decision_streets": {
+      "preflop": 171,
+      "flop": 76,
+      "turn": 74,
+      "river": 74
+    },
+    "max_player_actions": 8,
+    "action_budget_per_hand": 64,
+    "stack_range": [
+      1,
+      40
+    ],
+    "deck_seed_range": [
+      0,
+      2147483647
+    ],
+    "selection": "index%4: passive, maximum available wager, fold, private-seeded descriptor/amount. Research coverage, no strategy."
+  },
+  "seconds": 5.208015499985777,
+  "limits": "Finite heads-up full-hand trees and100 sampled hands; no exhaustive NLHE/multiway/training claim. Independent primitive cashflow/card-consumption checks and existing independent best-of21 evaluator/per-chip payouts. Every accepted boundary plus all card/spending/refund event evidence checked; replay reconstructs terminal paths and random sibling prefixes."
+}
