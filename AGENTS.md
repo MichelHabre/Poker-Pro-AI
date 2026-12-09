@@ -1,19 +1,22 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- V0.3.0 consolidation development/validation is authorized on
-  feature/v0.3.0-consolidation from alpha.5 c3d43df. Keep package0.3.0a5.
-  Scope: cross-module review, focused integration regressions, bounded equivalent
-  workload revalidation, installed wheel/source validation and documentation.
-  Preserve all ten annotated tags, nine existing GitHub releases and historical
-  reports/fixtures/references/raw artifacts. No redesign or optimization without a confirmed integration defect.
-  Publish incremental commits and a PR with final-head Python3.11–3.13 CI, then STOP
-  for final technical/publication approval before merge/version0.3.0/tag/release.
-  V0.3E is released as alpha.5; its architecture/evidence below remains authoritative.
-  Consolidation has838 normal tests (822 retained+16 analysis/simulation/replay cases),
-  unchanged production and schemas; see docs/validation-v0.3.0.md and the exact future
-  version inventory docs/version-alignment-v0.3.0.md. Preserve common-pot equity versus
-  contribution-layer payouts and current-decision EV versus whole-hand profit.
+- V0.3.0 consolidation is technically approved for official regular publication.
+  Approved PR #19 head46107b8 merged as365782c, preserving four incremental commits.
+  Release preparation aligns current metadata/assertions/wheel configuration to0.3.0
+  and documentation only. No production/dependency/evaluator/rule/schema changes or
+  further optimization. Require validated separate PR, history-preserving merge,
+  final-main CI, annotated v0.3.0 and Python3.11–3.13 tag CI before regular release.
+  Preserve ten historical annotated tags, nine existing release records, all earlier
+  commits/PRs/reports/fixtures/references/specifications/raw benchmark evidence.
+  Keep V0.1 tag without creating an unrelated retroactive release. No force-push,
+  squash, history rewriting, moved tags, registry publication or implicit license.
+  Consolidation retains838 normal tests (822+16 integration cases), exhaustive
+  2,598,960 hands/7,462 ordered values and typing30 modules/22 scripts.
+  See docs/release-notes-v0.3.0.md and original docs/validation-v0.3.0.md.
+  Common-pot equity is distinct from contribution-layer payouts; current-decision
+  EV is distinct from whole-hand profit. Regular pre-1.0 release consolidates the
+  supported simulator, not production certification, professional strategy or AI.
   HandEngine remains the fully audited reference/untrusted boundary; TrustedHandEngine
   handles inherit engine-owned provenance through supported issuance/actual replay.
   Never trust arbitrary FullHand values merely for immutability. Keep all existing
@@ -31,9 +34,9 @@
   Readiness stays LIMITED for small-game preparation and bounded heads-up research;
   large-scale solving/training NOT EVALUATED / NOT READY. Simulation throughput is
   not training throughput or established strategic decision latency.
-  Consolidation is review/validation only, not new simulator functionality. V0.3F
-  follows approved consolidation publication and separate approval; V0.4 also needs
-  approval. No playground/strategy/training/multiway betting/interface/API/deployment
+  V0.3F Visual Simulator Playground is next after consolidation publication and
+  separate scope/stack/numbering/hosting/deployment approval; V0.4 also needs approval.
+  Proposed play/spectate/inspect modes use simulated chips and engine authority only. No playground/strategy/training/multiway betting/interface/API/deployment
   implementation or paid services.
 - Follow ADR0007: no hidden-derived public identifiers, no raw exceptions in policy
   results, no trusted imported postflop origins in normal execution. Replay recomputes

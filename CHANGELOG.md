@@ -4,24 +4,28 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — V0.3.0 consolidation candidate
+## v0.3.0 — Poker Simulation Engine (approved regular release, 2026-12-09)
 
-Authorized review/validation on feature/v0.3.0-consolidation; **not merged or released**.
-Package remains0.3.0a5. Intended separately approved regular release: v0.3.0 — Poker
-Simulation Engine (Python0.3.0), not production certification or completed poker AI.
+Final owner technical/publication approval covers PR #19 head46107b8, merged as
+365782c764872b765a3a576c52c6a5e5c2d7ae4e with four incremental commits preserved.
+Separate validated release preparation aligns Python **0.3.0**, current assertions,
+both wheel modes and documentation only. No production changes, dependencies,
+evaluator/rule/schema changes or optimizations. Regular pre-1.0 consolidation is
+not production certification or completed strategic AI.
 
-- Integrates V0.2 mathematics and V0.3A–E without production/dependency/rule/schema changes.
-- Adds16 focused selected-observation/information→explicit scenario equity/EV→actual
-  betting/refunds/settlement/replay cases; retains all822 existing normal tests.
-- 838 normal tests on local3.11–3.13, retained exhaustive2,598,960/7,462 test,
-  typing30/22, fresh core-only/optional wheel checks and source packaging validation.
-- Bounded1,000-state/100-hand equivalence rerun and unchanged-harness performance
-  recheck; prior expanded memory/concurrency/profiling evidence retained distinctly.
-- Corrects stale current documentation; adds consolidated review, validation,
-  candidate summary, exact future version inventory and publication checklist.
-- Preserves all ten annotated tags and all existing releases and historical tests/references/fixtures/
-  reports/raw artifacts. Readiness stays LIMITED / NOT EVALUATED; V0.3F/V0.4 gated.
-- See [validation](docs/validation-v0.3.0.md) and [candidate summary](docs/release-notes-v0.3.0.md).
+- Integrates V0.2 mathematics and V0.3A–E; adds16 integration cases, retains822 prior
+  normal cases:838 normal tests, exhaustive2,598,960/7,462, typing30/22, Python3.11–3.13.
+- Selected observations/information, explicit scenario equity/EV, actual actions,
+  refunds/settlement/final balances and audited/trusted actual replay compose.
+- Both installed-wheel modes and source archive/rebuilt-wheel checks; durable
+  replay fixtures and historical evidence preserved with original metadata.
+- Consolidation reruns1,000-state/100-hand equivalence and unchanged-harness bounded
+  performance; larger historical resource/concurrency/profile evidence not rerun.
+- Readiness stays LIMITED / NOT EVALUATED; V0.3F next after separate approval,
+  proposed simulated-chip play/spectate/inspect UI, no implementation/deployment now.
+- [Release notes](docs/release-notes-v0.3.0.md), [original validation](docs/validation-v0.3.0.md)
+  and [official regular release](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0)
+  preserve exact preparation PR/final commit/main/tag CI and all material limits.
 
 ## v0.3.0-alpha.5 — V0.3E (approved prerelease, 2026-12-09)
 

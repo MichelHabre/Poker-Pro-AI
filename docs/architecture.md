@@ -8,8 +8,10 @@ V0.3C settlement is completed as v0.3.0-alpha.3 (Python 0.3.0a3); ADR 0006 is ap
 V0.3D complete heads-up orchestration/replay is approved as v0.3.0-alpha.4
 (Python 0.3.0a4); ADR 0007 and lifecycle/replay schema 1 are approved.
 V0.3E is published as alpha.5 (Python0.3.0a5); ADR0008 is approved. V0.3.0
-consolidation is an authorized development/validation candidate, not merged/released;
-metadata remains0.3.0a5. See [consolidated validation](validation-v0.3.0.md).
+consolidation has final technical/publication approval as the regular release,
+Python0.3.0. Release preparation changes metadata/current docs only; source remains
+identical to approved46107b8. See [release notes](release-notes-v0.3.0.md) and
+[original consolidated validation](validation-v0.3.0.md).
 No strategic intelligence is implemented.
 Card/deck/evaluator and showdown-scenario contracts exist. V0.3A adds typed game-state and action contracts; strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system
@@ -332,7 +334,7 @@ bounded scope; alpha.5 uses Python0.3.0a5. Consolidation review/validation is no
 separately authorized without production changes;
 no V0.3F/V0.4 implementation. See [review](review-v0.3.0.md).
 
-## V0.3.0 consolidation candidate
+## V0.3.0 approved consolidated simulator
 
 Production and public contracts are byte-identical to alpha.5; this milestone adds
 cross-module tests, bounded revalidation and coherent current documentation, not
@@ -344,6 +346,8 @@ whole-hand profit. No policy infers private opponents or action recommendations.
 
 Both replay contracts and exact DecisionInformation1 remain unchanged. Expanded
 historical evidence remains separate from consolidation reruns. Readiness is not
-upgraded; no strategy/training/production-certification claim. Keep0.3.0a5 until
-separately approved [version preparation](version-alignment-v0.3.0.md); validated
-feature PR requires final approval before merge/tag/release. V0.3F is separately gated.
+upgraded; no strategy/training/production-certification claim. Final approval covers
+PR #19 merge365782c and separate version0.3.0 preparation using the preserved
+[inventory](version-alignment-v0.3.0.md). Official release records exact final-main/
+tag CI. V0.3F is next under separate approval, consuming engine authority without
+duplicated rules; no UI/API/hosting or V0.4 implementation in publication.
