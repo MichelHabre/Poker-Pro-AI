@@ -1,8 +1,9 @@
-# Consolidated V0.3.0 candidate — validation and publication checklist
+# Consolidated V0.3.0 — approved validation and publication checklist
 
-Development/validation scope approved2026-12-09 from alpha.5 c3d43df. The candidate
-keeps Python0.3.0a5; intended regular v0.3.0/Python0.3.0 requires separate final
-technical/publication approval. No merge, bump, tag or release authorized yet.
+Final technical/publication approval granted2026-12-09. PR #19 head46107b8 merged
+as365782c with all four commits preserved. Approved release preparation aligns current
+metadata to0.3.0 only; earlier candidate tests/measurements retain0.3.0a5 provenance.
+Regular pre-1.0 release is not production certification or completed strategic AI.
 
 - [x] Separate consolidation scope approval; feature/v0.3.0-consolidation.
 - [x] Cross-module architecture/integration review: V0.2 mathematics plus contracts,
@@ -25,21 +26,21 @@ technical/publication approval. No merge, bump, tag or release authorized yet.
       evaluation and equivalent configuration; separate raw artifacts, no optimization.
 - [x] Current README/changelog/instructions/architecture/roadmap consistency; preserve
       historical reports/specifications and LIMITED / NOT EVALUATED readiness.
-- [x] Future [version-alignment inventory](version-alignment-v0.3.0.md); no bump yet.
+- [x] Preserved [version-alignment inventory](version-alignment-v0.3.0.md);
+      approved metadata/assertion/wheel/smoke alignment to0.3.0.
 - [x] Ten historical annotated tags/targets, all nine existing release records, original production,
       tests, references, fixtures, scripts, reports and raw evidence preserved.
 - [x] Record HU/history/resource/trust/evaluator/replay/license/strategic-latency
       limits; no production certification or trained-intelligence claims.
 
-Final-head CI is a dynamic post-commit gate: verify all six branch/PR jobs before
-review completion. Exact head, run links and results are recorded in the PR after
-the final commit, rather than claiming those future results inside that commit.
+- [x] All six approved-head branch/PR checks verified: branch48366788339 and
+      PR48366802891;838 normal cases per runtime, both wheels, typing/exhaustive.
+- [x] Separate final technical/publication approval and history-preserving PR #19 merge.
 
-- [ ] Obtain separate final technical and publication approval.
-- [ ] Separately approved release-preparation PR: align current version references,
-      validate, history-preserving merge and final-main CI.
-- [ ] Annotated v0.3.0 tag at validated main; Python3.11–3.13 tag CI; regular GitHub
-      release with exact evidence. No package-registry publication.
+Post-commit release-preparation head/merge, final-main CI, annotated v0.3.0 target,
+tag CI3.11–3.13 and regular publication are verified in sequence. Their exact IDs and
+results are recorded in the [official release](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0)
+after completion, not inferred from older green checks. No package-registry publication.
 
 V0.3A–E remain separately preserved prereleases. After approved consolidated
 publication, **V0.3F Visual Simulator Playground is next**, separately gated for

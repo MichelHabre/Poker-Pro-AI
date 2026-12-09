@@ -174,3 +174,16 @@ DecisionInformation1 are approved within bounded preparation scope, not unrestri
 training readiness. No new optimization/dependency or production mechanics in release
 preparation. ConsolidatedV0.3.0 checklist and V0.3F roadmap remain planning only;
 V0.4 still needs approval. Official alpha.5 release record retains post-commit IDs/CI.
+
+## Approved V0.3.0 regular publication
+
+Owner final approval covers PR #19 head46107b8, merge365782c preserving four commits.
+Use separate release-preparation PR for Python0.3.0 metadata/assertions/both wheels/
+smoke example/current docs only. Preserve all production/tests (except version
+assertion), historical reports/specifications/ADRs/fixtures/raw artifacts and ten old
+tags/nine releases; V0.1 remains a tag without an unrelated retroactive release.
+Require all exact-head checks before merge, successful final-main CI before annotated
+v0.3.0, then Python3.11–3.13 tag CI before a regular release (not prerelease).
+Record exact post-commit PR/commit/CI IDs in the official release. No PyPI, production
+changes, optimization, license selection, V0.3F/hosting/API or V0.4 in publication.
+V0.3F is next under separate scope/stack/numbering/hosting/deployment approval.

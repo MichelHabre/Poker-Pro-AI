@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidation development/validation is authorized as a candidate, but merge/versioning/publication and later milestones require separate approval. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidated V0.3.0 is approved for regular publication (Python0.3.0); later milestones require separate approval. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | V0.3C (completed, alpha.3 prerelease) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
 | V0.3D (completed, alpha.4 prerelease) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
 | V0.3E (completed, alpha.5 prerelease) | Simulator optimization, independent validation and readiness assessment | Profile-led engine-owned trusted path, exact recall contract, bounded equivalence/resource/concurrency evidence and workload-specific targets; no training authorization |
-| V0.3.0 (consolidation candidate, review pending) | Consolidated simulator without new production features; package remains0.3.0a5 | 838 normal tests, retained exhaustive validation, cross-module review, bounded equivalence/performance, packaging/history preservation; final PR CI and separate final technical/publication approval |
+| V0.3.0 (completed, approved regular release) | Consolidated simulator without new production features; Python0.3.0 | 838 normal tests, exhaustive mathematics, integration review, bounded equivalence/performance, packaging/history preservation; approved PR #19 merge365782c and separately validated release preparation/main/tag CI |
 | V0.3F (proposed; separate approval after consolidation) | Visual simulator playground | Separate interface consumes engine authority; no implementation/hosting choice authorized |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
 | V0.5 | Bounded NLHE abstraction and local self-play experiments | Documented abstraction error, resource limits, held-out evaluation; no claim of full-game equilibrium |
@@ -265,32 +265,37 @@ with all six commits preserved. Alpha.5 uses Python0.3.0a5 through a separately
 validated release-preparation PR. [Release notes](release-notes-v0.3e.md) retain
 post-commit publication evidence. [Consolidation checklist](release-v0.3.0-checklist.md)
 now records the separately authorized consolidation review/validation below.
-Final merge/versioning/publication still requires separate approval.
+At alpha.5 publication, consolidation still required separate approval; final
+technical/publication approval has now been granted for V0.3.0 below.
 
-## V0.3.0 consolidation candidate — authorized review/validation
+## V0.3.0 completed — approved regular release
 
-All five V0.3 prereleases remain separately published. Consolidation starts from
-alpha.5 c3d43df, keeps0.3.0a5 and all production/rules/contracts/dependencies unchanged.
-[Validation](validation-v0.3.0.md), [critical review](review-v0.3.0.md),
-[candidate summary](release-notes-v0.3.0.md), [checklist](release-v0.3.0-checklist.md)
-and [version inventory](version-alignment-v0.3.0.md) record838 normal tests, retained
-exhaustive mathematics, focused analysis/simulation/replay integration, bounded reruns,
-packaging and historical preservation. Final-head branch/PR CI and separate final
-technical/publication approval precede merge, version0.3.0, annotated tag or release.
-A regular pre-1.0 release would consolidate the simulator, not certify strategy or
-production service readiness. LIMITED / NOT EVALUATED assessments remain unchanged.
+All five V0.3 prereleases remain preserved. Consolidation starts from alpha.5 c3d43df;
+PR #19 approved head46107b8 merged as365782c with four commits intact. Final approval
+authorizes separate validated Python0.3.0 release preparation, history-preserving
+merge, final-main CI, annotated tag, tag CI and regular GitHub release. Production,
+rules, contracts, dependencies and historical evidence remain unchanged.
 
-After approved consolidation publication, **V0.3F Visual Simulator Playground is
-next**, separately gated below; V0.4 research also requires applicable approval.
-No new features, optimizations, UI/API/hosting or training during consolidation.
+[Original validation](validation-v0.3.0.md), [critical review](review-v0.3.0.md),
+[release summary](release-notes-v0.3.0.md), [checklist](release-v0.3.0-checklist.md)
+and preserved [alignment inventory](version-alignment-v0.3.0.md) distinguish candidate
+measurements from post-commit publication records.838 normal tests, exhaustive hand
+ranking, both wheels/source archive and strict typing retain bounded research scope.
+A regular pre-1.0 release consolidates the simulator; it does not certify strategy
+or production service readiness. LIMITED / NOT EVALUATED assessments stay unchanged.
+
+**V0.3F Visual Simulator Playground is next after publication and separate approval**.
+No new optimization, UI/API/hosting, V0.4 research or training during publication.
 
 ## Proposed V0.3F — Visual Simulator Playground
 
-Planning sequence: alpha.5 is published; finish consolidation review/validation,
-separately approve/publish v0.3.0, then separately approve/implement V0.3F; begin V0.4 small-game research only under applicable approval. Existing
+Planning sequence: publish approved consolidated v0.3.0, then separately approve
+and implement V0.3F; begin V0.4 small-game research only under applicable approval. Existing
 V0.4 CFR, V0.5 bounded NLHE research and V0.6 official offline API/client scopes remain.
 
-Proposed graphical heads-up table, manual simulated actions, visible cards/stacks/
+Proposed browser-accessible graphical heads-up table; play against scripted
+demonstration opponents, spectate simulated hands, inspect calculations/replay; all
+chips simulated. Manual simulated actions, visible cards/stacks/
 pots/board, engine-generated legal controls, event/history inspector and replay
 playback. Clearly label any probability/equity work and scripted demonstration
 opponents as mathematical calculations/scripts, not trained AI. Keep ordinary
