@@ -37,7 +37,7 @@ test('startup repeated resets ignore old initialize finalizers, replies and work
  expect(await page.evaluate(()=>(window as any).pp.view.commands)).toBe(0);
 });
 for(const op of ['action','analysis','replay','new'])test(`reset during pending ${op} rejects old continuations and clears discarded visuals`,async({page})=>{
- await controlled(page);await ready(page);
+ await controlled(page);await ready(page);const initialSeed=await page.locator('#seed').inputValue();
  await page.evaluate(op=>{const w=window as any;w.gate.hold.add(op);
   if(op==='new'){document.getElementById('new-hand')!.click();return;}
   const v=w.pp.view;const payload=op==='action'?{binding:v.binding,kind:'call',amount:1}:op==='replay'?{partial:true}:{method:'none'};
@@ -45,6 +45,7 @@ for(const op of ['action','analysis','replay','new'])test(`reset during pending 
  },op);
  await barrier(page,op);await page.evaluate(()=>{(window as any).gate.hold.add('boot');});
  await page.locator('#reset').click();await barrier(page,'boot');await empty(page);
+ if(op==='new')await expect(page.locator('#seed')).toHaveValue(initialSeed);
  await page.evaluate(()=>{(document.getElementById('seed') as HTMLInputElement).value='700';});
  await release(page,op);await page.evaluate(()=>{(window as any).gate.workers[0].onerror(new ErrorEvent('error'));});
  await empty(page);expect(await page.locator('#seed').inputValue()).toBe('700');
