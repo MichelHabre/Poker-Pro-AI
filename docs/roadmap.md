@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); later submilestones require separate approval. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E requires separate approval. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | V0.3A (completed, alpha.1 prerelease) | Game-state architecture and simulator feasibility | Immutable contracts, formal cash rules, hidden-information projection, bounded independently derived fixtures, measured prototypes; owner-approved further hybrid investigation, no production simulator |
 | V0.3B (completed, alpha.2 prerelease) | Betting mechanics | Reviewed provider choice; legal actions, per-player reopening, short blinds, chip-conserving atomic betting transitions |
 | V0.3C (completed, alpha.3 prerelease) | Pot construction and payouts | Main/side-pot eligibility, unmatched returns, ties, multi-odd-chip convention, conservation and independent reference checks |
-| V0.3D (development, awaiting review) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
+| V0.3D (completed, alpha.4 prerelease) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
 | V0.3E (approval required) | Simulator validation and training readiness | Cross-module independent validation, bounded memory/throughput and information-set review; no training authorization implied |
 | V0.3.0 (approval required) | Consolidated simulator release | Full regression, compatibility, evidence preservation and separately approved publication |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
@@ -157,7 +157,8 @@ still trusted; covered gross wagers are not a complete whole-hand refund ledger.
 heads-up fold trees and manually prepared river integration. No full reachability,
 automatic progression, full system replay, strategy or training authorization.
 Final technical/publication approval is granted; alpha.3 uses Python 0.3.0a3.
-V0.3D implementation requires separate approval. Future V0.3E must evaluate
+At alpha.3 publication V0.3D required separate approval; it is now completed below.
+Future V0.3E must evaluate
 existing evaluator/history-audit candidates; this milestone does not optimize them.
 
 
@@ -166,7 +167,9 @@ existing evaluator/history-audit candidates; this milestone does not optimize th
 V0.3C is completed; [ADR 0006](decisions/0006-settlement-accounting.md) is approved.
 The [official alpha.3 prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.3)
 records final release commit, release-preparation PR and verified main/tag CI.
-Future V0.3D requires separate implementation approval and must address:
+Historical requirements recorded at alpha.3 publication; the approved V0.3D
+outcome below resolves these within heads-up scope, excluding mutable external
+bankroll application:
 
 - Complete immutable hand lifecycle; automatic preflop/flop/turn/river progression.
 - Explicit correct burn/community-card consumption and automatic all-in runouts.
@@ -184,11 +187,11 @@ Future V0.3D requires separate implementation approval and must address:
   exceptions or evaluator exception chains. Current settlement suppresses displayed
   chaining, but Python internal exception context may still exist.
 
-This list is a design gate, not an implementation or readiness claim. No V0.3D
-functionality or performance optimization is introduced during publication.
+This historical list remains a record of the design gate; it is not a training-
+readiness claim. No algorithm change or optimization is introduced during alpha.4 publication.
 
 
-## V0.3D authorized development outcome
+## V0.3D completed — alpha.4 prerelease
 
 [ADR0007](decisions/0007-full-hand-replay.md) implements the previously proposed
 requirements within heads-up scope: full immutable progression/runout/settlement,
@@ -198,11 +201,41 @@ selected safe errors and bounded deterministic replay. See [lifecycle](lifecycle
 Normal execution no longer depends on trusted caller postflop origins; the standalone
 lower-level import boundary remains available without a full-hand provenance claim.
 
-Package stays0.3.0a3. Proposed v0.3.0-alpha.4 needs final approval after feature PR
-and successful final-head CI. Preserve all eight historical tags/versions/evidence.
+Final technical/publication approval covers PR #15 head 7c69a04, merged as 57d0553.
+Python 0.3.0a4 and approved alpha.4 publication use a separate validated release PR.
+[Release notes](release-notes-v0.3d.md) retain publication evidence.
+Preserve all eight historical tags/versions/evidence.
 No V0.3E or V0.4 work is authorized. V0.3E must independently review information sets,
 full replay compatibility/resource limits, caller identity/application requirements,
 large-tree/retained-history memory and sustained workloads. It must assess historical
 evaluator/betting audit costs plus this layer's quadratic-per-call/potentially cubic-
 path audits before any training-readiness claim. Optimizations/training require their
 own authorization; measured complete-hand throughput is not strategic performance.
+
+## V0.3E proposed readiness checklist — planning only
+
+These priorities require separate authorization before implementation. They must
+establish workload-specific performance targets, memory limits, correctness criteria
+and unresolved blockers before any consolidated V0.3.0 release or readiness claim.
+
+- Investigate a separately validated trusted internal transition path, incremental
+  validation/bindings, shared histories and bounded replay materialization. Preserve
+  fully audited execution as the reference and external/untrusted boundary. Immutable
+  caller-constructed FullHand objects are not automatically trusted. Do not simply
+  disable checks. Independently establish equivalence of legality, transitions,
+  cards, refunds, observations, errors, payouts and replay.
+- Profile representative complete-hand and branching workloads before selecting any
+  HandEvaluator optimization. Determine whether historical ~95% evaluator cost still
+  applies per workload. Preserve independent seven-card validation, all 7,462 values,
+  exhaustive five-card validation and deterministic representative-card semantics.
+- Specify a legitimate observation-based information-set contract with perfect recall
+  for the selected game representation. Operational hand IDs, branch labels,
+  revisions and replay metadata are not automatically strategic information sets;
+  strategically equivalent independent hands must not differ solely by operational IDs.
+  No CFR or strategic policies are authorized.
+- Plan bounded large-tree, sibling-branch, long-history, concurrent-independent-hand,
+  replay-budget, retained-state and actual process RSS experiments. Check private RNG
+  ownership and deterministic evaluator compatibility. Measure sustained complete-hand
+  and transition throughput with equivalent reference/future optimized workloads.
+- Report unresolved limits and measured results without promised speedups or training
+  readiness. No V0.3E implementation, optimization or training during alpha.4 publication.

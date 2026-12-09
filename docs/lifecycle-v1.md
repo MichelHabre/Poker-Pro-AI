@@ -1,6 +1,6 @@
 # Full-hand lifecycle and event history — schema 1
 
-V0.3D development; awaiting review. Implements nlhe-cash-v1 heads-up cash only,
+Approved V0.3D specification for v0.3.0-alpha.4. Implements nlhe-cash-v1 heads-up cash only,
 zero rake, single board/deck, integer chips and existing <=2^63-1 supply. General
 2–9-player settlement remains independently available; this is not multiway betting.
 See [ADR 0007](decisions/0007-full-hand-replay.md). No older schema is replaced.
