@@ -1,0 +1,88 @@
+{
+  "package_version": "0.3.0a5",
+  "wheel": "/tmp/pp-v030-wheel/poker_pro_ai-0.3.0a5-py3-none-any.whl",
+  "isolation": "fresh --without-pip venvs; -I; no source paths; no-index local wheel installs; core mode before optional dependency",
+  "results": [
+    {
+      "runtime": "Python 3.11.18",
+      "evaluation": false,
+      "command": [
+        "/tmp/pp-v030-clean-311/bin/python",
+        "-I",
+        "scripts/smoke_distribution.py",
+        "--expected-version",
+        "0.3.0a5"
+      ],
+      "result": "Wheel smoke passed: version=0.3.0a5, evaluation=False, package=/private/tmp/pp-v030-clean-311/lib/python3.11/site-packages/poker_pro_ai",
+      "dependency_check": "passed"
+    },
+    {
+      "runtime": "Python 3.11.18",
+      "evaluation": true,
+      "command": [
+        "/tmp/pp-v030-clean-311/bin/python",
+        "-I",
+        "scripts/smoke_distribution.py",
+        "--expected-version",
+        "0.3.0a5",
+        "--evaluation"
+      ],
+      "result": "Wheel smoke passed: version=0.3.0a5, evaluation=True, package=/private/tmp/pp-v030-clean-311/lib/python3.11/site-packages/poker_pro_ai",
+      "dependency_check": "passed"
+    },
+    {
+      "runtime": "Python 3.12.16",
+      "evaluation": false,
+      "command": [
+        "/tmp/pp-v030-clean-312/bin/python",
+        "-I",
+        "scripts/smoke_distribution.py",
+        "--expected-version",
+        "0.3.0a5"
+      ],
+      "result": "Wheel smoke passed: version=0.3.0a5, evaluation=False, package=/private/tmp/pp-v030-clean-312/lib/python3.12/site-packages/poker_pro_ai",
+      "dependency_check": "passed"
+    },
+    {
+      "runtime": "Python 3.12.16",
+      "evaluation": true,
+      "command": [
+        "/tmp/pp-v030-clean-312/bin/python",
+        "-I",
+        "scripts/smoke_distribution.py",
+        "--expected-version",
+        "0.3.0a5",
+        "--evaluation"
+      ],
+      "result": "Wheel smoke passed: version=0.3.0a5, evaluation=True, package=/private/tmp/pp-v030-clean-312/lib/python3.12/site-packages/poker_pro_ai",
+      "dependency_check": "passed"
+    },
+    {
+      "runtime": "Python 3.13.18",
+      "evaluation": false,
+      "command": [
+        "/tmp/pp-v030-clean-313/bin/python",
+        "-I",
+        "scripts/smoke_distribution.py",
+        "--expected-version",
+        "0.3.0a5"
+      ],
+      "result": "Wheel smoke passed: version=0.3.0a5, evaluation=False, package=/private/tmp/pp-v030-clean-313/lib/python3.13/site-packages/poker_pro_ai",
+      "dependency_check": "passed"
+    },
+    {
+      "runtime": "Python 3.13.18",
+      "evaluation": true,
+      "command": [
+        "/tmp/pp-v030-clean-313/bin/python",
+        "-I",
+        "scripts/smoke_distribution.py",
+        "--expected-version",
+        "0.3.0a5",
+        "--evaluation"
+      ],
+      "result": "Wheel smoke passed: version=0.3.0a5, evaluation=True, package=/private/tmp/pp-v030-clean-313/lib/python3.13/site-packages/poker_pro_ai",
+      "dependency_check": "passed"
+    }
+  ]
+}

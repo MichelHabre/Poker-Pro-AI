@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "package_version": "0.3.0a5",
+  "source_archive": "/tmp/pp-v030-final-sdist/poker_pro_ai-0.3.0a5.tar.gz",
+  "source_checked_files": 162,
+  "check": "Every required source/doc/raw-artifact/script/test/fixture/notice byte matched checkout; source rebuilt wheel has exactly30 Python modules, PEP561 marker, correct metadata, no mandatory dependencies/no implicit license",
+  "rebuilt_wheel": "/tmp/pp-v030-from-sdist-wheel/poker_pro_ai-0.3.0a5-py3-none-any.whl",
+  "isolated_sdist_wheel_results": [
+    "Wheel smoke passed: version=0.3.0a5, evaluation=False, package=/private/tmp/pp-v030-sdist-installed/lib/python3.12/site-packages/poker_pro_ai",
+    "Wheel smoke passed: version=0.3.0a5, evaluation=True, package=/private/tmp/pp-v030-sdist-installed/lib/python3.12/site-packages/poker_pro_ai"
+  ],
+  "fixtures_sha256": {
+    "tests/fixtures/full_hand_v1_fold.json": "ccfbcdd759c05caa5fc1605e7d0e109dfa86e5339926cbd8129f201e4af6c66e",
+    "tests/fixtures/full_hand_v1_checkdown.json": "f0b169fd9226bfcaa650df45c37d21a5a563db7c0bc3cceeb3f00f71725df5ae"
+  },
+  "notes": "Final source archive regenerated after this report; this file does not contain an archive self-hash. No package registry/network needed."
+}
