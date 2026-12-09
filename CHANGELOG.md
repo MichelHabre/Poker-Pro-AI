@@ -4,10 +4,14 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — V0.3D Complete Simulation & Deterministic Replay
+## v0.3.0-alpha.4 — V0.3D (approved prerelease, 2026-12-08)
 
-Package stays0.3.0a3. Intended alpha.4 / Python0.3.0a4 needs final approval;
-no merge/tag/release or V0.3E/0.4 work yet.
+Final technical/publication approval covers PR #15 head 7c69a04, merged as
+57d0553 with all five incremental commits intact. Python **0.3.0a4** metadata,
+assertions and both CI wheel modes are aligned in a separate release-preparation PR.
+[Release notes](docs/release-notes-v0.3d.md) and the
+[official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.4)
+retain final release commit, PRs and main/tag CI evidence. V0.3E/0.4 remain gated.
 
 - [ADR0007](docs/decisions/0007-full-hand-replay.md) specifies immutable complete
   heads-up composition over unchanged betting, settlement and physical contracts.
@@ -21,7 +25,7 @@ no merge/tag/release or V0.3E/0.4 work yet.
   supported selected-observation serialization.
 - Critical review corrected asymmetric encoder/decoder budgets with six regressions.
   No previously validated production module changed; no rule/provider changes.
-- Local720 normal tests, retained exhaustive hands/comparison ordering, strict typing,
+- 720 normal tests, retained exhaustive hands/comparison ordering, strict typing,
   both installed-wheel modes, bounded complete trees and seeded independent validation.
 - [Validation/raw measurements](docs/validation-v0.3d.md) distinguish simulation from
   decision/training performance. Full audit costs can be quadratic per call/cubic

@@ -145,3 +145,17 @@ ADR 0006 is approved for 2–9-player settlement math and terminal-only heads-up
 integration. No V0.3D implementation or optimization is authorized. The
 [official release record](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.3)
 retains post-commit PR, final-main/tag CI and final release commit evidence.
+
+
+## V0.3D final publication approval
+
+Approved PR #15 head 7c69a04b04b91b4ebb0f0f5f3f6082b478bb34c7 passed all six
+branch/PR jobs and merged as 57d0553a5d64728fa279fcdabf2027f54e9f1915, preserving
+all five incremental commits. Owner approval authorizes a separate validated
+release-preparation PR, history-preserving merge, Python 0.3.0a4 metadata/assertions/
+both wheel smoke modes, final-main CI, annotated v0.3.0-alpha.4 tag and Python
+3.11–3.13 tag CI before official prerelease publication. Preserve all eight older
+tags, synthetic fixtures and historical production/evidence. ADR 0007 and lifecycle/
+replay specifications are approved within heads-up scope. No V0.3E/0.4 implementation
+or optimizations. The official alpha.4 release record retains post-commit completion
+identifiers and CI results; roadmap V0.3E requirements are planning only.

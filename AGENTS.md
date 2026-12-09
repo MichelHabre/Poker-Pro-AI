@@ -1,17 +1,18 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Authorized V0.3D scope: immutable complete heads-up hand lifecycle, automatic
-  streets/all-in runouts/settlement, caller-owned hand identity, public-path branch
-  binding, complete refunds, typed public/private events and verified bounded JSON
-  replay. Work on feature/v0.3d-complete-simulation from alpha.3 0d2acd4. Preserve
-  all eight historical tags/commits/evidence. Keep package0.3.0a3; intendedalpha.4
-  needs final approval. Publish PR/CI; do not merge/tag/release or beginV0.3E/0.4.
+- V0.3D is completed and approved for v0.3.0-alpha.4 (Python 0.3.0a4):
+  complete immutable heads-up execution, automatic settlement and verified replay.
+  PR #15 approved head 7c69a04 merged as 57d0553 with all five commits preserved.
+  Publication requires a separately validated release-preparation PR, merge commit,
+  final-main CI, annotated tag and Python 3.11–3.13 tag CI before prerelease publication.
+  Preserve all eight earlier tags and all production, fixtures and historical evidence.
+  V0.3E priorities are planning only; no optimization, training, V0.3E/0.4 implementation.
 - Follow ADR0007: no hidden-derived public identifiers, no raw exceptions in policy
   results, no trusted imported postflop origins in normal execution. Replay recomputes
   evidence and requires explicit private deck; seed alone is insufficient.
 - ADR 0006 is approved: PP owns 2–9-player settlement mathematics; HandEvaluator
-  remains the evaluation boundary. Executable integration is heads-up terminal-only.
+  remains the evaluation boundary. Complete executable orchestration is heads-up only (ADR 0007).
   Settlement schema 1 composes game schema 1/betting schema 2; absolute balances
   remain separate, old refunds are provenance only, never additive payout commands.
   Preserve selected winner exposure and all nlhe-cash-v1 conventions.

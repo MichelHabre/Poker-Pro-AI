@@ -1,6 +1,6 @@
 # Privileged replay JSON — format/schema 1
 
-V0.3D development, not a public policy input. See [lifecycle](lifecycle-v1.md) and
+Approved V0.3D specification for v0.3.0-alpha.4; not a public policy input. See [lifecycle](lifecycle-v1.md) and
 [ADR 0007](decisions/0007-full-hand-replay.md). Existing source/math/rules unchanged.
 
 ## Envelope and deterministic encoding

@@ -5,6 +5,8 @@ alpha.3 prereleases. Consolidated v0.2.0 is the approved regular
 release, package metadata 0.2.0; the project remains pre-1.0. V0.3A contracts/feasibility are completed (v0.3.0-alpha.1, Python 0.3.0a1).
 V0.3B heads-up betting is completed as v0.3.0-alpha.2 (Python 0.3.0a2); ADR 0005 is approved.
 V0.3C settlement is completed as v0.3.0-alpha.3 (Python 0.3.0a3); ADR 0006 is approved.
+V0.3D complete heads-up orchestration/replay is approved as v0.3.0-alpha.4
+(Python 0.3.0a4); ADR 0007 and lifecycle/replay schema 1 are approved.
 No strategic intelligence is implemented.
 Card/deck/evaluator and showdown-scenario contracts exist. V0.3A adds typed game-state and action contracts; strategic decision contracts remain future work.
 Python >=3.11 aligns with the PokerKit candidate and avoids the older macOS system
@@ -251,8 +253,9 @@ Repeat settlement is deterministic calculation of absolute balances, with no add
 apply-payout API. Already-settled wrapper inputs are rejected. Future orchestration
 must introduce unique hand/application identity before mutable bankroll integration.
 General 2–9-player accounting fixtures do not execute multiway betting or prove
-history reachability. No automatic streets, full hand/system-event replay or training
-readiness. See [validation](validation-v0.3c.md); V0.3D remains gated.
+history reachability. The historical alpha.3 release has no automatic streets or
+full-hand replay; alpha.4 below adds them. Neither establishes training readiness.
+See [historical validation](validation-v0.3c.md).
 
 
 V0.3C final approval establishes ADR 0006 within its bounded scope, Python 0.3.0a3.
@@ -261,10 +264,11 @@ may retain Python exception context internally. Future policy-facing adapters mu
 return sanitized selected error records rather than raw exceptions or chains.
 [Proposed V0.3D requirements](roadmap.md#proposed-v03d-requirements--planning-only)
 include full lifecycle/hand identity/cross-street refunds/replay and public provenance
-completeness. They remain planning only; no production behavior changes in publication.
+completeness. These historical design gates are resolved within the approved
+V0.3D scope below; mutable external bankroll application remains out of scope.
 
 
-## V0.3D complete heads-up envelope (development, awaiting review)
+## V0.3D complete heads-up envelope (completed, alpha.4 prerelease)
 
 Three new standard-library core modules: hand_types (schema1 identities/bound commands,
 typed event histories and selected outcomes/views), hand_engine (atomic initialization,

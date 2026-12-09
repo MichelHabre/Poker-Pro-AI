@@ -1,7 +1,9 @@
 # ADR 0007 — Immutable heads-up orchestration and verified replay
 
-Status: authorized V0.3D implementation design, awaiting milestone review.
-Base alpha.3 0d2acd4; package remains0.3.0a3. No V0.3E/0.4 or release authority.
+Status: approved for V0.3D, v0.3.0-alpha.4 (Python 0.3.0a4).
+Owner final technical/publication approval covers PR #15 head 7c69a04, merged as
+57d0553, and separately validated release preparation. Base alpha.3 0d2acd4 and
+all prior schemas/rules remain preserved. No V0.3E/0.4 implementation authority.
 
 ## Specification before production orchestration
 
