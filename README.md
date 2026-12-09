@@ -83,11 +83,9 @@ professional strategy or full strategic decision latency claim.
 The official release record supplies post-commit CI/publication evidence. Package
 **0.3.0**; earlier prereleases/measurements retain their original metadata.
 
-**V0.3F Visual Simulator Playground is next, under separate approval**: proposed
-browser heads-up table with play against scripted opponents, spectate and inspect/
-replay modes, simulated chips only, engine-authoritative controls and separate player/
-privileged views. Stack, release numbering, hosting and deployment remain undecided.
-No playground/web dependencies/API/hosting, V0.4 or training begins in publication.
+The subsequent **V0.3F review candidate** is described above. Its pinned browser
+stack is selected and locally validated; proposedv0.3.1/public hosting still require
+final approval. No interface was added during the historical V0.3.0 publication.
 
 ## V0.3E completed — simulator efficiency and readiness assessment
 
@@ -341,7 +339,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 - [x] **V0.3D — Complete Simulation and Deterministic Replay (v0.3.0-alpha.4 prerelease)**
 - [x] **V0.3E — Simulator Optimization, Independent Validation and Training Readiness (v0.3.0-alpha.5 prerelease)**
 - [x] **V0.3.0 — Poker Simulation Engine (approved regular release)**
-- [ ] **V0.3F — Visual Simulator Playground (proposed; after consolidated v0.3.0 and separate approval)**
+- [ ] **V0.3F — Visual Simulator Playground (implemented review candidate; release/public hosting pending)**
 - [ ] **V0.4 — Game Theory Foundation**
   - CFR on a small, formally specified imperfect-information game
   - Written regret equations and information sets
@@ -361,7 +359,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 
 V0.7–V1.0 milestones and release criteria have not been defined in the existing roadmap. A professional-level release remains a long-term objective without a promised date or strength level.
 
-All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation is approved for publication; V0.3F/V0.4 require separate approval.
+All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation is released; V0.3F development is implemented for review. V0.3F publication/deployment and V0.4 require separate approval.
 
 ## Performance and Validation
 

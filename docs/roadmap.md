@@ -284,26 +284,12 @@ ranking, both wheels/source archive and strict typing retain bounded research sc
 A regular pre-1.0 release consolidates the simulator; it does not certify strategy
 or production service readiness. LIMITED / NOT EVALUATED assessments stay unchanged.
 
-**V0.3F Visual Simulator Playground is next after publication and separate approval**.
-No new optimization, UI/API/hosting, V0.4 research or training during publication.
-
-## Proposed V0.3F — Visual Simulator Playground
-
-Planning sequence: publish approved consolidated v0.3.0, then separately approve
-and implement V0.3F; begin V0.4 small-game research only under applicable approval. Existing
-V0.4 CFR, V0.5 bounded NLHE research and V0.6 official offline API/client scopes remain.
-
-Proposed browser-accessible graphical heads-up table; play against scripted
-demonstration opponents, spectate simulated hands, inspect calculations/replay; all
-chips simulated. Manual simulated actions, visible cards/stacks/
-pots/board, engine-generated legal controls, event/history inspector and replay
-playback. Clearly label any probability/equity work and scripted demonstration
-opponents as mathematical calculations/scripts, not trained AI. Keep ordinary
-player-visible and privileged inspection modes separate. The interface must call
-engine authority rather than duplicate poker rules. Simulated educational/authorized
-use only. Potential free browser access is an objective, not a deployment decision.
-Actual implementation, hosting, providers, external services and release numbering
-require separate approval. No website/API/playground/deployment is built in V0.3E or consolidation.
+V0.3F was proposed during consolidation and subsequently authorized separately.
+The review candidate now implements the real-engine Play/Spectate/Inspect interface,
+bounded mathematics and audited replay using a pinned static Pyodide worker stack.
+It adds no strategy, training or executable multiway betting. See
+[validation](validation-v0.3f.md), [browser measurements](browser-performance-v0.3f.md)
+and [deployment/version approval checklist](playground-local-and-deployment.md).
 
 ## V0.3F review boundary
 

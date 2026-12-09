@@ -349,8 +349,8 @@ historical evidence remains separate from consolidation reruns. Readiness is not
 upgraded; no strategy/training/production-certification claim. Final approval covers
 PR #19 merge365782c and separate version0.3.0 preparation using the preserved
 [inventory](version-alignment-v0.3.0.md). Official release records exact final-main/
-tag CI. V0.3F is next under separate approval, consuming engine authority without
-duplicated rules; no UI/API/hosting or V0.4 implementation in publication.
+tag CI. No UI/API/hosting or V0.4 implementation occurred during that historical
+publication. The subsequently authorized V0.3F candidate is described below.
 
 ## V0.3F candidate browser application
 
