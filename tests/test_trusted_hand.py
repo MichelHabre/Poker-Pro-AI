@@ -258,3 +258,30 @@ def test_worker_failure_isolation_and_deterministic_evidence(monkeypatch):
     a=worker((tuple(range(8)),True));b=worker((tuple(reversed(range(8))),True))
     assert sorted(a['results'])==sorted(b['results'])
     assert sum(r[2] is not None for r in a['results'])==1
+
+
+def test_resource_aggregation_counts_helpers_and_arbitrary_descendant_depth():
+    from scripts.resource_readiness import process_family_rss
+    listing='1 0 100\n2 1 20\n3 2 30\n4 3 40\n5 4 50\n6 5 60\n99 0 999\n'
+    assert process_family_rss(listing,1)==300*1024
+    assert process_family_rss(listing,2)==200*1024
+
+
+def test_experiment_budget_guards_are_failures_not_terminal_results(monkeypatch):
+    from scripts import resource_readiness as r
+    monkeypatch.setattr(r,'rss',lambda:r.LOCAL_RSS_CEILING+1)
+    with pytest.raises(MemoryError):r.guard(r.perf_counter())
+    monkeypatch.setattr(r,'rss',lambda:0)
+    with pytest.raises(RuntimeError):r.guard(r.perf_counter()-1000)
+
+
+@pytest.mark.parametrize('workers',[2,4])
+def test_threaded_independence_small_ci_sample(workers,monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from scripts import resource_readiness as r
+    monkeypatch.setattr(r,'rss',r.peak_rss)
+    expected=r.worker((tuple(range(8)),True))['results']
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        rows=list(pool.map(r.worker,[(tuple(range(i,8,workers)),True) for i in range(workers)]))
+    actual=sorted(row for output in rows for row in output['results'])
+    assert actual==expected

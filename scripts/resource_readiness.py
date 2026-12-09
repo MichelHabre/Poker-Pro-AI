@@ -187,6 +187,17 @@ def worker(job: tuple[tuple[int,...],bool]) -> WorkerResult:
 from poker_pro_ai.core.hand_types import HandRequest
 
 
+def process_family_rss(listing: str, root: int) -> int:
+    """Include all sampled descendants, including multiprocessing helpers and ps."""
+    processes=[tuple(map(int,line.split())) for line in listing.splitlines() if len(line.split())==3]
+    family={root}
+    while True:
+        expanded=family | {pid for pid,parent,_ in processes if parent in family}
+        if expanded==family:break
+        family=expanded
+    return sum(kib*1024 for pid,_,kib in processes if pid in family)
+
+
 def concurrency(total: int = 128) -> dict[str,object]:
     if not 8<=total<=256:raise ValueError('Total workload8..256 hands')
     before=random.getstate();rows=[];expected=None
@@ -203,10 +214,7 @@ def concurrency(total: int = 128) -> dict[str,object]:
                     # Poll futures with short bounded waits and aggregate descendant RSS.
                     while not all(f.done() for f in futures):
                         listing=subprocess.check_output(['ps','-axo','pid=,ppid=,rss='],text=True)
-                        processes=[tuple(map(int,l.split())) for l in listing.splitlines() if len(l.split())==3]
-                        family={os.getpid()}
-                        for _ in range(4):family.update(p for p,parent,_ in processes if parent in family)
-                        aggregate=sum(kib*1024 for p,_,kib in processes if p in family)
+                        aggregate=process_family_rss(listing,os.getpid())
                         sampled_peak=max(sampled_peak,aggregate)
                         if aggregate>AGGREGATE_RSS_CEILING:raise MemoryError('Aggregate4GiB RSS ceiling')
                         guard(start,170)
@@ -219,16 +227,16 @@ def concurrency(total: int = 128) -> dict[str,object]:
             assert combined==expected and len(combined)==total
             assert sum(r[2] is not None for r in combined)==1
             unique_peaks={int(str(o['pid'])):int(str(o['peak_rss_bytes'])) for o in outputs}
-            conservative_peak=rss()+sum(unique_peaks.values()) if method=='process' else max(unique_peaks.values())
-            assert conservative_peak<AGGREGATE_RSS_CEILING
+            parent_worker_peak_sum=peak_rss()+sum(unique_peaks.values()) if method=='process' else max(unique_peaks.values())
+            assert max(parent_worker_peak_sum,sampled_peak)<AGGREGATE_RSS_CEILING
             rows.append({'method':method,'workers':count,'attempted_hands':total,'complete_hands':total-1,
               'isolated_evaluation_failures':1,'results_equal_to_single':True,'seconds_including_startup_serialization':elapsed,
               'complete_hands_per_second':(total-1)/elapsed,'baseline_parent_rss_bytes':base,
-              'sampled_aggregate_rss_peak_bytes':sampled_peak,'sum_unique_worker_peaks_plus_parent_bytes':conservative_peak,
+              'sampled_aggregate_rss_peak_bytes':sampled_peak,'observed_parent_and_worker_peak_sum_bytes':parent_worker_peak_sum,
               'worker_records':outputs})
     assert random.getstate()==before
     return {'rows':rows,'total_hands_per_workload':total,
-      'methodology':'Same index-assigned IDs/private deck seeds/actual evaluator/checkdown, canonical full replay evidence digest; deterministic sorted reconciliation, one injected evaluator failure at index7. Each hand has independent engine/evaluator. Parent elapsed includes spawn/startup, workers and digest encoding; not same as micro/sustained benchmark. ps process-family RSS sampled at~100ms; sampled peak can miss transients; sum per-process observed peaks is conservative across noncoincident worker maxima. Threads share GIL/process RSS; no distributed services.'}
+      'methodology':'Same index-assigned IDs/private deck seeds/actual evaluator/checkdown, canonical full replay evidence digest; deterministic sorted reconciliation, one injected evaluator failure at index7. Each hand has independent engine/evaluator. Parent elapsed includes spawn/startup, workers and digest encoding; not same as micro/sustained benchmark. ps full process-family RSS (including resource-tracker/ps descendants) sampled at~100ms; sampled peak can miss transients. Parent+worker peak sum covers those tracked PIDs only, excludes helper processes, and is not an upper bound on full-family peak. Both views must remain below ceiling; neither is an allocator-enforced hard limit. Threads share GIL/process RSS; no distributed services.'}
 
 
 def main() -> None:
