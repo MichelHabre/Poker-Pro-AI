@@ -1,22 +1,16 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- V0.3.0 consolidation is technically approved for official regular publication.
-  Approved PR #19 head46107b8 merged as365782c, preserving four incremental commits.
-  Release preparation aligns current metadata/assertions/wheel configuration to0.3.0
-  and documentation only. No production/dependency/evaluator/rule/schema changes or
-  further optimization. Require validated separate PR, history-preserving merge,
-  final-main CI, annotated v0.3.0 and Python3.11–3.13 tag CI before regular release.
-  Preserve ten historical annotated tags, nine existing release records, all earlier
-  commits/PRs/reports/fixtures/references/specifications/raw benchmark evidence.
-  Keep V0.1 tag without creating an unrelated retroactive release. No force-push,
-  squash, history rewriting, moved tags, registry publication or implicit license.
-  Consolidation retains838 normal tests (822+16 integration cases), exhaustive
-  2,598,960 hands/7,462 ordered values and typing30 modules/22 scripts.
-  See docs/release-notes-v0.3.0.md and original docs/validation-v0.3.0.md.
-  Common-pot equity is distinct from contribution-layer payouts; current-decision
-  EV is distinct from whole-hand profit. Regular pre-1.0 release consolidates the
-  supported simulator, not production certification, professional strategy or AI.
+- V0.3F Visual Simulator Playground development/local validation/PR publication is
+  authorized on feature/v0.3f-visual-playground from v0.3.0/e76610d. Keep engine0.3.0.
+  Follow ADR0009/acceptance/protocol. Trial actual Pyodide/PokerKit first; no JS poker
+  rules or evaluator replacement. Add optional boundary/UI outside unchanged core.
+  Play/Spectate/Inspect, selected observations, scripted demos (never strategies),
+  bounded math and actual replay. All chips simulated; explicit research view.
+  Preserve eleven tags/ten releases, historical reports/fixtures/references/artifacts.
+  No public deployment, Pages/account changes, merge/version/tag/release until final
+  approval; proposed futurev0.3.1. No V0.4/CFR/training/real-money/live integration.
+  No paid services. V0.3.0 publication is complete; engine correctness stays authoritative.
   HandEngine remains the fully audited reference/untrusted boundary; TrustedHandEngine
   handles inherit engine-owned provenance through supported issuance/actual replay.
   Never trust arbitrary FullHand values merely for immutability. Keep all existing
@@ -34,10 +28,8 @@
   Readiness stays LIMITED for small-game preparation and bounded heads-up research;
   large-scale solving/training NOT EVALUATED / NOT READY. Simulation throughput is
   not training throughput or established strategic decision latency.
-  V0.3F Visual Simulator Playground is next after consolidation publication and
-  separate scope/stack/numbering/hosting/deployment approval; V0.4 also needs approval.
-  Proposed play/spectate/inspect modes use simulated chips and engine authority only. No playground/strategy/training/multiway betting/interface/API/deployment
-  implementation or paid services.
+  Browser playground is now authorized locally; public hosting/deployment and V0.4
+  still require separate approval. No strategic/training/multiway engine changes.
 - Follow ADR0007: no hidden-derived public identifiers, no raw exceptions in policy
   results, no trusted imported postflop origins in normal execution. Replay recomputes
   evidence and requires explicit private deck; seed alone is insufficient.
@@ -60,7 +52,7 @@
 - V0.3C general 2–9-player settlement mathematics does not authorize multiway
   betting. V0.3D heads-up progression/replay is authorized; V0.3E is completed; no further optimization is authorized in publication.
   No strategy, CFR, training, neural networks,
-  websites or APIs now. Follow ADR 0006 net-escrow accounting; never credit old
+  public services now; only the authorized local playground boundary/UI. Follow ADR 0006 net-escrow accounting; never credit old
   refunds twice or force final balances into pre-settlement snapshots.
 - Policy observations must be immutable selected public fields plus own cards,
   never omniscient references, hidden hands/deck/burns/RNG/seed/debug payloads.
