@@ -85,7 +85,10 @@ for that matrix. Do not consider an older green head sufficient.
 5. Browser harness JSON import and boot-envelope assertions were corrected before
    actual cross-browser execution. No validation was bypassed and no core rule was
    altered to fit a browser test.
-6. Repeated metric retention is capped512; UI64-decision/10-hand bounds and worker
+6. First remote browser run exposed ubuntu-latest moving to26.04, unsupported
+   by pinned Playwright1.56.1. Pinned new browser/deployment runners to24.04;
+   existing Python matrix stays unchanged. Final-head rerun is required.
+7. Repeated metric retention is capped512; UI64-decision/10-hand bounds and worker
    watchdogs constrain supported usage. Browser owner can modify their own runtime.
 
 ## Limits and preservation
