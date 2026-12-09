@@ -3,7 +3,7 @@
 **An intelligent poker decision engine research project pursuing mathematics, game theory, and eventually machine learning.**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/Version-0.3.0--alpha.4-blue)
+![Version](https://img.shields.io/badge/Version-0.3.0--alpha.5-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Field](https://img.shields.io/badge/Field-Artificial%20Intelligence-purple)
 ![Tests](https://img.shields.io/badge/Validation-See%20Report-brightgreen)
@@ -18,15 +18,15 @@ Poker Pro AI aims to combine mathematical reasoning, game-theoretic optimization
 
 The project's long-term ambition is to develop a strategically competitive, computationally efficient, and explainable poker intelligence system. These are research objectives, not demonstrated capabilities.
 
-**[V0.2.0 — Mathematical Foundation](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0) is the consolidated regular GitHub release, with Python package version 0.2.0.** The project remains pre-1.0 and under active research development. The three mathematical prereleases remain preserved; V0.3A–V0.3D are complete as separately preserved alpha.1–alpha.4 prereleases; V0.3E development is authorized; publication requires final approval. No trained strategy, professional-level strategic performance or GTO convergence has been established.
+**[V0.2.0 — Mathematical Foundation](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.2.0) is the consolidated regular GitHub release, with Python package version 0.2.0.** The project remains pre-1.0 and under active research development. The three mathematical prereleases remain preserved; V0.3A–V0.3E are complete as separately preserved alpha.1–alpha.5 prereleases; consolidation and later milestones require separate approval. No trained strategy, professional-level strategic performance or GTO convergence has been established.
 
 **V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. Those mathematical prereleases contain no executable betting. V0.3B below adds per-street betting; the released mathematical milestones contain no full simulator. V0.3D below adds bounded complete heads-up execution; no strategy, trained model, API service or user interface is implemented.**
 
 > The objective is to evaluate decisions with incomplete information, rather than predict the winning cards. Optimality must be established for a specified game and method; it is not assumed.
 
-## V0.3E development — simulator efficiency and readiness assessment
+## V0.3E completed — simulator efficiency and readiness assessment
 
-The development branch adds engine-owned immutable execution handles that inherit
+The alpha.5 prerelease adds engine-owned immutable execution handles that inherit
 verified full-hand provenance while reusing existing lifecycle/rule code and retaining
 all betting, physical-card and settlement checks. The fully audited HandEngine remains
 the reference and untrusted-state boundary. A final-state-only actual replay path
@@ -37,7 +37,7 @@ Measured M4 Max/CPython3.12.16 workloads: checkdown with observations **14.010 �
 2.443 ms** (5.73×); raise after90 actions **122.713 →2.620 ms** (46.83×);
 sustained fixed-schedule simulation **69.39 →393.53 complete hands/s** (5.67×).
 Initialization regressed3.50%; no blanket speedup, training throughput or full strategic
-decision latency is claimed. Local checks: **822 normal tests**, retained exhaustive **2,598,960 hands /7,462
+decision latency is claimed. Validation: **822 normal tests**, retained exhaustive **2,598,960 hands /7,462
 ordered values**, strict typing **30 production modules /22 scripts**.
 Independent validation visited **10,000 bounded tree nodes**
 and completed **1,000 randomized hands**, supplementing retained mathematical references.
@@ -46,8 +46,10 @@ See [validation/performance/resource evidence](docs/validation-v0.3e.md),
 [ADR0008](docs/decisions/0008-trusted-execution.md),
 [information-set contract](docs/information-set-v1.md) and
 [readiness matrix](docs/training-readiness-v0.3e.md). Bounded NLHE research remains
-**LIMITED**; large-scale solving/training is unestablished. This candidate is not
-merged or released; package stays **0.3.0a4**, intended alpha.5 requires final approval.
+**LIMITED**; large-scale solving/training is unestablished. V0.3E is completed as **v0.3.0-alpha.5**, Python **0.3.0a5**.
+[Release notes](docs/release-notes-v0.3e.md) and the
+[official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.5)
+retain publication and CI evidence.
 No strategy, training, multiway betting, interface/API or deployment was implemented.
 
 ## V0.3D completed — complete heads-up execution and deterministic replay
@@ -68,8 +70,7 @@ Python package **0.3.0a4**; [release notes](docs/release-notes-v0.3d.md) and the
 [official alpha.4 prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.0-alpha.4)
 record publication and CI evidence.
 This is bounded research simulation, with history-dependent audit costs; no multiway
-betting, strategy, external bankroll service or training-readiness claim. V0.3E
-development above is separately authorized.
+betting, strategy, external bankroll service or training-readiness claim. V0.3E above is separately completed.
 
 ## V0.3C — completed pot construction and settlement
 
@@ -246,7 +247,7 @@ Mandatory runtime dependencies remain empty; the optional `evaluation` extra pin
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3A–V0.3D are completed; V0.3E development is authorized; merge/publication requires final approval.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3A–V0.3E are completed; consolidated V0.3.0 and later milestones require separate approval.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure
@@ -273,7 +274,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 - [x] **V0.3B — Betting Mechanics (v0.3.0-alpha.2 prerelease)**
 - [x] **V0.3C — Pot Construction and Payouts (v0.3.0-alpha.3 prerelease)**
 - [x] **V0.3D — Complete Simulation and Deterministic Replay (v0.3.0-alpha.4 prerelease)**
-- [ ] **V0.3E — Simulator Optimization, Independent Validation and Training Readiness (development, awaiting review)**
+- [x] **V0.3E — Simulator Optimization, Independent Validation and Training Readiness (v0.3.0-alpha.5 prerelease)**
 - [ ] **V0.3.0 — Consolidated Simulator Release (separate approval required)**
 - [ ] **V0.3F — Visual Simulator Playground (proposed; after consolidated v0.3.0 and separate approval)**
 - [ ] **V0.4 — Game Theory Foundation**
@@ -295,7 +296,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 
 V0.7–V1.0 milestones and release criteria have not been defined in the existing roadmap. A professional-level release remains a long-term objective without a promised date or strength level.
 
-All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D is completed; V0.3E development is authorized; merge/publication requires final approval.
+All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation/V0.3F/V0.4 require separate approval.
 
 ## Performance and Validation
 
@@ -374,27 +375,23 @@ Existing documentation remains available:
 
 ## Current Development Status
 
-Current prerelease: **v0.3.0-alpha.4**, Python **0.3.0a4**: **720 normal tests**,
-retained exhaustive **2,598,960 five-card hands / 7,462 ordered comparison values**,
-strict typing for **28 production modules / 16 scripts**, Python **3.11–3.13** CI
-and both core-only and optional-PokerKit installed wheels. Durable synthetic replay
-fixtures are tested across all three runtimes. PP owns complete immutable heads-up
-simulation and general 2–9-player settlement mathematics; PokerKit remains behind
-HandEvaluator for evaluation and research comparison only.
+Current prerelease: **v0.3.0-alpha.5**, Python **0.3.0a5**: **822 normal tests**,
+retained exhaustive **2,598,960 five-card hands /7,462 ordered comparison values**,
+strict typing for **30 production modules /22 scripts**, Python **3.11–3.13** CI,
+both installed-wheel modes and unchanged durable cross-runtime replay fixtures.
+PP owns authoritative heads-up simulation and general2–9-player settlement math;
+PokerKit stays optional evaluation/research infrastructure. Trusted execution reduces
+redundant reconstruction while retaining the audited reference and all existing
+betting/physical/chip/settlement checks. Actual final-only and all-state replay have
+distinct output-retention contracts with compatible evidence semantics.
 
-Measured on Apple M4 Max / macOS 15.7.3 / CPython 3.12.16 / PokerKit 0.7.8:
-complete checkdown with observations **14.342 ms**, preflop all-in/runout **1.328 ms**,
-JSON parse/full replay **8.995 ms**, initial fork **156.451 µs**. Branching after
-90 actions costs **127.230 ms** (audit **120.721 ms**); retained 100 forks trace
-**62.5–332.6 kB** incremental Python allocations, excluding parents, not RSS.
-Fixed-schedule sustained simulation measured **67.98 complete hands/s**, not training
-throughput. Full-history audits can be quadratic per call and cubic over repeated
-long paths. Historical evaluator/betting overhead remains; full strategic decision
-latency and training readiness are unestablished. No strategic strength, trained
-policy or executable multiway betting is claimed.
-See [methodology and raw artifacts](docs/validation-v0.3d.md),
-[release notes](docs/release-notes-v0.3d.md) and
-[V0.3E development outcome](docs/roadmap.md#v03e-authorized-development-outcome).
+Readiness remains **LIMITED** for small-game preparation and bounded heads-up NLHE,
+**NOT EVALUATED / NOT READY** for large-scale solving/neural training. No strategic
+strength, trained intelligence, unrestricted concurrency or full strategic decision
+latency is established. See [validation](docs/validation-v0.3e.md),
+[readiness matrix](docs/training-readiness-v0.3e.md),
+[release notes](docs/release-notes-v0.3e.md) and
+[consolidation planning checklist](docs/release-v0.3.0-checklist.md).
 
 Historical M4 Max/CPython 3.12.16 settlement benchmarks include normal validation:
 heads-up/nine-level pot construction **6.727/58.297 µs**, actual heads-up/nine-player

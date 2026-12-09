@@ -159,3 +159,18 @@ tags, synthetic fixtures and historical production/evidence. ADR 0007 and lifecy
 replay specifications are approved within heads-up scope. No V0.3E/0.4 implementation
 or optimizations. The official alpha.4 release record retains post-commit completion
 identifiers and CI results; roadmap V0.3E requirements are planning only.
+
+
+## V0.3E final publication approval
+
+Approved PR #17 head05fbb153274b35ad47365a4dd15a67ba15f9c32f passed all six
+branch/PR jobs and merged as a4034fdff348044b6ef4a801bf942fa6316d958e, preserving
+all six implementation commits. Owner final approval authorizes a separate validated
+release-preparation PR, history-preserving merge, Python0.3.0a5 metadata/assertions/
+both wheel smoke modes, final-main CI, annotated v0.3.0-alpha.5 and Python3.11–3.13
+tag CI before the official prerelease. Preserve all nine historical tags/releases,
+production code, fixtures, references, reports and raw artifacts. ADR0008 and exact
+DecisionInformation1 are approved within bounded preparation scope, not unrestricted
+training readiness. No new optimization/dependency or production mechanics in release
+preparation. ConsolidatedV0.3.0 checklist and V0.3F roadmap remain planning only;
+V0.4 still needs approval. Official alpha.5 release record retains post-commit IDs/CI.
