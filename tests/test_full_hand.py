@@ -480,3 +480,73 @@ def test_typed_json_fields_strictly_validated(mutation):
         if mutation=='enum_bool': evaluator['value']=True
         else:evaluator['enum']='UnknownEvaluatorEnum'
     assert load_private_replay(ENGINE,json.dumps(root)).error is not None
+
+
+def test_small_full_hand_harness_and_random_paths():
+    from scripts.validate_full_hand import bounded,randomized
+    result=bounded(2,(17,))
+    assert result['configuration_count']==8
+    assert result['complete_hands']==result['complete_replay_comparisons']
+    samples=randomized((0,1),2)
+    assert samples['complete_hands']==4
+    assert samples['terminal_reasons']['showdown']>=2
+
+
+@pytest.mark.parametrize('stacks',[(MAX_CHIPS-1,1),(MAX_CHIPS//2,MAX_CHIPS-MAX_CHIPS//2)])
+def test_full_hand_max_supply_and_replay_integer_bounds(stacks):
+    s=start(stacks)
+    if s.settlement is None:s=take(s,ActionKind.FOLD)
+    assert sum(e.final_stack for e in s.settlement.entries)==MAX_CHIPS
+    assert load_private_replay(ENGINE,dump_private_replay(ENGINE,s).text).states[-1]==s
+
+
+def test_public_settled_exposure_only_winners_and_own_hand():
+    s=passive(start(deck=explicit_deck(0,'AcAd7h9sTc',('KsQd','KhJd'))))
+    view=ENGINE.public(s).view
+    assert tuple(h.player for h in view.game.revealed_hands)==(PlayerId('p0'),)
+    assert tuple(h.player for h in view.settlement.exposed)==(PlayerId('p0'),)
+    own=ENGINE.observe(s,PlayerId('p1')).observation
+    assert own.player.own.player==PlayerId('p1')
+    assert tuple(h.player for h in own.player.public.revealed_hands)==(PlayerId('p0'),)
+    assert view.refund_provenance_complete
+
+
+def test_independent_initial_short_blind_refund_provenance():
+    s=start((200,1),button=1)
+    assert s.settlement is not None and len(s.commands)==0
+    assert len(s.refunds)==1 and s.refunds[0].amount==1
+    assert s.refunds[0].revision==0
+    assert s.settlement.entries[0].participant.recorded_returns==1
+    assert not s.settlement.plan.refunds
+    independently_check(s)
+
+
+def test_replay_mismatched_final_public_evidence_is_not_trusted_instruction():
+    s=take(start(),ActionKind.FOLD)
+    r=record(s)
+    # A valid alternate ledger cannot override the recomputed actual fold winner.
+    other=take(start(button=1),ActionKind.FOLD)
+    alternate=replace(r,events=r.events[:-1]+(replace(r.events[-1],data=other.events[-1].data),))
+    assert replay(ENGINE,alternate).error is HandError.REPLAY_MISMATCH
+
+
+@pytest.mark.parametrize('limit', ['MAX_JSON_NODES','MAX_JSON_DEPTH','MAX_JSON_STRING'])
+def test_replay_encoder_and_parser_share_resource_limits(monkeypatch,limit):
+    import poker_pro_ai.core.hand_replay as codec
+    s=take(start(),ActionKind.FOLD)
+    text=dump_private_replay(ENGINE,s).text
+    monkeypatch.setattr(codec,limit,1)
+    assert dump_private_replay(ENGINE,s).error is HandError.BUDGET
+    assert load_private_replay(ENGINE,text).error is HandError.BUDGET
+
+
+@pytest.mark.parametrize('payload',[
+ '{"schema":1,"rules":"nlhe-cash-v1","record":999999999999999999999999}',
+ '{"schema":1,"rules":"nlhe-cash-v1","record":'+'['*100+']'*100+'}',
+],ids=['large-integer','deep-record'])
+def test_parsing_resource_failure_is_safe_budget_error(payload):
+    assert load_private_replay(ENGINE,payload).error is HandError.BUDGET
+
+
+def test_duplicate_keys_remain_malformed_not_supported_evidence():
+    assert load_private_replay(ENGINE,'{"schema":1,"schema":1,"rules":"nlhe-cash-v1","record":null}').error is HandError.MALFORMED_REPLAY

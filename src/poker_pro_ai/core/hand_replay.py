@@ -126,31 +126,38 @@ class _Unsupported(ValueError):
     pass
 
 
-def _encode(value: object, depth: int = 0) -> object:
-    if depth > MAX_JSON_DEPTH:
-        raise ValueError('Serialization depth budget')
+class _Resource(ValueError):
+    pass
+
+
+def _encode(value: object, depth: int = 0, budget: list[int] | None = None) -> object:
+    if budget is None:
+        budget = [0]
+    budget[0] += 1
+    if depth > MAX_JSON_DEPTH or budget[0] > MAX_JSON_NODES:
+        raise _Resource('Serialization node/depth budget')
     if isinstance(value,Enum):
         if type(value) not in _ENUMS.values():
             raise ValueError('Unknown enum')
         return {'enum':type(value).__name__,'value':value.value}
     if value is None or type(value) in (bool,int,str):
         if type(value) is str and len(value) > MAX_JSON_STRING:
-            raise ValueError('Serialization string budget')
+            raise _Resource('Serialization string budget')
         return value
     if type(value) is tuple:
-        return [_encode(x,depth+1) for x in value]
+        return [_encode(x,depth+1,budget) for x in value]
     if is_dataclass(value) and not isinstance(value,type) and type(value) in _REGISTRY.values():
-        return {'type':type(value).__name__,'fields':{f.name:_encode(getattr(value,f.name),depth+1) for f in fields(value)}}
+        return {'type':type(value).__name__,'fields':{f.name:_encode(getattr(value,f.name),depth+1,budget) for f in fields(value)}}
     raise ValueError('Unsupported serialization type')
 
 
 def _decode(value: object, budget: list[int], depth: int = 0) -> object:
     budget[0] += 1
     if budget[0] > MAX_JSON_NODES or depth > MAX_JSON_DEPTH:
-        raise ValueError('Parsing node/depth budget')
+        raise _Resource('Parsing node/depth budget')
     if value is None or type(value) in (bool,int,str):
         if type(value) is str and len(value) > MAX_JSON_STRING:
-            raise ValueError('Parsing string budget')
+            raise _Resource('Parsing string budget')
         return value
     if isinstance(value,list):
         return tuple(_decode(x,budget,depth+1) for x in value)
@@ -179,7 +186,7 @@ def _decode(value: object, budget: list[int], depth: int = 0) -> object:
 def _dump(value: object) -> str:
     text = json.dumps(_encode(value),ensure_ascii=True,sort_keys=True,separators=(',',':'),allow_nan=False)
     if len(text.encode('utf-8')) > MAX_JSON_BYTES:
-        raise ValueError('Serialization byte budget')
+        raise _Resource('Serialization byte budget')
     return text
 
 
@@ -194,6 +201,8 @@ def dump_private_replay(engine: HandEngine, state: FullHand) -> SerializedOutcom
         if len(text.encode()) > MAX_JSON_BYTES:
             return SerializedOutcome(error=HandError.BUDGET)
         return SerializedOutcome(text=text)
+    except _Resource:
+        return SerializedOutcome(error=HandError.BUDGET)
     except Exception:
         return SerializedOutcome(error=HandError.INVALID_STATE)
 
@@ -204,6 +213,8 @@ def dump_observation(engine: HandEngine, state: FullHand, player: PlayerId) -> S
         if outcome.observation is None:
             return SerializedOutcome(error=outcome.error)
         return SerializedOutcome(text=_dump(outcome.observation))
+    except _Resource:
+        return SerializedOutcome(error=HandError.BUDGET)
     except Exception:
         return SerializedOutcome(error=HandError.INVALID_INPUT)
 
@@ -234,14 +245,16 @@ def replay(engine: HandEngine, evidence: ReplayRecord, *, require_complete: bool
 
 
 def _pairs(pairs: list[tuple[str,object]]) -> dict[str,object]:
-    if len(pairs)>32 or len({k for k,_ in pairs}) != len(pairs):
-        raise ValueError('Object field/duplicate-key limit')
+    if len(pairs)>32:
+        raise _Resource('Object field budget')
+    if len({k for k,_ in pairs}) != len(pairs):
+        raise ValueError('Duplicate keys prohibited')
     return dict(pairs)
 
 
 def _integer(text: str) -> int:
     if len(text.lstrip('-')) > 19:
-        raise ValueError('Integer digit budget')
+        raise _Resource('Integer digit budget')
     return int(text)
 
 
@@ -262,6 +275,8 @@ def load_private_replay(engine: HandEngine, text: str, *, require_complete: bool
         if not isinstance(decoded,ReplayRecord):
             return ReplayOutcome(error=HandError.MALFORMED_REPLAY)
         return replay(engine,decoded,require_complete=require_complete)
+    except (_Resource,RecursionError):
+        return ReplayOutcome(error=HandError.BUDGET)
     except _Unsupported:
         return ReplayOutcome(error=HandError.UNSUPPORTED_REPLAY)
     except Exception:
@@ -275,5 +290,7 @@ def dump_public(engine: HandEngine, state: FullHand) -> SerializedOutcome:
         if outcome.view is None:
             return SerializedOutcome(error=outcome.error)
         return SerializedOutcome(text=_dump(outcome.view))
+    except _Resource:
+        return SerializedOutcome(error=HandError.BUDGET)
     except Exception:
         return SerializedOutcome(error=HandError.INVALID_INPUT)
