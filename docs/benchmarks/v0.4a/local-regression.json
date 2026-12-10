@@ -1,0 +1,44 @@
+{
+  "source_sha": "d60c56e7f51257af9523f14e7ca07403ca022d90",
+  "recorded_utc": "2026-12-10T20:49:46.314100+00:00",
+  "environment": {
+    "cpu": "Apple M4 Max",
+    "ram_bytes": 38654705664,
+    "os": "macOS15.7.3 arm64",
+    "native_python": "3.12.16",
+    "node": "22.17.1",
+    "npm": "10.9.2",
+    "browser_python": "Pyodide0.27.7 / CPython3.12.7",
+    "optional_evaluator": "PokerKit0.7.8"
+  },
+  "commands": [
+    ".venv/bin/python -m pytest -q",
+    ".venv/bin/python -m pytest -m slow -s",
+    ".venv/bin/python -m mypy",
+    ".venv/bin/python -m mypy scripts/*.py",
+    ".venv/bin/python -m mypy web/prepare.py",
+    "npm run typecheck --prefix web",
+    "npm run build --prefix web",
+    "npm run test:build --prefix web",
+    ".venv/bin/python -m web.native_cases"
+  ],
+  "logs": {
+    "normal-final": "........................................................................ [  7%]\n........................................................................ [ 14%]\n........................................................................ [ 21%]\n........................................................................ [ 28%]\n........................................................................ [ 35%]\n........................................................................ [ 42%]\n........................................................................ [ 49%]\n........................................................................ [ 56%]\n........................................................................ [ 63%]\n........................................................................ [ 70%]\n........................................................................ [ 77%]\n........................................................................ [ 84%]\n........................................................................ [ 91%]\n........................................................................ [ 98%]\n.................                                                        [100%]\n1025 passed, 1 deselected in 25.10s\n",
+    "exhaustive": "============================= test session starts ==============================\nplatform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0\nrootdir: /Users/michelhabre/Documents/ChatGPT/Poker-Pro-AI\nconfigfile: pyproject.toml\ntestpaths: tests\ncollected 1023 items / 1022 deselected / 1 selected\n\ntests/test_exhaustive.py Validated 500,000 hands in 4.63s\nValidated 1,000,000 hands in 9.25s\nValidated 1,500,000 hands in 13.93s\nValidated 2,000,000 hands in 18.67s\nValidated 2,500,000 hands in 23.34s\nExhaustive counts={0: 1302540, 1: 1098240, 2: 123552, 3: 54912, 4: 10200, 5: 5108, 6: 3744, 7: 624, 8: 40}; distinct values=7462; seconds=24.303671\n.\n\n===================== 1 passed, 1022 deselected in 24.49s ======================\n",
+    "build-checks": "\n> pp-visual-playground@0.0.0 test:build\n> node test-build.mjs\n\n{\"checks\":29,\"inventory_assets\":19,\"byte_identical_repeated_build\":true,\"locks_unchanged\":true,\"failed_build_preserves_previous_output\":true}\n"
+  },
+  "strict_mypy": {
+    "production_modules": 37,
+    "scripts": 24,
+    "web_helper": 1,
+    "outcome": "passed"
+  },
+  "native_fixture_comparisons": 106,
+  "native_cases": 10,
+  "fixture_unchanged": true,
+  "notes": [
+    "Normal/exhaustive logs use unchanged production implementation ab5f046; normal-final includes final test additions at d60c56e. Exhaustive was run before the documentation changes.",
+    "Initial unprivileged browser build failed at an existing PyPI metadata request due sandbox DNS; same unchanged build passed with network authorization. No source correction was necessary.",
+    "Benchmark allocation figures are separate traced validation workload measurements, not pytest or strategic decision latency."
+  ]
+}
