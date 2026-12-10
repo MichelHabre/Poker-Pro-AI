@@ -1,0 +1,344 @@
+{
+  "verified_at_utc": "2026-12-10T01:43:10.624Z",
+  "public_url": "https://michelhabre.github.io/Poker-Pro-AI/",
+  "observations": [
+    {
+      "name": "desktop-chromium",
+      "browser_version": "141.0.7390.37",
+      "viewport": {
+        "width": 1440,
+        "height": 1120
+      },
+      "initial": {
+        "version": "0.3.1",
+        "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+        "durable_replay": true,
+        "own_cards": 2,
+        "opponent_cards": 0,
+        "overflow": false,
+        "ordinary_keys": [
+          "actions",
+          "actor",
+          "binding",
+          "blinds",
+          "board",
+          "button",
+          "chip_conservation",
+          "commands",
+          "engine_version",
+          "escrow",
+          "events",
+          "execution",
+          "final",
+          "information",
+          "legal",
+          "mode",
+          "players",
+          "refunds",
+          "replay",
+          "rules",
+          "settlement",
+          "stage",
+          "street",
+          "terminal_reason",
+          "zero_sum_profit"
+        ]
+      },
+      "settlement": {
+        "final": true,
+        "reason": "showdown",
+        "conservation": true,
+        "zero_sum": true,
+        "board": 5,
+        "commands": 8,
+        "balances": [
+          202,
+          198
+        ]
+      },
+      "math": "Monte Carlo calculation displayed with method/assumptions/hidden-card disclaimer",
+      "replay": "actual read-only replay; next/last/live verified",
+      "reset_and_cancel": true,
+      "empty_storage_and_cookies": true,
+      "console_errors": [],
+      "http_errors": [],
+      "unexpected_requests": [],
+      "requests": [
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/",
+          "method": "GET",
+          "type": "document"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/style.css",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/main.js",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/worker.js",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/manifest.json",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/ENGINE_NOTICES.txt",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/NOTICES.txt",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/checkdown.json",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/index.html",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/CPYTHON_LICENSE.txt",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/EMSCRIPTEN_LICENSE.txt",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/PYODIDE_LICENSE.txt",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide-lock.json",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide.asm.js",
+          "method": "GET",
+          "type": "other"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide.js",
+          "method": "GET",
+          "type": "other"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/python_stdlib.zip",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/wheels/poker_pro_ai-0.3.1-py3-none-any.whl",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+          "method": "GET",
+          "type": "fetch"
+        }
+      ]
+    },
+    {
+      "name": "mobile-viewport-webkit",
+      "browser_version": "26.0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "initial": {
+        "version": "0.3.1",
+        "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+        "durable_replay": true,
+        "own_cards": 2,
+        "opponent_cards": 0,
+        "overflow": false,
+        "ordinary_keys": [
+          "actions",
+          "actor",
+          "binding",
+          "blinds",
+          "board",
+          "button",
+          "chip_conservation",
+          "commands",
+          "engine_version",
+          "escrow",
+          "events",
+          "execution",
+          "final",
+          "information",
+          "legal",
+          "mode",
+          "players",
+          "refunds",
+          "replay",
+          "rules",
+          "settlement",
+          "stage",
+          "street",
+          "terminal_reason",
+          "zero_sum_profit"
+        ]
+      },
+      "settlement": {
+        "final": true,
+        "reason": "showdown",
+        "conservation": true,
+        "zero_sum": true,
+        "board": 5,
+        "commands": 8,
+        "balances": [
+          202,
+          198
+        ]
+      },
+      "math": "Monte Carlo calculation displayed with method/assumptions/hidden-card disclaimer",
+      "replay": "actual read-only replay; next/last/live verified",
+      "reset_and_cancel": true,
+      "empty_storage_and_cookies": true,
+      "console_errors": [],
+      "http_errors": [],
+      "unexpected_requests": [],
+      "requests": [
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/",
+          "method": "GET",
+          "type": "document"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/style.css",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/main.js",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/worker.js",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/manifest.json",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/ENGINE_NOTICES.txt",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/NOTICES.txt",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/checkdown.json",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/index.html",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/CPYTHON_LICENSE.txt",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/EMSCRIPTEN_LICENSE.txt",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/PYODIDE_LICENSE.txt",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide-lock.json",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide.asm.js",
+          "method": "GET",
+          "type": "xhr"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide.js",
+          "method": "GET",
+          "type": "xhr"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/python_stdlib.zip",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/wheels/poker_pro_ai-0.3.1-py3-none-any.whl",
+          "method": "GET",
+          "type": "fetch"
+        },
+        {
+          "url": "https://michelhabre.github.io/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+          "method": "GET",
+          "type": "fetch"
+        }
+      ]
+    }
+  ]
+}
