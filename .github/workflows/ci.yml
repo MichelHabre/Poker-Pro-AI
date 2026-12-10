@@ -18,6 +18,12 @@ jobs:
       - run: python -m pytest
       - run: python -m mypy
       - run: python -m mypy scripts/*.py
+      - name: Bounded independent Kuhn validation (60-second child timeout)
+        run: python scripts/validate_kuhn.py --output "$RUNNER_TEMP/kuhn-validation.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kuhn-python-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/kuhn-validation.json
       - name: Installed-wheel validation (core-only and optional)
         run: |
           python -m pip wheel --no-build-isolation --no-deps --no-index --wheel-dir "$RUNNER_TEMP/pp-wheel" .

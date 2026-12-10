@@ -11,6 +11,7 @@ import pytest
 
 LAYERS = {
     "core": set(),
+    "research": {"core"},
     "adapters": {"core"},
     "training": {"core", "adapters"},
     "api": {"core", "adapters"},
@@ -72,6 +73,9 @@ import sys
 from importlib.util import find_spec
 sys.path.insert(0, {str(PACKAGE.parent)!r})
 assert find_spec("pokerkit") is None
+from poker_pro_ai.core.extensive_game import traverse
+from poker_pro_ai.research.kuhn import KuhnGame
+assert len(traverse(KuhnGame())) == 55
 from poker_pro_ai.core.cards import Card, starting_classes
 from poker_pro_ai.core.deck import Deck
 from poker_pro_ai.core.evaluation import HandEvaluator

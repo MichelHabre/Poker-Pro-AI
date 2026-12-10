@@ -1,0 +1,13 @@
+{
+  "url": "https://michelhabre.github.io/Poker-Pro-AI/",
+  "source": {
+    "revision": "2f9666ff275d7cff287f6225bcf5828371b45941",
+    "dirty": false
+  },
+  "engine": "0.3.1",
+  "all19_asset_hashes_match": true,
+  "logical_bytes": 14340755,
+  "root_html_matches": true,
+  "checked_utc": "2026-12-10T20:49:46.314529+00:00",
+  "method": "Read-only public HTTPS manifest/root and every asset size/SHA256 vs git show v0.3.1:docs/static-inventory-v0.3.1.json; no build/deployment."
+}
