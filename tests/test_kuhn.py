@@ -136,6 +136,44 @@ def test_oracle_catches_wrong_utility(monkeypatch):
 
 
 def test_oracle_catches_wrong_selected_key(monkeypatch):
-    monkeypatch.setattr(KuhnInformation, 'key', property(lambda self: 'wrong:' + self.rank))
-    with pytest.raises(GameValidationError):
+    original_key = KuhnInformation.key.fget
+    monkeypatch.setattr(KuhnInformation, 'key',
+                        property(lambda self: original_key(self) + ':wrong'))
+    with pytest.raises(ValueError, match='information'):
+        validate_kuhn()
+
+
+def test_independent_recall_compares_own_remembered_sequence():
+    tree = reference_tree()
+    history = ('JQ', 'check', 'bet')
+    tree[history] = replace(tree[history], information=tree[('JQ',)].information)
+    with pytest.raises(ValueError, match='recall'):
+        reference_recall(tree)
+
+
+def test_oracle_catches_wrong_chance_probabilities(monkeypatch):
+    from poker_pro_ai.core.extensive_game import ChanceNode
+    original = KuhnGame.node
+
+    def wrong(self, state):
+        node = original(self, state)
+        if isinstance(node, ChanceNode):
+            entries = list(node.outcomes)
+            entries[0] = (entries[0][0], Fraction(1, 12))
+            entries[1] = (entries[1][0], Fraction(1, 4))
+            return ChanceNode(tuple(entries))
+        return node
+    monkeypatch.setattr(KuhnGame, 'node', wrong)
+    with pytest.raises(ValueError, match='chance'):
+        validate_kuhn()
+
+
+def test_oracle_catches_wrong_legal_order(monkeypatch):
+    original = KuhnGame.node
+
+    def wrong(self, state):
+        node = original(self, state)
+        return replace(node, actions=tuple(reversed(node.actions))) if isinstance(node, PlayerNode) else node
+    monkeypatch.setattr(KuhnGame, 'node', wrong)
+    with pytest.raises(ValueError, match='action'):
         validate_kuhn()
