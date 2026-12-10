@@ -88,9 +88,9 @@ def main() -> None:
             python = str(environment / 'bin/python')
             run([python, '-m', 'pip', 'install', '--no-deps', '--no-index', str(wheel)], base)
             smoke = str(project / 'scripts/smoke_distribution.py')
-            run([python, '-I', smoke, '--expected-version', '0.3.1'], base)
+            run([python, '-I', smoke, '--expected-version', '0.4.0a1'], base)
             run([python, '-m', 'pip', 'install', '--no-deps', '--no-index', str(optional)], base)
-            run([python, '-I', smoke, '--expected-version', '0.3.1', '--evaluation'], base)
+            run([python, '-I', smoke, '--expected-version', '0.4.0a1', '--evaluation'], base)
             evidence['core_only_and_optional'] = 'passed'
     except Exception as error:
         evidence['failed_cases'].append(str(error))
