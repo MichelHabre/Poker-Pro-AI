@@ -133,3 +133,8 @@ wheel. The dispatch-only workflow and owner/tag environment protection stay unch
 The initial math-panel placeholder issue remains deferred. No deployment or V0.4B
 is authorized by alpha publication; all existing readiness/privacy/mobile/license
 limitations and $0 CAD paid expenditure remain.
+
+The unchanged static playground branding/release link remains v0.3.1. Local alpha
+builds identify the selected engine version in the manifest and authoritative
+inspection/protocol data; the public application continues to use its approved
+0.3.1 wheel. This release does not update playground branding or deployment.

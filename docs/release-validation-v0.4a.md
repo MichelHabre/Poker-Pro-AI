@@ -51,8 +51,7 @@ npm run test:build --prefix web
 BROWSERS=all PLAYWRIGHT_BROWSERS_PATH=/tmp/pp-v03f-browsers npm test --prefix web
 ```
 
-Release-alignment local results are recorded in the completion evidence below after
-execution. The [original independent validation](validation-v0.4a.md) and all original
+Release-alignment local results are recorded below with new raw evidence. The [original independent validation](validation-v0.4a.md) and all original
 [raw measurements](benchmarks/v0.4a/) remain unchanged. Original measured workload:
 3.675ms,66,998bytes traced peak,21,839,872bytes process peak RSS; single instrumented
 Kuhn/reference comparison plus negative budgets, not strategy or application latency.
@@ -83,3 +82,25 @@ full strategic latency, heads-up executable NLHE, scripted opponents, uncertifie
 physical mobile, targeted privacy checks, browser-local execution, undecided license,
 nonblocking Node.js Actions warnings and deferred initial math-placeholder issue.
 No V0.4B. Paid expenditure remains **$0 CAD**.
+
+
+## Completed local alpha validation
+
+Clean source `9eaa52cb6614bddbf451a65f66031044764eb819`, installed0.4.0a1:
+**1,025 normal tests passed**,1 slow deselected; separate exhaustive run1 passed,
+2,598,960 hands/7,462 ordered values (24.718879s enumeration,24.95s pytest wall time).
+Strict mypy37 production/research modules,24 scripts,1 web helper all pass. Strict
+TypeScript, clean build and all29 build regression checks pass, including actual
+0.4.0a1 ->0.4.0a2 ->0.4.0a1. Stable/alpha/NaN selection probes pass. Both locks unchanged.
+All51 Playwright cases pass across Chromium/Firefox/WebKit,106 native comparison
+boundaries per browser; no retries or skipped cases. Source archive, rebuilt wheel,
+py.typed and installed core-only/optional evaluator smoke checks pass with0.4.0a1.
+
+[Raw local commands/logs](benchmarks/v0.4a-release/local-regression.json),
+[alpha Kuhn evidence](benchmarks/v0.4a-release/kuhn.json) and
+[source/wheel evidence](benchmarks/v0.4a-release/distribution.json) preserve source,
+dirty state, exact environment, measurement method and outcomes. Kuhn reproduces
+original result SHA256 `0f4d4c9375d90aa743f4b46b99d936a822cc999e8aac139d981eb0c019073e3a`.
+The alpha run measured3.251ms/66,998bytes traced peak; this single instrumented
+workload is not a speedup claim or strategic latency measurement. Failed cases:none.
+Final exact-head PR/main/tag CI and commit IDs are recorded in the official release.

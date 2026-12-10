@@ -126,6 +126,11 @@
 - Preserve user changes. Do not publish, push, or select a project license implicitly.
 
 ## Permanent GitHub milestone workflow
+- Version alignment includes package metadata, installed assertions, CI wheel glob,
+  both smoke modes and both standalone distribution-verifier smoke calls, current
+  native/browser generator output and build-regression baseline/temporary/restoration
+  compatibility. Preserve historical fixtures/locks/inventories. Verify prerelease
+  status and latest regular release independently; alpha publication never implies deployment.
 - Preserve every major milestone and development submilestone on GitHub. Use a
   dedicated descriptive feature branch; never develop directly on main.
 - Make descriptive incremental commits. Push only within the user's authorized
