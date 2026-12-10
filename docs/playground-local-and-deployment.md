@@ -116,3 +116,20 @@ project license is selected. Pinned upstream notices/source links/license texts
 remain included and their deployed bytes match the approved inventory. Further
 distribution or deployment changes still require applicable owner authorization.
 No paid service, domain, payment credentials, strategy/training or V0.4 work here.
+
+
+## V0.4A alpha package versus deployed v0.3.1
+
+V0.4A release alignment uses Python0.4.0a1 locally and in CI. The unchanged app builds
+against the selected checkout's wheel; the build-regression helper accepts stable
+or alpha baselines, changes0.4.0a1 ->0.4.0a2 for its isolated transition test, then
+restores0.4.0a1 while retaining all29 integrity/restoration checks. The current native
+reference is regenerated with the installed alpha. No application behavior changes.
+
+These CI/local artifacts are not a deployment. Public Pages stays at immutable
+v0.3.1/source2f9666f and package0.3.1, all19 assets/14,340,755 logical bytes as recorded
+in the approved release inventory. Do not regenerate that inventory from an alpha
+wheel. The dispatch-only workflow and owner/tag environment protection stay unchanged.
+The initial math-panel placeholder issue remains deferred. No deployment or V0.4B
+is authorized by alpha publication; all existing readiness/privacy/mobile/license
+limitations and $0 CAD paid expenditure remain.

@@ -5,7 +5,7 @@
 **[♠ Play the Live Demo](https://michelhabre.github.io/Poker-Pro-AI/)** · [Public deployment verification](docs/deployment-v0.3.1.md)
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/Version-0.3.1-blue)
+![Version](https://img.shields.io/badge/Version-0.4.0a1-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Field](https://img.shields.io/badge/Field-Artificial%20Intelligence-purple)
 ![Tests](https://img.shields.io/badge/Validation-See%20Report-brightgreen)
@@ -24,8 +24,8 @@ TypeScript only presents authoritative values. No strategic AI is implemented.
 **V0.3F is completed, released, owner-deployed and publicly verified** at the Live
 Demo above, from immutable release commit `2f9666ff275d7cff287f6225bcf5828371b45941`.
 [Verification and limitations](docs/deployment-v0.3.1.md) distinguish independent
-public tests from owner observations. Further deployment changes require separate approval. V0.4A is an authorized
-research candidate below; subsequent research and publication remain gated.
+public tests from owner observations. Further deployment changes require separate approval. V0.4A has separate final publication approval below; subsequent research and
+deployment changes remain gated.
 See [release notes and validation](docs/release-notes-v0.3.1.md).
 
 ![Actual public desktop playground](docs/screenshots/v0.3.1-public-desktop.png)
@@ -57,22 +57,25 @@ Workload, cache, transfer/memory caveats and original/final raw data are in the
 browser report. These are neither strategic decision latency nor production
 internet/mobile guarantees.
 
-## V0.4A game-theoretic foundation — candidate for review
+## V0.4A game-theoretic foundation — v0.4.0-alpha.1 prerelease
 
 Typed finite two-player zero-sum game contracts, exact rational chance/utility values,
 bounded history traversal, and a separate research-layer Kuhn poker model are
-implemented on the feature branch. Independent complete-tree validation compares
+implemented and independently reviewed in PR #24. Independent complete-tree validation compares
 **55 histories, 54 edges, 30 terminal payoffs and 12 information sets**, including
 perfect recall across all 24 player histories. Generic contracts remain independent
 of NLHE, the optional evaluator and the browser. No strategic algorithm is implemented.
 
-Candidate validation: **1,025 normal tests**, retained exhaustive2,598,960-hand/
+Validation: **1,025 normal tests**, retained exhaustive2,598,960-hand/
 7,462-value ranking, strict typing, source/wheel checks and all51 browser tests pass.
-See [specification / proposed ADR0010](docs/decisions/0010-finite-game-foundation.md),
+See [specification / accepted ADR0010](docs/decisions/0010-finite-game-foundation.md),
 [validation and raw evidence](docs/validation-v0.4a.md) and
-[remaining roadmap](docs/roadmap.md). Package metadata remains **0.3.1**; the deployed
-v0.3.1 application is unchanged. Proposed v0.4.0-alpha.1 / Python0.4.0a1 requires a
-separately approved release-preparation PR. Merge, publication and V0.4B require
+[remaining roadmap](docs/roadmap.md). V0.4A has final technical and publication
+approval for [v0.4.0-alpha.1](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.4.0-alpha.1),
+Python **0.4.0a1**, following history-preserving implementation and release-alignment
+PRs. [Release validation](docs/release-validation-v0.4a.md) and the release record
+retain final-main/tag CI and publication evidence. **v0.3.1 remains the latest regular
+release and the unchanged deployed application.** V0.4B and further deployment require
 separate approval. Existing LIMITED / NOT EVALUATED readiness assessments remain.
 
 ## Overview
@@ -343,7 +346,7 @@ Mandatory runtime dependencies remain empty; the optional `evaluation` extra pin
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3A–V0.3E are completed; V0.3.0 consolidation is released; V0.3F is completed, released, deployed and publicly verified as v0.3.1; V0.4 remains separately gated.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3A–V0.3E are completed; V0.3.0 consolidation is released; V0.3F is completed, released, deployed and publicly verified as v0.3.1; V0.4A is completed with alpha.1 publication approval; V0.4B remains separately gated.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure
@@ -373,7 +376,9 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 - [x] **V0.3E — Simulator Optimization, Independent Validation and Training Readiness (v0.3.0-alpha.5 prerelease)**
 - [x] **V0.3.0 — Poker Simulation Engine (approved regular release)**
 - [x] **V0.3F — Visual Simulator Playground (v0.3.1; released, deployed, publicly verified)**
-- [ ] **V0.4 — Game Theory Foundation**
+- [x] **V0.4A — Game-Theoretic Foundation (v0.4.0-alpha.1 prerelease)**
+  - Typed finite-game contracts, exact Kuhn and independent full-tree/recall checks
+- [ ] **Remaining V0.4 — Game Theory Research (separately gated)**
   - CFR on a small, formally specified imperfect-information game
   - Written regret equations and information sets
   - Independently checked game values and convergence diagnostics
@@ -392,7 +397,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 
 V0.7–V1.0 milestones and release criteria have not been defined in the existing roadmap. A professional-level release remains a long-term objective without a promised date or strength level.
 
-All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation is released; V0.3F is completed, released, deployed and publicly verified as v0.3.1. Further deployment changes and V0.4 require separate approval.
+All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation is released; V0.3F is completed, released, deployed and publicly verified as v0.3.1. Further deployment changes and V0.4B require separate approval.
 
 ## Performance and Validation
 
@@ -471,9 +476,12 @@ Existing documentation remains available:
 
 ## Current Development Status
 
-Current approved regular release: **v0.3.1**, Python **0.3.1**, with **908 normal tests**,
-retained exhaustive **2,598,960 five-card hands /7,462 ordered comparison values**,
-strict typing for **32 production modules /22 scripts** and the build helper, Python **3.11–3.13** CI,
+Current approved prerelease: **v0.4.0-alpha.1**, Python **0.4.0a1**, with
+**1,025 normal tests** and exact independently validated Kuhn structure/recall.
+Latest regular/deployed release remains **v0.3.1**, Python **0.3.1** (908 tests at release).
+The current suite retains
+exhaustive **2,598,960 five-card hands /7,462 ordered comparison values**,
+strict typing for **37 production/research modules /24 scripts** and the build helper, Python **3.11–3.13** CI,
 both installed-wheel modes and unchanged durable cross-runtime replay fixtures.
 PP owns authoritative heads-up simulation and general2–9-player settlement math;
 PokerKit stays optional evaluation/research infrastructure. Trusted execution reduces

@@ -7,8 +7,8 @@ rights before committing third-party content. Never commit private hand historie
 Every claim needs a citation or a reproducible derivation/experiment.
 
 
-V0.4A candidate executable research lives in `src/poker_pro_ai/research` so installed
+V0.4A executable research lives in `src/poker_pro_ai/research` so installed
 wheels carry the concrete Kuhn model and independent reference. This top-level tree
 retains bibliographic/algorithm/dataset notes. No third-party papers/code are vendored.
-See [proposed ADR0010](../docs/decisions/0010-finite-game-foundation.md) for primary
+See [accepted ADR0010](../docs/decisions/0010-finite-game-foundation.md) for primary
 sources, provenance, acceptance and future separately gated profile/reach requirements.

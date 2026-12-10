@@ -187,3 +187,16 @@ v0.3.0, then Python3.11–3.13 tag CI before a regular release (not prerelease).
 Record exact post-commit PR/commit/CI IDs in the official release. No PyPI, production
 changes, optimization, license selection, V0.3F/hosting/API or V0.4 in publication.
 V0.3F is next under separate scope/stack/numbering/hosting/deployment approval.
+
+
+## V0.4A final publication approval
+
+PR24 reviewed head0d0d8ee passed all eight branch/PR jobs, synthetic merge6ce5b2b
+matching its source tree. History-preserving merge d02ee10 retains all eight commits.
+Final owner approval authorizes separate release alignment for Python0.4.0a1,
+alpha-aware build regression, generated current native fixture and current docs only.
+Require eight exact-head PR/push jobs before its merge; four merged-main jobs before
+annotatedv0.4.0-alpha.1; four tag jobs before an official GitHub prerelease. Preserve
+all12 prior annotated tags/11 releases. v0.3.1 remains latest regular and deployed
+source2f9666f; no dispatch/environment/protection/inventory change, registry publication
+or V0.4B. Release record retains post-commit PR/merge/tag/CI IDs. Expenditure $0 CAD.
