@@ -1,0 +1,78 @@
+{
+  "run": {
+    "id": 48449252100,
+    "html_url": "https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/48449252100",
+    "head_sha": "2f9666ff275d7cff287f6225bcf5828371b45941",
+    "head_branch": "v0.3.1",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-10T01:32:32Z",
+    "updated_at": "2026-12-10T01:35:47Z",
+    "path": ".github/workflows/pages-approved.yml"
+  },
+  "initiator": "MichelHabre",
+  "jobs": [
+    {
+      "id": 148820895807,
+      "name": "build",
+      "html_url": "https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/48449252100/job/148820895807",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T01:32:37Z",
+      "completed_at": "2026-12-10T01:33:10Z"
+    },
+    {
+      "id": 148821183325,
+      "name": "deploy",
+      "html_url": "https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/48449252100/job/148821183325",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T01:35:32Z",
+      "completed_at": "2026-12-10T01:35:46Z"
+    }
+  ],
+  "approvals": [
+    {
+      "reviewer": "MichelHabre",
+      "state": "approved",
+      "environment_names": [
+        "github-pages"
+      ]
+    }
+  ],
+  "tag": {
+    "name": "v0.3.1",
+    "type": "annotated",
+    "object_sha": "ba2c85d39594bd2a8d5931412b46271f8a0691d1",
+    "commit": "2f9666ff275d7cff287f6225bcf5828371b45941"
+  },
+  "pages": {
+    "html_url": "https://michelhabre.github.io/Poker-Pro-AI/",
+    "public": true,
+    "build_type": "workflow",
+    "https_enforced": true,
+    "cname": null
+  },
+  "environment": {
+    "name": "github-pages",
+    "can_admins_bypass": false,
+    "required_reviewers": [
+      "MichelHabre"
+    ],
+    "prevent_self_review": false,
+    "branch_policies": [
+      {
+        "name": "v0.3.1",
+        "type": "tag"
+      }
+    ]
+  },
+  "deployment": {
+    "id": 8428275276,
+    "status": "success",
+    "environment_url": "https://michelhabre.github.io/Poker-Pro-AI/",
+    "log_url": "https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/48449252100/job/148821183325"
+  },
+  "evidence_scope": "Read-only GitHub API snapshot; current protections and recorded deployment approval, not a complete settings-change audit."
+}

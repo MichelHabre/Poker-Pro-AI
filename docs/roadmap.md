@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidated V0.3.0 is released (Python0.3.0); V0.3F is completed as v0.3.1 (Python0.3.1); public hosting and V0.4 require separate approval. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidated V0.3.0 is released (Python0.3.0); V0.3F is completed as v0.3.1 (Python0.3.1); V0.3F is publicly deployed and verified; further deployment changes and V0.4 require separate approval. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | V0.3D (completed, alpha.4 prerelease) | Complete simulation and deterministic replay | Explicit/private RNG control, full system/deal/action history, round transitions, immutable branching and observation isolation |
 | V0.3E (completed, alpha.5 prerelease) | Simulator optimization, independent validation and readiness assessment | Profile-led engine-owned trusted path, exact recall contract, bounded equivalence/resource/concurrency evidence and workload-specific targets; no training authorization |
 | V0.3.0 (completed, approved regular release) | Consolidated simulator without new production features; Python0.3.0 | 838 normal tests, exhaustive mathematics, integration review, bounded equivalence/performance, packaging/history preservation; approved PR #19 merge365782c and separately validated release preparation/main/tag CI |
-| V0.3F (completed as regular v0.3.1) | Real-engine static visual playground, Python0.3.1 | Selected Pyodide worker, Play/Spectate/Inspect/math/replay;908 Python/51 browser cases,106 native equivalence boundaries per browser; approved history-preserving publication; public Pages separately gated; see validation-v0.3f.md |
+| V0.3F (completed as regular v0.3.1) | Real-engine static visual playground, Python0.3.1 | Selected Pyodide worker, Play/Spectate/Inspect/math/replay;908 Python/51 browser cases,106 native equivalence boundaries per browser; approved history-preserving publication and owner-deployed, independently verified public Pages; deployment-v0.3.1.md; see validation-v0.3f.md |
 | V0.4 | CFR on a small formally specified imperfect-information game | Written regret equations, information sets, independently checked game values and convergence diagnostics |
 | V0.5 | Bounded NLHE abstraction and local self-play experiments | Documented abstraction error, resource limits, held-out evaluation; no claim of full-game equilibrium |
 | V0.6 | Offline hand-analysis API and authorized training client | Versioned serialization, validation, integration tests and authorization constraints |
@@ -297,6 +297,9 @@ PR21 approved be7bdc2 merged as c81438e preserving fourteen commits. Separate
 release preparation aligns Python0.3.1 and current build/fixture/docs metadata.
 Authoritative core/evaluator and historical reports/benchmarks/replay fixtures
 remain unchanged. [Release notes](release-notes-v0.3.1.md) record validation;
-[owner handoff](playground-local-and-deployment.md) separates GitHub release from
-public hosting. No Pages enablement/dispatch or V0.4 is authorized. Readiness stays
+[public deployment report](deployment-v0.3.1.md) records owner-approved run48449252100,
+exact release hashes and actual public-browser verification. V0.3F is completed,
+released, deployed and publicly verified. Further deployment changes require approval.
+V0.4 small formally specified imperfect-information games/CFR is next, separately
+gated; no algorithm implementation, training, optimization or paid compute now. Readiness stays
 LIMITED for bounded research, NOT EVALUATED / NOT READY for large-scale training.

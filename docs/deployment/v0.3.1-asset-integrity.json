@@ -1,0 +1,154 @@
+{
+  "verified_at_utc": "2026-12-10T01:41:46.699062+00:00",
+  "public_url": "https://michelhabre.github.io/Poker-Pro-AI/",
+  "approved_source": {
+    "revision": "2f9666ff275d7cff287f6225bcf5828371b45941",
+    "dirty": false
+  },
+  "annotated_tag": "v0.3.1",
+  "inventory_assets": 19,
+  "logical_asset_bytes": 14340755,
+  "all_hashes_match": true,
+  "responses": [
+    {
+      "path": "manifest.json",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/manifest.json",
+      "http_status": 200,
+      "bytes": 5208,
+      "sha256": "d56b171d5be75f9ccb9106d748e22024682914ad0968fe5203fec138bc0498a5"
+    },
+    {
+      "path": "ENGINE_NOTICES.txt",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/ENGINE_NOTICES.txt",
+      "http_status": 200,
+      "bytes": 1408,
+      "sha256": "3a5a2123d7df30c46acc78ea0518d776a8b868539ed6a48ac5c69c72106a426d"
+    },
+    {
+      "path": "NOTICES.txt",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/NOTICES.txt",
+      "http_status": 200,
+      "bytes": 1574,
+      "sha256": "280852a5b96a012d3e1ba6fbae6ab10462bd68e295d474e53fb8562a82d64744"
+    },
+    {
+      "path": "checkdown.json",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/checkdown.json",
+      "http_status": 200,
+      "bytes": 16358,
+      "sha256": "f0b169fd9226bfcaa650df45c37d21a5a563db7c0bc3cceeb3f00f71725df5ae"
+    },
+    {
+      "path": "index.html",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/index.html",
+      "http_status": 200,
+      "bytes": 8032,
+      "sha256": "63d829e1bc69f401ef085f03c87c6ba3959e22fe5ac63545580ac5363840ed09"
+    },
+    {
+      "path": "main.js",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/main.js",
+      "http_status": 200,
+      "bytes": 22637,
+      "sha256": "bc929b1d3eefe0162e525bb5d12494dea7e2eac14617a7a3ae6e966ebedaabcc"
+    },
+    {
+      "path": "runtime/CPYTHON_LICENSE.txt",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/CPYTHON_LICENSE.txt",
+      "http_status": 200,
+      "bytes": 13936,
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "path": "runtime/EMSCRIPTEN_LICENSE.txt",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/EMSCRIPTEN_LICENSE.txt",
+      "http_status": 200,
+      "bytes": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    {
+      "path": "runtime/PYODIDE_LICENSE.txt",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/PYODIDE_LICENSE.txt",
+      "http_status": 200,
+      "bytes": 16725,
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "path": "runtime/micropip-0.9.0-py3-none-any.whl",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/micropip-0.9.0-py3-none-any.whl",
+      "http_status": 200,
+      "bytes": 114896,
+      "sha256": "034f22763607744f982d2911170c50b496a38b8ba0535e5a09618475b1d7b051"
+    },
+    {
+      "path": "runtime/packaging-24.2-py3-none-any.whl",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/packaging-24.2-py3-none-any.whl",
+      "http_status": 200,
+      "bytes": 71930,
+      "sha256": "fbf6a5ace596eb8e28fe0089ecfc0bca2eb3930563e9ca06acb98ea5302b99f7"
+    },
+    {
+      "path": "runtime/pyodide-lock.json",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide-lock.json",
+      "http_status": 200,
+      "bytes": 112205,
+      "sha256": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c"
+    },
+    {
+      "path": "runtime/pyodide.asm.js",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide.asm.js",
+      "http_status": 200,
+      "bytes": 1255688,
+      "sha256": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51"
+    },
+    {
+      "path": "runtime/pyodide.asm.wasm",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide.asm.wasm",
+      "http_status": 200,
+      "bytes": 10105545,
+      "sha256": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f"
+    },
+    {
+      "path": "runtime/pyodide.js",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/pyodide.js",
+      "http_status": 200,
+      "bytes": 14913,
+      "sha256": "b4cb23a53aba19c221659b9fb40a2f18281d685691dc06647fb0afd0681baf98"
+    },
+    {
+      "path": "runtime/python_stdlib.zip",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/runtime/python_stdlib.zip",
+      "http_status": 200,
+      "bytes": 2360737,
+      "sha256": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16"
+    },
+    {
+      "path": "style.css",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/style.css",
+      "http_status": 200,
+      "bytes": 15736,
+      "sha256": "7c5b9fcb22c671ea9151f010eb96149dcd4a9669319674d49360781d564ad209"
+    },
+    {
+      "path": "wheels/poker_pro_ai-0.3.1-py3-none-any.whl",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/wheels/poker_pro_ai-0.3.1-py3-none-any.whl",
+      "http_status": 200,
+      "bytes": 83907,
+      "sha256": "fecb795d387d745e58936b8e2aadf68bc196e2d3a2c3a2c9c550a0d026a07038"
+    },
+    {
+      "path": "wheels/pokerkit-0.7.8-py3-none-any.whl",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/wheels/pokerkit-0.7.8-py3-none-any.whl",
+      "http_status": 200,
+      "bytes": 115745,
+      "sha256": "e95fbe6b4aac97ac90511e622be6040fd26bbee082b29d64c633834bac1a1779"
+    },
+    {
+      "path": "worker.js",
+      "url": "https://michelhabre.github.io/Poker-Pro-AI/worker.js",
+      "http_status": 200,
+      "bytes": 3690,
+      "sha256": "03afa2873d7f3778f5da1f594b65c9b4ad29db33ca27b456453c7eac53977bf1"
+    }
+  ]
+}

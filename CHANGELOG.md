@@ -4,12 +4,26 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Post-release documentation closure — V0.3F public deployment (2026-12-10 UTC)
+
+- Owner-authorized deployment run [48449252100](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/48449252100)
+  built/deployed immutable v0.3.1 commit `2f9666ff275d7cff287f6225bcf5828371b45941`.
+- [Live Demo](https://michelhabre.github.io/Poker-Pro-AI/) independently verified:
+  exact 19-asset release hashes, real Python worker, modes, settlement, math, replay,
+  cancellation and desktop/mobile layouts. See [permanent report](docs/deployment-v0.3.1.md),
+  recorded owner approval/protection snapshot and additive public screenshots.
+- Document nonblocking initial math-placeholder copy issue; no website change.
+- Documentation-only closure; package remains 0.3.1, all twelve tags/eleven releases,
+  deployed assets and historical evidence preserved. No redeployment or protection
+  change. V0.4 remains separately gated; no strategic intelligence. Expenditure $0.
+
 ## v0.3.1 — Visual Simulator Playground (approved regular release, 2026-12-10)
 
 PR #21 approved be7bdc2 merged as c81438e with all fourteen commits preserved.
 Separate validated release preparation aligns Python0.3.1 and browser fixtures;
 no core/evaluator changes. [Release notes](docs/release-notes-v0.3.1.md).
-Public deployment remains separately owner-gated. No V0.4.
+At release publication, public deployment was separately owner-gated; the
+subsequent approved/verified deployment is recorded above. No V0.4.
 
 - Real Python engine/PokerKit in pinned Pyodide worker; optional selected boundary
   and four observation-only scripted demos outside unchanged core.
@@ -32,7 +46,8 @@ Public deployment remains separately owner-gated. No V0.4.
 - Retain908 Python tests; expand browser coverage to51 cases across three engines,
   including controlled actual-worker reply barriers and virtual-clock cancellation.
 - Manual exact-release deployment guards strengthened; public distribution approval
-  and real GitHub environment restrictions remain owner prerequisites. No deployment.
+  and real GitHub environment restrictions were prerequisites at technical review;
+  the later owner-approved deployment is recorded in the closure entry above.
 - [Additive review record](docs/review-corrections-v0.3f.md); preserve original reports,
   screenshots and benchmarks. Core/rules/replay remain unchanged; package0.3.1.
 - Version-derived build regression baseline/future-version transition, regenerated

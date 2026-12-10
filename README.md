@@ -2,6 +2,8 @@
 
 **An intelligent poker decision engine research project pursuing mathematics, game theory, and eventually machine learning.**
 
+**[♠ Play the Live Demo](https://michelhabre.github.io/Poker-Pro-AI/)** · [Public deployment verification](docs/deployment-v0.3.1.md)
+
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Version](https://img.shields.io/badge/Version-0.3.1-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
@@ -19,12 +21,18 @@ TypeScript only presents authoritative values. No strategic AI is implemented.
 
 **Local preview:** http://127.0.0.1:4173/Poker-Pro-AI/ after following the
 [local build instructions](docs/playground-local-and-deployment.md).
-There is no verified public live demo yet. **v0.3.1** is the approved regular release;
-public distribution/deployment remains separately owner-gated. V0.4 has not begun.
+**V0.3F is completed, released, owner-deployed and publicly verified** at the Live
+Demo above, from immutable release commit `2f9666ff275d7cff287f6225bcf5828371b45941`.
+[Verification and limitations](docs/deployment-v0.3.1.md) distinguish independent
+public tests from owner observations. Further deployment changes and V0.4 require
+separate approval; V0.4 has not begun.
 See [release notes and validation](docs/release-notes-v0.3.1.md).
 
-![Actual desktop playground](docs/screenshots/v0.3f-desktop.png)
+![Actual public desktop playground](docs/screenshots/v0.3.1-public-desktop.png)
 
+[Public mobile](docs/screenshots/v0.3.1-public-mobile.png) ·
+[Public settlement](docs/screenshots/v0.3.1-public-settlement.png) ·
+[Original local desktop](docs/screenshots/v0.3f-desktop.png) ·
 [Review desktop](docs/screenshots/v0.3f-review-desktop.png) ·
 [Review mobile](docs/screenshots/v0.3f-review-mobile.png) ·
 [Discarded state](docs/screenshots/v0.3f-review-unavailable.png) ·
@@ -91,7 +99,8 @@ The official release record supplies post-commit CI/publication evidence. Packag
 **0.3.0**; earlier prereleases/measurements retain their original metadata.
 
 The subsequent **V0.3F v0.3.1 release** is described above. Its pinned browser
-stack is validated; public hosting still requires separate owner authorization. No interface was added during the historical V0.3.0 publication.
+stack is validated and the public deployment is independently verified; further
+deployment changes require separate owner authorization. No interface was added during the historical V0.3.0 publication.
 
 ## V0.3E completed — simulator efficiency and readiness assessment
 
@@ -316,7 +325,7 @@ Mandatory runtime dependencies remain empty; the optional `evaluation` extra pin
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3A–V0.3E are completed; V0.3.0 consolidation is released; V0.3F is completed as v0.3.1; public deployment and V0.4 remain separately gated.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3A–V0.3E are completed; V0.3.0 consolidation is released; V0.3F is completed, released, deployed and publicly verified as v0.3.1; V0.4 remains separately gated.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure
@@ -345,7 +354,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 - [x] **V0.3D — Complete Simulation and Deterministic Replay (v0.3.0-alpha.4 prerelease)**
 - [x] **V0.3E — Simulator Optimization, Independent Validation and Training Readiness (v0.3.0-alpha.5 prerelease)**
 - [x] **V0.3.0 — Poker Simulation Engine (approved regular release)**
-- [x] **V0.3F — Visual Simulator Playground (v0.3.1; public hosting separately gated)**
+- [x] **V0.3F — Visual Simulator Playground (v0.3.1; released, deployed, publicly verified)**
 - [ ] **V0.4 — Game Theory Foundation**
   - CFR on a small, formally specified imperfect-information game
   - Written regret equations and information sets
@@ -365,7 +374,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 
 V0.7–V1.0 milestones and release criteria have not been defined in the existing roadmap. A professional-level release remains a long-term objective without a promised date or strength level.
 
-All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation is released; V0.3F is completed as v0.3.1. Public deployment and V0.4 require separate approval.
+All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation is released; V0.3F is completed, released, deployed and publicly verified as v0.3.1. Further deployment changes and V0.4 require separate approval.
 
 ## Performance and Validation
 
