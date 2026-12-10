@@ -1,6 +1,14 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
+- Current authorization: V0.4A candidate development, local validation, feature push
+  and PR only, superseding earlier V0.4 prohibition solely for this bounded scope.
+  Commit specification/ADR0010 before code. Generic exact finite-game contracts and
+  bounded traversal belong in core; Kuhn/reference in research -> core only.
+  Preserve package0.3.1, deployedv0.3.1, all twelve tags/eleven releases, NLHE and web.
+  No strategy evaluation/best response/CFR/training/optimization/V0.4B. Stop after
+  eight final-head CI jobs for independent review; no merge/version/release/deploy.
+  See docs/decisions/0010-finite-game-foundation.md. All paid expenditure $0 CAD.
 - V0.3F Visual Simulator Playground development/local validation/PR publication is
   completed as v0.3.1, Python0.3.1, from v0.3.0/e76610d. Final approval covers
   PR21 approved be7bdc2 merge c81438e, separate validated release preparation,
@@ -16,8 +24,8 @@
   bounded math and actual replay. All chips simulated; explicit research view.
   Preserve twelve annotated tags/eleven releases, historical reports/fixtures/artifacts.
   Owner-authorized public deployment of v0.3.1/2f9666f via run48449252100 is complete
-  and independently verified; see docs/deployment-v0.3.1.md. Current task permits
-  read-only public verification and documentation-only branch/PR closure, not merge.
+  and independently verified; see docs/deployment-v0.3.1.md. That task permitted
+  historical public verification and documentation closure, since completed.
   Preserve deployed assets, package0.3.1, tag/release and actual owner-review/tag
   protections. No redeploy, Pages/account/protection change, new version/tag/release
   or documentation merge without applicable separate approval. No V0.4/CFR/training/
@@ -81,7 +89,7 @@
 - Use `src/poker_pro_ai` and keep the core independent of UI, API, adapters,
   training, network access, filesystem operations, and third-party poker types.
 - Dependencies: interfaces -> api; api -> core/adapters; training -> core/adapters;
-  adapters -> core; core -> standard library only. No reverse imports or cycles.
+  adapters -> core; research -> core; core -> standard library only. No reverse imports or cycles.
 - Keep package initializers free of execution, I/O, and dependency re-exports.
 - Put simulator integration behind an adapter. Do not rebuild poker functionality
   already supplied by a validated library without a documented reason.
