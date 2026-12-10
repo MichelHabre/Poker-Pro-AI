@@ -1,9 +1,10 @@
 # ADR 0009 — Browser-local engine playground
 
-Status: selected after real-browser feasibility; V0.3F review candidate, 2026-12-09.
-Base v0.3.0/e76610d; engine package stays0.3.0. No merge/release/public deployment.
+Status: accepted by final technical approval of be7bdc2; released as v0.3.1.
+Base v0.3.0/e76610d; package0.3.1 alignment leaves core unchanged.
+GitHub release publication is approved; public deployment remains separately gated.
 
-Trial pinned Pyodide0.27.7 (Python3.12) in a dedicated worker, the locally built PP
+Use validated pinned Pyodide0.27.7 (Python3.12) in a dedicated worker, the locally built PP
 wheel and unchanged optional PokerKit0.7.8 evaluator. Official runtime docs:
 https://pyodide.org/en/0.27.7/usage/webworker.html and
 https://pyodide.org/en/0.27.7/usage/loading-packages.html.
@@ -26,7 +27,8 @@ security against a visitor modifying their own runtime or competitive multiplaye
 
 Prefer GitHub Pages after proof and approval. Read hosting limits:
 https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits.
-No Pages enablement/account changes/deployment before final approval. No paid service.
+No Pages enablement/account changes/deployment without separate distribution approval
+and actual owner reviewer/tag protections; technical/release approval is insufficient. No paid service.
 
 ## Feasibility outcome
 

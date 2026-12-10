@@ -2,19 +2,23 @@
 
 ## Scope and integrity
 - V0.3F Visual Simulator Playground development/local validation/PR publication is
-  authorized on feature/v0.3f-visual-playground from v0.3.0/e76610d. Keep engine0.3.0.
+  completed as v0.3.1, Python0.3.1, from v0.3.0/e76610d. Final approval covers
+  PR21 approved be7bdc2 merge c81438e, separate validated release preparation,
+  history-preserving merge, annotated tag and regular GitHub release. No PyPI publication.
   Follow ADR0009/acceptance/protocol. Retain selected-boundary/native-WASM tests,
   browser CI, frontend generation/context ownership across every async continuation,
   explicit discarded-state clearing and context-bound math/research output. Normal
   builds must use clean staged inventory and required read-only reviewed locks.
   See docs/review-corrections-v0.3f.md. Retain bounded resources and same-origin dependency integrity/notices.
-  See docs/playground-local-and-deployment.md for exact futurev0.3.1 alignment. Trial actual Pyodide/PokerKit first; no JS poker
+  See docs/playground-local-and-deployment.md for version-alignment evidence and owner deployment handoff. Trial actual Pyodide/PokerKit first; no JS poker
   rules or evaluator replacement. Add optional boundary/UI outside unchanged core.
   Play/Spectate/Inspect, selected observations, scripted demos (never strategies),
   bounded math and actual replay. All chips simulated; explicit research view.
   Preserve eleven tags/ten releases, historical reports/fixtures/references/artifacts.
-  No public deployment, Pages/account changes, merge/version/tag/release until final
-  approval; proposed futurev0.3.1. No V0.4/CFR/training/real-money/live integration.
+  No public deployment, Pages/account changes or deployment dispatch. Owner must
+  separately authorize public distribution and configure github-pages reviewers/tag
+  restrictions. Release approval does not authorize hosting. Preserve published v0.3.1
+  unchanged. No V0.4/CFR/training/real-money/live integration.
   No paid services. V0.3.0 publication is complete; engine correctness stays authoritative.
   HandEngine remains the fully audited reference/untrusted boundary; TrustedHandEngine
   handles inherit engine-owned provenance through supported issuance/actual replay.

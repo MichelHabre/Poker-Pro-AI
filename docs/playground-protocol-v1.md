@@ -1,6 +1,6 @@
 # Playground protocol 1 — selected JSON boundary
 
-Engine stays0.3.0; proposed playground releasev0.3.1 after approval. One worker,
+Engine/package0.3.1; approved playground releasev0.3.1. Core schema unchanged. One worker,
 one current hand, one replay (<=65 stable states), one outstanding UI request.
 Requests exactly {v:1,session:printable ASCII<=64,id:positive monotonic integer,
 op:fixed enum,payload:object}. Worker boot is separate and accepts only build manifest.

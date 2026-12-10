@@ -1,6 +1,6 @@
 # V0.3F local run and approval-gated deployment
 
-Feature candidate only. Engine/package remains **0.3.0**. No public deployment has
+Approved release **v0.3.1**, engine/package **0.3.1**. No public deployment has
 been performed; the anticipated https://michelhabre.github.io/Poker-Pro-AI/ address
 is unverified and must not be advertised as a live demo.
 
@@ -34,44 +34,59 @@ initialization error and reset control. Build output is ignored, never committed
 cd web
 npx playwright install chromium firefox webkit
 BROWSERS=all npm test
-node benchmark.mjs
 cd ..
 node web/visual-check.mjs
 ```
 
 Linux CI installs browser OS prerequisites using `playwright install --with-deps`.
 Local test browsers may use `PLAYWRIGHT_BROWSERS_PATH` for a writable cache.
-Raw workload output goes to docs/benchmarks/v0.3f-browser-resources-final.json; screenshots
+The benchmark command writes the historical default path: use a distinct copied
+script/output path for any new measurement; never overwrite retained evidence. Screenshots
 come from the running actual application, never a mockup.
 
-## Future owner-approved publication (not authorized/executed now)
+## Official v0.3.1 release and owner deployment handoff
 
-1. Review the feature PR, its exact head and all Python/browser checks. Approve a
-   history-preserving merge separately; wait for merged-main CI.
-2. Prepare a separate reviewed **v0.3.1** alignment PR: pyproject version, installed
-   version assertions, old CI wheel globs/smoke expected versions, web build wheel
-   selection/manifest engine field, UI baseline version text, native fixture engine
-   field/digests, README/CHANGELOG/roadmap and relevant workflow/report expectations.
-   Historical fixtures/reports/tags retain their original metadata. Rerun normal,
-   exhaustive, typing, source/wheel and actual browser equivalence/build checks.
-3. After approval and final main CI, create an annotated immutable v0.3.1 tag and
-   release. Preserve all old tags/releases. Check tag CI before deployment.
-4. Owner: Settings → Pages → Build and deployment → Source → **GitHub Actions**;
-   Settings → Environments → github-pages → require an owner reviewer and limit
-   deployment to the approved release tag. Check free-hosting terms/repository
-   visibility and licensing authorization. No plan/visibility/account changes now.
-5. Dispatch **owner-approved static deployment** from tag v0.3.1 with `approved_sha`
-   equal to the full final reviewed release commit and `release_tag=v0.3.1`.
-   Workflow refuses a different dispatch ref/tag/SHA or a revision outside main;
-   the github-pages environment is the final owner approval gate. It does not
-   configure or enable Pages. Build uploads only web/dist; no secret required.
-6. Verify the actual deployment URL/subpath, all runtime assets, Play/Spectate/
-   Inspect, math/replay and mobile layout in the public build. Then add a prominent
-   **Live Demo** link and record exact deployment/CI URLs through reviewed docs.
+GitHub release publication is approved; public distribution and deployment are not.
+See [release notes](release-notes-v0.3.1.md) for final SHA/CI evidence through the
+immutable release record. The release-preparation PR aligns package, assertions,
+CI, UI and actual native response digests to0.3.1. Build derives wheel metadata
+from pyproject.toml; build regression derives baseline and tests a distinct next
+patch version, restoring original output. Private npm tooling remains0.0.0/private:
+it is not a published package or the engine version. Both dependency locks remain
+unchanged. Existing durable alpha.4 replay fixtures retain their original metadata.
 
-The static workflow is prepared but has never been dispatched. The environment
-review rule must be configured by the owner before use; YAML alone cannot enforce
-an account setting. No merge, tag, release or public deployment is authorized now.
+**Owner steps, only after separate public-distribution authorization:**
+
+1. Open [Pages settings](https://github.com/MichelHabre/Poker-Pro-AI/settings/pages),
+   choose Build and deployment → Source → **GitHub Actions**.
+2. Open [environment settings](https://github.com/MichelHabre/Poker-Pro-AI/settings/environments),
+   create **github-pages**, require the authorized owner reviewer and restrict
+   deployment to tag **v0.3.1**. Review administrator-bypass and self-review settings.
+   If the owner initiates and approves their own run, preventing self-review requires
+   a different authorized reviewer. Do not silently weaken existing protections.
+3. Use workflow **owner-approved static deployment**, filename
+   `.github/workflows/pages-approved.yml`. Obtain the immutable peeled release SHA:
+
+   ```sh
+   RELEASE_SHA=$(gh api repos/MichelHabre/Poker-Pro-AI/commits/v0.3.1 --jq .sha)
+   gh workflow run pages-approved.yml --repo MichelHabre/Poker-Pro-AI --ref v0.3.1 -f approved_sha="$RELEASE_SHA" -f release_tag=v0.3.1
+   ```
+
+   The final publication report supplies the exact SHA and fully expanded command.
+   Dispatch only after separate authorization and actual protection configuration.
+4. Open the Actions run, review the deployment awaiting **github-pages**, select
+   **Review deployments**, select the environment and **Approve and deploy** as
+   the required reviewer. Build is exact annotated tag/SHA on main, clean provenance,
+   read-only locks and inventoried static output. Workflow does not enable Pages.
+5. Expected address **https://michelhabre.github.io/Poker-Pro-AI/** is unverified.
+   After actual deployment verify HTTPS/subpath/runtime/worker/version0.3.1,
+   Play/Spectate/Inspect, complete showdown/settlement, math/replay, reset and
+   cancellation, responsive layout, same-origin requests and no private data,
+   secrets or analytics leakage. Only then add Live Demo through reviewed docs.
+
+Do not run deployment during this release task. No paid plan/domain, account or
+visibility change, package registry publication or payment credentials authorized.
+Project license remains undecided; public availability is not an open-source license.
 
 ## Final-review deployment conditions (2026-12-09)
 
@@ -85,7 +100,7 @@ this manifest with browser results. `npm run test:build --prefix web` exercises
 isolated repeated/stale/failed-output/lock/integrity cases; it never edits checkout
 locks. Intentional dependency changes require a separate reviewed lock update,
 upstream integrity/license verification and all checks, never automatic trust on
-first download. Build remains version-derived; current package stays0.3.0.
+first download. Build remains version-derived; current package is0.3.1.
 
 The prepared workflow is dispatch-only, from exact annotated v0.3.1, bound to a full
 approved40-character SHA on main; it checks clean lockfiles and exact clean-build
@@ -102,10 +117,10 @@ per month, and Pages is not for commercial transactions/commercial SaaS or sensi
 transactions. The proposed noncommercial simulated-chip research project appears
 consistent with this scope; this is not GitHub approval or a legal certification.
 The app has no analytics/persistent private data, but GitHub's hosting logs visitor
-IP addresses for security. Terms must be rechecked before actual publication.
+IP addresses for security. Terms rechecked for release preparation on2026-12-10; recheck before actual deployment.
 
-**Public distribution authorization is still withheld** by the owner pending final
-review. No new license is selected. Pinned upstream notices/source links/license
+**Public website distribution authorization remains separately gated** by the owner.
+GitHub release publication is approved, not Pages deployment. No new license is selected. Pinned upstream notices/source links/license
 texts are included; project code/assets and dependency redistribution authorization
-must be confirmed by the owner with final publication approval. Availability of free
+for the public website must be separately confirmed by the owner before deployment. Availability of free
 hosting and permissive/open-source dependencies does not itself grant that approval.

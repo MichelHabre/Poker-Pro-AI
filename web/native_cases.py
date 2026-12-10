@@ -1,5 +1,6 @@
 """Generate deterministic native protocol references; no independent poker engine."""
 from pathlib import Path
+from importlib.metadata import version
 from hashlib import sha256
 import json
 from poker_pro_ai.api.playground import Playground
@@ -35,6 +36,6 @@ for config,plan in configs:
  for index in range(r['replay']['length']):request('seek',{'index':index})
  request('live')
  cases.append({'config':config,'schedule':plan,'request_start':start,'request_end':len(rows),'final':final})
-out={'engine':'0.3.0','session':'equivalence','cases':cases,'operations':rows,'scope':'Full selected protocol response digests; native and browser execute same authoritative engine; independent core correctness references remain in retained Python tests.'}
+out={'engine':version('poker-pro-ai'),'session':'equivalence','cases':cases,'operations':rows,'scope':'Full selected protocol response digests; native and browser execute same authoritative engine; independent core correctness references remain in retained Python tests.'}
 Path('web/tests/native-reference.json').write_text(json.dumps(out,indent=2)+'\n')
 print(len(cases),'cases /',len(rows),'native protocol/replay boundaries')
