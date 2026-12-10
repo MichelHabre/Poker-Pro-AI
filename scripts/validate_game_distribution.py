@@ -40,7 +40,7 @@ def main() -> None:
 
     try:
         with tempfile.TemporaryDirectory(prefix='pp-v04a-distribution-') as temporary:
-            base = Path(temporary)
+            base = Path(temporary).resolve()
             run([sys.executable, '-c',
                  'from setuptools.build_meta import build_sdist; build_sdist(' + repr(str(base)) + ')'], root)
             archive = next(base.glob('*.tar.gz'))
