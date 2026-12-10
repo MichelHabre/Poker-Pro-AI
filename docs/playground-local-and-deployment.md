@@ -1,8 +1,8 @@
 # V0.3F local run and approval-gated deployment
 
-Approved release **v0.3.1**, engine/package **0.3.1**. No public deployment has
-been performed; the anticipated https://michelhabre.github.io/Poker-Pro-AI/ address
-is unverified and must not be advertised as a live demo.
+Approved release **v0.3.1**, engine/package **0.3.1**, is owner-deployed and publicly
+verified at **https://michelhabre.github.io/Poker-Pro-AI/**. See the permanent
+[deployment verification report](deployment-v0.3.1.md) for evidence and limitations.
 
 ## Reproduce locally
 
@@ -44,49 +44,39 @@ The benchmark command writes the historical default path: use a distinct copied
 script/output path for any new measurement; never overwrite retained evidence. Screenshots
 come from the running actual application, never a mockup.
 
-## Official v0.3.1 release and owner deployment handoff
+## Completed owner deployment and public verification
 
-GitHub release publication is approved; public distribution and deployment are not.
-See [release notes](release-notes-v0.3.1.md) for final SHA/CI evidence through the
-immutable release record. The release-preparation PR aligns package, assertions,
-CI, UI and actual native response digests to0.3.1. Build derives wheel metadata
-from pyproject.toml; build regression derives baseline and tests a distinct next
-patch version, restoring original output. Private npm tooling remains0.0.0/private:
-it is not a published package or the engine version. Both dependency locks remain
-unchanged. Existing durable alpha.4 replay fixtures retain their original metadata.
+The owner authorized distribution, configured Pages/protection, dispatched workflow
+**owner-approved static deployment** (`.github/workflows/pages-approved.yml`) from
+annotated **v0.3.1**, and approved **github-pages**. Successful run
+[48449252100](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/48449252100)
+built/deployed exact release commit **2f9666ff275d7cff287f6225bcf5828371b45941**.
+[Live Demo](https://michelhabre.github.io/Poker-Pro-AI/) is independently publicly
+verified; [permanent report](deployment-v0.3.1.md) records actual browser results,
+all 19 asset hashes, public screenshots and recorded owner approval.
 
-**Owner steps, only after separate public-distribution authorization:**
+Current read-only settings snapshot: Pages source **GitHub Actions**, HTTPS
+required, environment **github-pages**, required reviewer **MichelHabre**, only tag
+**v0.3.1**, administrator bypass disabled. Prevent self-review is disabled: the owner
+initiated and approved this deployment. Preventing self-review would require a
+different authorized reviewer; do not weaken or change protection during closure.
 
-1. Open [Pages settings](https://github.com/MichelHabre/Poker-Pro-AI/settings/pages),
-   choose Build and deployment → Source → **GitHub Actions**.
-2. Open [environment settings](https://github.com/MichelHabre/Poker-Pro-AI/settings/environments),
-   create **github-pages**, require the authorized owner reviewer and restrict
-   deployment to tag **v0.3.1**. Review administrator-bypass and self-review settings.
-   If the owner initiates and approves their own run, preventing self-review requires
-   a different authorized reviewer. Do not silently weaken existing protections.
-3. Use workflow **owner-approved static deployment**, filename
-   `.github/workflows/pages-approved.yml`. Obtain the immutable peeled release SHA:
+This task permits documentation-only closure and read-only verification. Do not
+redispatch, redeploy, change Pages/account/protection settings, bump the package,
+create another tag/release or merge the documentation PR without separate approval.
+Future deployment changes require their own authorization, exact reviewed revision,
+actual environment approval and public smoke/integrity verification. Historical
+[release handoff](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.3.1)
+remains preserved; its then-unverified URL/gate statements describe release-time
+status, superseded by the completed deployment record above.
 
-   ```sh
-   RELEASE_SHA=$(gh api repos/MichelHabre/Poker-Pro-AI/commits/v0.3.1 --jq .sha)
-   gh workflow run pages-approved.yml --repo MichelHabre/Poker-Pro-AI --ref v0.3.1 -f approved_sha="$RELEASE_SHA" -f release_tag=v0.3.1
-   ```
-
-   The final publication report supplies the exact SHA and fully expanded command.
-   Dispatch only after separate authorization and actual protection configuration.
-4. Open the Actions run, review the deployment awaiting **github-pages**, select
-   **Review deployments**, select the environment and **Approve and deploy** as
-   the required reviewer. Build is exact annotated tag/SHA on main, clean provenance,
-   read-only locks and inventoried static output. Workflow does not enable Pages.
-5. Expected address **https://michelhabre.github.io/Poker-Pro-AI/** is unverified.
-   After actual deployment verify HTTPS/subpath/runtime/worker/version0.3.1,
-   Play/Spectate/Inspect, complete showdown/settlement, math/replay, reset and
-   cancellation, responsive layout, same-origin requests and no private data,
-   secrets or analytics leakage. Only then add Live Demo through reviewed docs.
-
-Do not run deployment during this release task. No paid plan/domain, account or
-visibility change, package registry publication or payment credentials authorized.
-Project license remains undecided; public availability is not an open-source license.
+The release remains package0.3.1, core/evaluator unchanged, npm tooling0.0.0/private.
+The build derives wheel metadata from pyproject; its regression derives the baseline
+and checks a distinct next patch version/restoration. Both locks and durable alpha.4
+fixtures remain unchanged. Documentation CI may rebuild a different README-bearing
+wheel for its own checkout; it does not replace deployed release assets or update
+the approved release inventory. Public availability does not select a project
+license or imply trained intelligence. V0.4 remains separately gated.
 
 ## Final-review deployment conditions (2026-12-09)
 
@@ -107,7 +97,8 @@ approved40-character SHA on main; it checks clean lockfiles and exact clean-buil
 provenance. Read-only build permissions and deployment-only pages/id-token grants
 remain. It does not create required reviewers or enforce owner identity by YAML
 alone. Owner must actually configure github-pages reviewers/tag restrictions before
-any dispatch. Pages remains disabled and no deployment has been attempted.
+any authorized dispatch. These prerequisites were subsequently configured by the
+owner; the successful approved deployment and current protections are recorded above.
 
 Reviewed official [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits),
 [Pages description](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
@@ -117,10 +108,11 @@ per month, and Pages is not for commercial transactions/commercial SaaS or sensi
 transactions. The proposed noncommercial simulated-chip research project appears
 consistent with this scope; this is not GitHub approval or a legal certification.
 The app has no analytics/persistent private data, but GitHub's hosting logs visitor
-IP addresses for security. Terms rechecked for release preparation on2026-12-10; recheck before actual deployment.
+IP addresses for security. Hosting limits/Pages description rechecked during public verification on2026-12-10.
+Recorded paid-service expenditure remains$0; account invoices were not audited.
 
-**Public website distribution authorization remains separately gated** by the owner.
-GitHub release publication is approved, not Pages deployment. No new license is selected. Pinned upstream notices/source links/license
-texts are included; project code/assets and dependency redistribution authorization
-for the public website must be separately confirmed by the owner before deployment. Availability of free
-hosting and permissive/open-source dependencies does not itself grant that approval.
+The owner has now authorized the published v0.3.1 website distribution. No new
+project license is selected. Pinned upstream notices/source links/license texts
+remain included and their deployed bytes match the approved inventory. Further
+distribution or deployment changes still require applicable owner authorization.
+No paid service, domain, payment credentials, strategy/training or V0.4 work here.

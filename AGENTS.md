@@ -14,11 +14,15 @@
   rules or evaluator replacement. Add optional boundary/UI outside unchanged core.
   Play/Spectate/Inspect, selected observations, scripted demos (never strategies),
   bounded math and actual replay. All chips simulated; explicit research view.
-  Preserve eleven tags/ten releases, historical reports/fixtures/references/artifacts.
-  No public deployment, Pages/account changes or deployment dispatch. Owner must
-  separately authorize public distribution and configure github-pages reviewers/tag
-  restrictions. Release approval does not authorize hosting. Preserve published v0.3.1
-  unchanged. No V0.4/CFR/training/real-money/live integration.
+  Preserve twelve annotated tags/eleven releases, historical reports/fixtures/artifacts.
+  Owner-authorized public deployment of v0.3.1/2f9666f via run48449252100 is complete
+  and independently verified; see docs/deployment-v0.3.1.md. Current task permits
+  read-only public verification and documentation-only branch/PR closure, not merge.
+  Preserve deployed assets, package0.3.1, tag/release and actual owner-review/tag
+  protections. No redeploy, Pages/account/protection change, new version/tag/release
+  or documentation merge without applicable separate approval. No V0.4/CFR/training/
+  real-money/live integration. Record observed UI limitations; do not fix the website
+  under documentation-only authorization.
   No paid services. V0.3.0 publication is complete; engine correctness stays authoritative.
   HandEngine remains the fully audited reference/untrusted boundary; TrustedHandEngine
   handles inherit engine-owned provenance through supported issuance/actual replay.
@@ -37,8 +41,9 @@
   Readiness stays LIMITED for small-game preparation and bounded heads-up research;
   large-scale solving/training NOT EVALUATED / NOT READY. Simulation throughput is
   not training throughput or established strategic decision latency.
-  Browser playground is now authorized locally; public hosting/deployment and V0.4
-  still require separate approval. No strategic/training/multiway engine changes.
+  Browser playground is publicly deployed/verified at
+  https://michelhabre.github.io/Poker-Pro-AI/. V0.4 is the next separately gated
+  small-game/CFR research milestone. No strategic/training/multiway engine changes.
 - Follow ADR0007: no hidden-derived public identifiers, no raw exceptions in policy
   results, no trusted imported postflop origins in normal execution. Replay recomputes
   evidence and requires explicit private deck; seed alone is insufficient.
@@ -61,7 +66,7 @@
 - V0.3C general 2–9-player settlement mathematics does not authorize multiway
   betting. V0.3D heads-up progression/replay is authorized; V0.3E is completed; no further optimization is authorized in publication.
   No strategy, CFR, training, neural networks,
-  public services now; only the authorized local playground boundary/UI. Follow ADR 0006 net-escrow accounting; never credit old
+  new public services now; only the released, owner-authorized static playground. Follow ADR 0006 net-escrow accounting; never credit old
   refunds twice or force final balances into pre-settlement snapshots.
 - Policy observations must be immutable selected public fields plus own cards,
   never omniscient references, hidden hands/deck/burns/RNG/seed/debug payloads.
