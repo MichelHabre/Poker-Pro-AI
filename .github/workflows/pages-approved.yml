@@ -1,0 +1,71 @@
+name: owner-approved static deployment
+# PREPARATION ONLY. Do not dispatch or enable Pages without separate owner approval.
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Full final reviewed release commit SHA
+        required: true
+        type: string
+      release_tag:
+        description: Owner-approved immutable release tag
+        default: v0.3.1
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: approved-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.approved_sha }}
+          fetch-depth: 0
+      - name: Require exact published approved revision on main
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          DISPATCH_REF: ${{ github.ref }}
+        run: |
+          [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$RELEASE_TAG" = v0.3.1
+          test "$DISPATCH_REF" = "refs/tags/$RELEASE_TAG"
+          test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+          test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$APPROVED_SHA"
+          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
+          git merge-base --is-ancestor "$APPROVED_SHA" origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: npm ci && npm run typecheck && npm run build
+        working-directory: web
+      - name: Require clean reviewed dependency locks and exact build provenance
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: |
+          git diff --exit-code -- web/package-lock.json web/vendor-lock.json
+          python -c 'import json,os; m=json.load(open("web/dist/manifest.json")); assert m["source"] == {"revision":os.environ["APPROVED_SHA"],"dirty":False}'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

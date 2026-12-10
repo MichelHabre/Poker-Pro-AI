@@ -1,0 +1,19 @@
+{
+  "name": "pp-visual-playground",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "preview": "python serve.py",
+    "test:build": "node test-build.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "esbuild": "0.25.12",
+    "@playwright/test": "1.56.1",
+    "pyodide": "0.27.7"
+  }
+}

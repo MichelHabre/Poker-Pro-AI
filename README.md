@@ -10,6 +10,44 @@
 
 ---
 
+## V0.3F visual playground — review candidate
+
+Play simulated heads-up hands, watch bounded scripted demonstrations, inspect
+selected engine outputs and replay actual audited hands in the browser. The same
+Python **0.3.0** engine runs in a dedicated Pyodide worker with PokerKit0.7.8;
+TypeScript only presents authoritative values. No strategic AI is implemented.
+
+**Local preview:** http://127.0.0.1:4173/Poker-Pro-AI/ after following the
+[local build instructions](docs/playground-local-and-deployment.md).
+There is no verified public live demo yet. Proposed future release **v0.3.1**;
+merge/version/tag/release/public hosting await final approval. V0.4 has not begun.
+
+![Actual desktop playground](docs/screenshots/v0.3f-desktop.png)
+
+[Review desktop](docs/screenshots/v0.3f-review-desktop.png) ·
+[Review mobile](docs/screenshots/v0.3f-review-mobile.png) ·
+[Discarded state](docs/screenshots/v0.3f-review-unavailable.png) ·
+[Original mobile](docs/screenshots/v0.3f-mobile.png) ·
+[Validation](docs/validation-v0.3f.md) ·
+[Final-review corrections](docs/review-corrections-v0.3f.md) ·
+[Browser measurements](docs/browser-performance-v0.3f.md) ·
+[Information boundaries](docs/playground-information-boundaries.md) ·
+[Protocol1](docs/playground-protocol-v1.md)
+
+Local validation: **908 normal tests** (all838 original tests retained), exhaustive
+2,598,960 hands/7,462 values, strict typing32 production modules/22 scripts,
+**51 actual browser tests** across Chromium/Firefox/WebKit, each comparing106
+native response/action/replay boundaries. Browser Python3.12.7; native compatibility
+3.11–3.13 is independently checked by CI. Desktop/tablet/mobile viewports are tested;
+physical iOS/Android devices are not certified. See report for final-head CI.
+
+The preserved pre-review build measured local loopback startup spans1.37–7.44s,
+bounded checkdown hand31–198ms,
+100-sample mathematical workload68–459ms, committed WASM heap34.625MiB.
+Workload, cache, transfer/memory caveats and original/final raw data are in the
+browser report. These are neither strategic decision latency nor production
+internet/mobile guarantees.
+
 ## Overview
 
 Poker Pro AI (PP) is an independent artificial intelligence research and engineering project focused on developing a professional-level No-Limit Texas Hold'em decision engine.
@@ -25,7 +63,7 @@ AI. [Official release](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/
 records final release-preparation PR/commit and verified main/tag CI.
 No trained strategy, professional strategic performance or GTO convergence is established.
 
-**V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. Those mathematical prereleases contain no executable betting. V0.3B below adds per-street betting; the released mathematical milestones contain no full simulator. V0.3D below adds bounded complete heads-up execution; no strategy, trained model, API service or user interface is implemented.**
+**V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. Those mathematical prereleases contain no executable betting. V0.3B below adds per-street betting; the released mathematical milestones contain no full simulator. V0.3D below adds bounded complete heads-up execution; no strategy, trained model or API service is implemented. The V0.3F candidate above adds an isolated browser interface.**
 
 > The objective is to evaluate decisions with incomplete information, rather than predict the winning cards. Optimality must be established for a specified game and method; it is not assumed.
 
@@ -51,11 +89,9 @@ professional strategy or full strategic decision latency claim.
 The official release record supplies post-commit CI/publication evidence. Package
 **0.3.0**; earlier prereleases/measurements retain their original metadata.
 
-**V0.3F Visual Simulator Playground is next, under separate approval**: proposed
-browser heads-up table with play against scripted opponents, spectate and inspect/
-replay modes, simulated chips only, engine-authoritative controls and separate player/
-privileged views. Stack, release numbering, hosting and deployment remain undecided.
-No playground/web dependencies/API/hosting, V0.4 or training begins in publication.
+The subsequent **V0.3F review candidate** is described above. Its pinned browser
+stack is selected and locally validated; proposedv0.3.1/public hosting still require
+final approval. No interface was added during the historical V0.3.0 publication.
 
 ## V0.3E completed — simulator efficiency and readiness assessment
 
@@ -309,7 +345,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 - [x] **V0.3D — Complete Simulation and Deterministic Replay (v0.3.0-alpha.4 prerelease)**
 - [x] **V0.3E — Simulator Optimization, Independent Validation and Training Readiness (v0.3.0-alpha.5 prerelease)**
 - [x] **V0.3.0 — Poker Simulation Engine (approved regular release)**
-- [ ] **V0.3F — Visual Simulator Playground (proposed; after consolidated v0.3.0 and separate approval)**
+- [ ] **V0.3F — Visual Simulator Playground (implemented review candidate; release/public hosting pending)**
 - [ ] **V0.4 — Game Theory Foundation**
   - CFR on a small, formally specified imperfect-information game
   - Written regret equations and information sets
@@ -329,7 +365,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 
 V0.7–V1.0 milestones and release criteria have not been defined in the existing roadmap. A professional-level release remains a long-term objective without a promised date or strength level.
 
-All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation is approved for publication; V0.3F/V0.4 require separate approval.
+All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation is released; V0.3F development is implemented for review. V0.3F publication/deployment and V0.4 require separate approval.
 
 ## Performance and Validation
 
@@ -441,7 +477,7 @@ The latest historical mathematical prerelease is [**v0.2.0-alpha.3 — Expected 
 - V0.2B release evidence: **168 normal tests** plus one slow test. Python 3.11/3.12/3.13 compatibility is covered locally and in remote CI; strict typing and dependency checks pass.
 - Retained exhaustive validation covers all **2,598,960** five-card hands, exact category counts, all **7,462** comparison values and their complete ordering. Independent sampled seven-card checks include 10,000 hands and 10,000 suit relabelings; they are not exhaustive seven-card validation.
 - Exact combinatorics, hypergeometric probabilities and board runouts; static weighted ranges; joint conditioning on legal disjoint holdings; exact and Monte Carlo showdown equity with fractional multiway ties, explicit budgets and sampling uncertainty. Draw completion and showdown equity are distinct from strategic action value.
-- Independent test-only equity enumeration and analytic fixtures validate common-pot shares, including all 990 known-opponent flop runouts (907/990 hero equity), joint-range collision conditioning and multiway ties.
+- Independent test-only equity enumeration and analytic fixtures validate common-pot shares, including all 990 known-opponent flop runouts (908/990 hero equity), joint-range collision conditioning and multiway ties.
 - Calibration used preselected seeds 0–19 at 100/1,000/10,000 samples. Observed RMSE was 0.03516430/0.00916348/0.00313254; approximate normal 95% interval coverage was 18/20,20/20,20/20 and Hoeffding coverage 20/20 at each size. This is descriptive evidence, not a calibration guarantee or a measure of range-model error.
 - V0.2C is completed: **297 normal tests plus one exhaustive test**, strict production/script typing, independent cashflow and affine uncertainty checks; Python 3.11–3.13 compatibility. Sampling uncertainty and source provenance remain explicit.
 - Those historical mathematical prereleases include no strategic policy, betting simulator, website, API or training run. Current heads-up simulation is described above; professional strategic strength, GTO convergence and trained intelligence remain unestablished. Total paid-service expenditure: **$0**.

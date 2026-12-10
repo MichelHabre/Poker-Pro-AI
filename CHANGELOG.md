@@ -4,6 +4,36 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.3F Visual Simulator Playground
+
+Feature review candidate; engine remains0.3.0. Proposed releasev0.3.1 only after
+final approval. No merge/tag/release/public deployment or V0.4.
+
+- Real Python engine/PokerKit in pinned Pyodide worker; optional selected boundary
+  and four observation-only scripted demos outside unchanged core.
+- Responsive original CSS table/cards, Play/Spectate/explicit research Inspect,
+  authoritative action controls/settlement, bounded math and actual audited replay.
+- 70 new Python cases;908 normal total, retained exhaustive mathematics,18 actual
+  browser cases initially and106 native-WASM response comparisons per engine.
+- Raw browser resource/workload evidence, screenshots, ADR0009/protocol1/notices,
+  source packaging and manual exact-approved-revision deployment preparation.
+- Corrected prescribed-script repeated raising, missing JSON import test setup,
+  fixture boot-envelope assertion and controls remaining active while pending.
+- [Validation/limitations](docs/validation-v0.3f.md), [browser measurements](docs/browser-performance-v0.3f.md).
+
+### V0.3F final-review corrections (unreleased)
+
+- Frontend/worker generations, owned continuations/timers and immediate discarded
+  state rendering; context-bound math/research results and assumptions invalidation.
+- Clean staged19-asset build, required11-entry read-only integrity lock, validated
+  wheel identity/version, source inventory and29 isolated regression checks.
+- Retain908 Python tests; expand browser coverage to51 cases across three engines,
+  including controlled actual-worker reply barriers and virtual-clock cancellation.
+- Manual exact-release deployment guards strengthened; public distribution approval
+  and real GitHub environment restrictions remain owner prerequisites. No deployment.
+- [Additive review record](docs/review-corrections-v0.3f.md); preserve original reports,
+  screenshots and benchmarks. Engine0.3.0/core/rules/replay remain unchanged.
+
 ## v0.3.0 — Poker Simulation Engine (approved regular release, 2026-12-09)
 
 Final owner technical/publication approval covers PR #19 head46107b8, merged as

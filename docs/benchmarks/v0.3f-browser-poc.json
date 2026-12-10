@@ -1,0 +1,2171 @@
+[
+  {
+    "browser": "chromium",
+    "version": "141.0.7390.37",
+    "elapsed_ms": 1403.7409579999999,
+    "result": {
+      "complete": {
+        "engine_version": "0.3.0",
+        "rules": "nlhe-cash-v1",
+        "execution": "trusted-engine-owned / audited replay",
+        "binding": {
+          "hand": {
+            "namespace": "poc",
+            "value": "hand1"
+          },
+          "revision": 28,
+          "path": "f85d1aabab4de285b8010699c44d55bed7352eb7a45ab5440f128ba4c2c607a3"
+        },
+        "mode": "spectate",
+        "stage": "settled",
+        "street": "river",
+        "actor": null,
+        "button": 0,
+        "blinds": [
+          1,
+          2
+        ],
+        "players": [
+          {
+            "id": "p0",
+            "name": "Script 1",
+            "stack": 198,
+            "starting": 200,
+            "street_contribution": 0,
+            "committed": 2,
+            "folded": false,
+            "all_in": false,
+            "cards": [
+              "5h",
+              "Js"
+            ]
+          },
+          {
+            "id": "p1",
+            "name": "Script 2",
+            "stack": 198,
+            "starting": 200,
+            "street_contribution": 0,
+            "committed": 2,
+            "folded": false,
+            "all_in": false,
+            "cards": []
+          }
+        ],
+        "board": [
+          "Ks",
+          "2c",
+          "3d",
+          "Ad",
+          "Kc"
+        ],
+        "escrow": 4,
+        "legal": [],
+        "events": [
+          {
+            "revision": 1,
+            "kind": "Initialized",
+            "data": {
+              "hand": {
+                "namespace": "poc",
+                "value": "hand1"
+              },
+              "config": {
+                "seats": [
+                  {
+                    "seat": {
+                      "value": 0
+                    },
+                    "player": {
+                      "value": "p0"
+                    },
+                    "starting_stack": 200
+                  },
+                  {
+                    "seat": {
+                      "value": 1
+                    },
+                    "player": {
+                      "value": "p1"
+                    },
+                    "starting_stack": 200
+                  }
+                ],
+                "button": {
+                  "value": 0
+                },
+                "small_blind": 1,
+                "big_blind": 2,
+                "chip_unit": "research-chip",
+                "variant": "nlhe-cash",
+                "rules_version": "nlhe-cash-v1",
+                "schema_version": 1
+              }
+            }
+          },
+          {
+            "revision": 2,
+            "kind": "Posted",
+            "data": {
+              "posting": {
+                "player": {
+                  "value": "p0"
+                },
+                "nominal": 1,
+                "posted": 1
+              }
+            }
+          },
+          {
+            "revision": 3,
+            "kind": "Posted",
+            "data": {
+              "posting": {
+                "player": {
+                  "value": "p1"
+                },
+                "nominal": 2,
+                "posted": 2
+              }
+            }
+          },
+          {
+            "revision": 8,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 0,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "preflop",
+                "action": {
+                  "kind": "call",
+                  "amount": 1
+                },
+                "contributed": 1,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 9,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 1,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "preflop",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 10,
+            "kind": "Closed",
+            "data": {
+              "round": "preflop"
+            }
+          },
+          {
+            "revision": 12,
+            "kind": "BoardDealt",
+            "data": {
+              "round": "flop",
+              "cards": [
+                "Ks",
+                "2c",
+                "3d"
+              ]
+            }
+          },
+          {
+            "revision": 13,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 2,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "flop",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 14,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 3,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "flop",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 15,
+            "kind": "Closed",
+            "data": {
+              "round": "flop"
+            }
+          },
+          {
+            "revision": 17,
+            "kind": "BoardDealt",
+            "data": {
+              "round": "turn",
+              "cards": [
+                "Ad"
+              ]
+            }
+          },
+          {
+            "revision": 18,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 4,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "turn",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 19,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 5,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "turn",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 20,
+            "kind": "Closed",
+            "data": {
+              "round": "turn"
+            }
+          },
+          {
+            "revision": 22,
+            "kind": "BoardDealt",
+            "data": {
+              "round": "river",
+              "cards": [
+                "Kc"
+              ]
+            }
+          },
+          {
+            "revision": 23,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 6,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "river",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 24,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 7,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "river",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 25,
+            "kind": "Closed",
+            "data": {
+              "round": "river"
+            }
+          },
+          {
+            "revision": 26,
+            "kind": "Ended",
+            "data": {
+              "reason": "showdown"
+            }
+          },
+          {
+            "revision": 27,
+            "kind": "Exposed",
+            "data": {
+              "hand": {
+                "player": {
+                  "value": "p0"
+                },
+                "hole_cards": [
+                  "5h",
+                  "Js"
+                ]
+              }
+            }
+          },
+          {
+            "revision": 28,
+            "kind": "Paid",
+            "data": {
+              "ledger": {
+                "reason": "showdown",
+                "entries": [
+                  {
+                    "participant": {
+                      "player": {
+                        "value": "p0"
+                      },
+                      "seat": {
+                        "value": 0
+                      },
+                      "starting": 200,
+                      "remaining": 198,
+                      "committed": 2,
+                      "folded": false,
+                      "recorded_returns": 0
+                    },
+                    "new_refund": 0,
+                    "award": 4
+                  },
+                  {
+                    "participant": {
+                      "player": {
+                        "value": "p1"
+                      },
+                      "seat": {
+                        "value": 1
+                      },
+                      "starting": 200,
+                      "remaining": 198,
+                      "committed": 2,
+                      "folded": false,
+                      "recorded_returns": 0
+                    },
+                    "new_refund": 0,
+                    "award": 0
+                  }
+                ],
+                "pots": [
+                  {
+                    "layer": {
+                      "lower": 0,
+                      "upper": 2,
+                      "contributors": [
+                        {
+                          "value": "p0"
+                        },
+                        {
+                          "value": "p1"
+                        }
+                      ],
+                      "eligibility": {
+                        "players": [
+                          {
+                            "value": "p0"
+                          },
+                          {
+                            "value": "p1"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "payouts": [
+                  {
+                    "winners": {
+                      "pot_index": 0,
+                      "players": [
+                        {
+                          "value": "p0"
+                        }
+                      ]
+                    },
+                    "allocations": [
+                      {
+                        "player": {
+                          "value": "p0"
+                        },
+                        "amount": 4
+                      }
+                    ]
+                  }
+                ],
+                "board": [
+                  "Ks",
+                  "2c",
+                  "3d",
+                  "Ad",
+                  "Kc"
+                ],
+                "exposed": [
+                  {
+                    "player": {
+                      "value": "p0"
+                    },
+                    "hole_cards": [
+                      "5h",
+                      "Js"
+                    ]
+                  }
+                ],
+                "schema_version": 1,
+                "chip_unit": "research-chip"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "sequence": 0,
+            "player": {
+              "value": "p0"
+            },
+            "round": "preflop",
+            "action": {
+              "kind": "call",
+              "amount": 1
+            },
+            "contributed": 1,
+            "all_in": false
+          },
+          {
+            "sequence": 1,
+            "player": {
+              "value": "p1"
+            },
+            "round": "preflop",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 2,
+            "player": {
+              "value": "p1"
+            },
+            "round": "flop",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 3,
+            "player": {
+              "value": "p0"
+            },
+            "round": "flop",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 4,
+            "player": {
+              "value": "p1"
+            },
+            "round": "turn",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 5,
+            "player": {
+              "value": "p0"
+            },
+            "round": "turn",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 6,
+            "player": {
+              "value": "p1"
+            },
+            "round": "river",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 7,
+            "player": {
+              "value": "p0"
+            },
+            "round": "river",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          }
+        ],
+        "refunds": [],
+        "settlement": {
+          "reason": "showdown",
+          "entries": [
+            {
+              "participant": {
+                "player": {
+                  "value": "p0"
+                },
+                "seat": {
+                  "value": 0
+                },
+                "starting": 200,
+                "remaining": 198,
+                "committed": 2,
+                "folded": false,
+                "recorded_returns": 0
+              },
+              "new_refund": 0,
+              "award": 4
+            },
+            {
+              "participant": {
+                "player": {
+                  "value": "p1"
+                },
+                "seat": {
+                  "value": 1
+                },
+                "starting": 200,
+                "remaining": 198,
+                "committed": 2,
+                "folded": false,
+                "recorded_returns": 0
+              },
+              "new_refund": 0,
+              "award": 0
+            }
+          ],
+          "pots": [
+            {
+              "layer": {
+                "lower": 0,
+                "upper": 2,
+                "contributors": [
+                  {
+                    "value": "p0"
+                  },
+                  {
+                    "value": "p1"
+                  }
+                ],
+                "eligibility": {
+                  "players": [
+                    {
+                      "value": "p0"
+                    },
+                    {
+                      "value": "p1"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "payouts": [
+            {
+              "winners": {
+                "pot_index": 0,
+                "players": [
+                  {
+                    "value": "p0"
+                  }
+                ]
+              },
+              "allocations": [
+                {
+                  "player": {
+                    "value": "p0"
+                  },
+                  "amount": 4
+                }
+              ]
+            }
+          ],
+          "board": [
+            "Ks",
+            "2c",
+            "3d",
+            "Ad",
+            "Kc"
+          ],
+          "exposed": [
+            {
+              "player": {
+                "value": "p0"
+              },
+              "hole_cards": [
+                "5h",
+                "Js"
+              ]
+            }
+          ],
+          "schema_version": 1,
+          "chip_unit": "research-chip"
+        },
+        "information": null,
+        "chip_conservation": true,
+        "zero_sum_profit": true,
+        "replay": {
+          "active": false,
+          "index": 0,
+          "length": 0
+        },
+        "commands": 8,
+        "terminal_reason": "showdown"
+      },
+      "turns": 8,
+      "times": [
+        null,
+        2.400000035762787,
+        2.400000035762787,
+        3.099999964237213,
+        3.199999988079071,
+        3.899999976158142,
+        4.600000023841858,
+        5,
+        5.100000023841858,
+        3.099999964237213
+      ],
+      "boot": {
+        "ready": true,
+        "load_ms": 1330.4000000357628,
+        "durable_replay": true,
+        "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+        "replay_ms": 27.200000000000113,
+        "wasm_heap_bytes": 36306944
+      },
+      "heap": 36306944
+    }
+  },
+  {
+    "browser": "firefox",
+    "version": "142.0.1",
+    "elapsed_ms": 7145.23,
+    "result": {
+      "complete": {
+        "engine_version": "0.3.0",
+        "rules": "nlhe-cash-v1",
+        "execution": "trusted-engine-owned / audited replay",
+        "binding": {
+          "hand": {
+            "namespace": "poc",
+            "value": "hand1"
+          },
+          "revision": 28,
+          "path": "f85d1aabab4de285b8010699c44d55bed7352eb7a45ab5440f128ba4c2c607a3"
+        },
+        "mode": "spectate",
+        "stage": "settled",
+        "street": "river",
+        "actor": null,
+        "button": 0,
+        "blinds": [
+          1,
+          2
+        ],
+        "players": [
+          {
+            "id": "p0",
+            "name": "Script 1",
+            "stack": 198,
+            "starting": 200,
+            "street_contribution": 0,
+            "committed": 2,
+            "folded": false,
+            "all_in": false,
+            "cards": [
+              "5h",
+              "Js"
+            ]
+          },
+          {
+            "id": "p1",
+            "name": "Script 2",
+            "stack": 198,
+            "starting": 200,
+            "street_contribution": 0,
+            "committed": 2,
+            "folded": false,
+            "all_in": false,
+            "cards": []
+          }
+        ],
+        "board": [
+          "Ks",
+          "2c",
+          "3d",
+          "Ad",
+          "Kc"
+        ],
+        "escrow": 4,
+        "legal": [],
+        "events": [
+          {
+            "revision": 1,
+            "kind": "Initialized",
+            "data": {
+              "hand": {
+                "namespace": "poc",
+                "value": "hand1"
+              },
+              "config": {
+                "seats": [
+                  {
+                    "seat": {
+                      "value": 0
+                    },
+                    "player": {
+                      "value": "p0"
+                    },
+                    "starting_stack": 200
+                  },
+                  {
+                    "seat": {
+                      "value": 1
+                    },
+                    "player": {
+                      "value": "p1"
+                    },
+                    "starting_stack": 200
+                  }
+                ],
+                "button": {
+                  "value": 0
+                },
+                "small_blind": 1,
+                "big_blind": 2,
+                "chip_unit": "research-chip",
+                "variant": "nlhe-cash",
+                "rules_version": "nlhe-cash-v1",
+                "schema_version": 1
+              }
+            }
+          },
+          {
+            "revision": 2,
+            "kind": "Posted",
+            "data": {
+              "posting": {
+                "player": {
+                  "value": "p0"
+                },
+                "nominal": 1,
+                "posted": 1
+              }
+            }
+          },
+          {
+            "revision": 3,
+            "kind": "Posted",
+            "data": {
+              "posting": {
+                "player": {
+                  "value": "p1"
+                },
+                "nominal": 2,
+                "posted": 2
+              }
+            }
+          },
+          {
+            "revision": 8,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 0,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "preflop",
+                "action": {
+                  "kind": "call",
+                  "amount": 1
+                },
+                "contributed": 1,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 9,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 1,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "preflop",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 10,
+            "kind": "Closed",
+            "data": {
+              "round": "preflop"
+            }
+          },
+          {
+            "revision": 12,
+            "kind": "BoardDealt",
+            "data": {
+              "round": "flop",
+              "cards": [
+                "Ks",
+                "2c",
+                "3d"
+              ]
+            }
+          },
+          {
+            "revision": 13,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 2,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "flop",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 14,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 3,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "flop",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 15,
+            "kind": "Closed",
+            "data": {
+              "round": "flop"
+            }
+          },
+          {
+            "revision": 17,
+            "kind": "BoardDealt",
+            "data": {
+              "round": "turn",
+              "cards": [
+                "Ad"
+              ]
+            }
+          },
+          {
+            "revision": 18,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 4,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "turn",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 19,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 5,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "turn",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 20,
+            "kind": "Closed",
+            "data": {
+              "round": "turn"
+            }
+          },
+          {
+            "revision": 22,
+            "kind": "BoardDealt",
+            "data": {
+              "round": "river",
+              "cards": [
+                "Kc"
+              ]
+            }
+          },
+          {
+            "revision": 23,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 6,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "river",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 24,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 7,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "river",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 25,
+            "kind": "Closed",
+            "data": {
+              "round": "river"
+            }
+          },
+          {
+            "revision": 26,
+            "kind": "Ended",
+            "data": {
+              "reason": "showdown"
+            }
+          },
+          {
+            "revision": 27,
+            "kind": "Exposed",
+            "data": {
+              "hand": {
+                "player": {
+                  "value": "p0"
+                },
+                "hole_cards": [
+                  "5h",
+                  "Js"
+                ]
+              }
+            }
+          },
+          {
+            "revision": 28,
+            "kind": "Paid",
+            "data": {
+              "ledger": {
+                "reason": "showdown",
+                "entries": [
+                  {
+                    "participant": {
+                      "player": {
+                        "value": "p0"
+                      },
+                      "seat": {
+                        "value": 0
+                      },
+                      "starting": 200,
+                      "remaining": 198,
+                      "committed": 2,
+                      "folded": false,
+                      "recorded_returns": 0
+                    },
+                    "new_refund": 0,
+                    "award": 4
+                  },
+                  {
+                    "participant": {
+                      "player": {
+                        "value": "p1"
+                      },
+                      "seat": {
+                        "value": 1
+                      },
+                      "starting": 200,
+                      "remaining": 198,
+                      "committed": 2,
+                      "folded": false,
+                      "recorded_returns": 0
+                    },
+                    "new_refund": 0,
+                    "award": 0
+                  }
+                ],
+                "pots": [
+                  {
+                    "layer": {
+                      "lower": 0,
+                      "upper": 2,
+                      "contributors": [
+                        {
+                          "value": "p0"
+                        },
+                        {
+                          "value": "p1"
+                        }
+                      ],
+                      "eligibility": {
+                        "players": [
+                          {
+                            "value": "p0"
+                          },
+                          {
+                            "value": "p1"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "payouts": [
+                  {
+                    "winners": {
+                      "pot_index": 0,
+                      "players": [
+                        {
+                          "value": "p0"
+                        }
+                      ]
+                    },
+                    "allocations": [
+                      {
+                        "player": {
+                          "value": "p0"
+                        },
+                        "amount": 4
+                      }
+                    ]
+                  }
+                ],
+                "board": [
+                  "Ks",
+                  "2c",
+                  "3d",
+                  "Ad",
+                  "Kc"
+                ],
+                "exposed": [
+                  {
+                    "player": {
+                      "value": "p0"
+                    },
+                    "hole_cards": [
+                      "5h",
+                      "Js"
+                    ]
+                  }
+                ],
+                "schema_version": 1,
+                "chip_unit": "research-chip"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "sequence": 0,
+            "player": {
+              "value": "p0"
+            },
+            "round": "preflop",
+            "action": {
+              "kind": "call",
+              "amount": 1
+            },
+            "contributed": 1,
+            "all_in": false
+          },
+          {
+            "sequence": 1,
+            "player": {
+              "value": "p1"
+            },
+            "round": "preflop",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 2,
+            "player": {
+              "value": "p1"
+            },
+            "round": "flop",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 3,
+            "player": {
+              "value": "p0"
+            },
+            "round": "flop",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 4,
+            "player": {
+              "value": "p1"
+            },
+            "round": "turn",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 5,
+            "player": {
+              "value": "p0"
+            },
+            "round": "turn",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 6,
+            "player": {
+              "value": "p1"
+            },
+            "round": "river",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 7,
+            "player": {
+              "value": "p0"
+            },
+            "round": "river",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          }
+        ],
+        "refunds": [],
+        "settlement": {
+          "reason": "showdown",
+          "entries": [
+            {
+              "participant": {
+                "player": {
+                  "value": "p0"
+                },
+                "seat": {
+                  "value": 0
+                },
+                "starting": 200,
+                "remaining": 198,
+                "committed": 2,
+                "folded": false,
+                "recorded_returns": 0
+              },
+              "new_refund": 0,
+              "award": 4
+            },
+            {
+              "participant": {
+                "player": {
+                  "value": "p1"
+                },
+                "seat": {
+                  "value": 1
+                },
+                "starting": 200,
+                "remaining": 198,
+                "committed": 2,
+                "folded": false,
+                "recorded_returns": 0
+              },
+              "new_refund": 0,
+              "award": 0
+            }
+          ],
+          "pots": [
+            {
+              "layer": {
+                "lower": 0,
+                "upper": 2,
+                "contributors": [
+                  {
+                    "value": "p0"
+                  },
+                  {
+                    "value": "p1"
+                  }
+                ],
+                "eligibility": {
+                  "players": [
+                    {
+                      "value": "p0"
+                    },
+                    {
+                      "value": "p1"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "payouts": [
+            {
+              "winners": {
+                "pot_index": 0,
+                "players": [
+                  {
+                    "value": "p0"
+                  }
+                ]
+              },
+              "allocations": [
+                {
+                  "player": {
+                    "value": "p0"
+                  },
+                  "amount": 4
+                }
+              ]
+            }
+          ],
+          "board": [
+            "Ks",
+            "2c",
+            "3d",
+            "Ad",
+            "Kc"
+          ],
+          "exposed": [
+            {
+              "player": {
+                "value": "p0"
+              },
+              "hole_cards": [
+                "5h",
+                "Js"
+              ]
+            }
+          ],
+          "schema_version": 1,
+          "chip_unit": "research-chip"
+        },
+        "information": null,
+        "chip_conservation": true,
+        "zero_sum_profit": true,
+        "replay": {
+          "active": false,
+          "index": 0,
+          "length": 0
+        },
+        "commands": 8,
+        "terminal_reason": "showdown"
+      },
+      "turns": 8,
+      "times": [
+        null,
+        10,
+        13,
+        17,
+        19,
+        23,
+        25,
+        29,
+        31,
+        18
+      ],
+      "boot": {
+        "ready": true,
+        "load_ms": 6864,
+        "durable_replay": true,
+        "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+        "replay_ms": 171.99999999999972,
+        "wasm_heap_bytes": 36306944
+      },
+      "heap": 36306944
+    }
+  },
+  {
+    "browser": "webkit",
+    "version": "26.0",
+    "elapsed_ms": 1427.797584,
+    "result": {
+      "complete": {
+        "engine_version": "0.3.0",
+        "rules": "nlhe-cash-v1",
+        "execution": "trusted-engine-owned / audited replay",
+        "binding": {
+          "hand": {
+            "namespace": "poc",
+            "value": "hand1"
+          },
+          "revision": 28,
+          "path": "f85d1aabab4de285b8010699c44d55bed7352eb7a45ab5440f128ba4c2c607a3"
+        },
+        "mode": "spectate",
+        "stage": "settled",
+        "street": "river",
+        "actor": null,
+        "button": 0,
+        "blinds": [
+          1,
+          2
+        ],
+        "players": [
+          {
+            "id": "p0",
+            "name": "Script 1",
+            "stack": 198,
+            "starting": 200,
+            "street_contribution": 0,
+            "committed": 2,
+            "folded": false,
+            "all_in": false,
+            "cards": [
+              "5h",
+              "Js"
+            ]
+          },
+          {
+            "id": "p1",
+            "name": "Script 2",
+            "stack": 198,
+            "starting": 200,
+            "street_contribution": 0,
+            "committed": 2,
+            "folded": false,
+            "all_in": false,
+            "cards": []
+          }
+        ],
+        "board": [
+          "Ks",
+          "2c",
+          "3d",
+          "Ad",
+          "Kc"
+        ],
+        "escrow": 4,
+        "legal": [],
+        "events": [
+          {
+            "revision": 1,
+            "kind": "Initialized",
+            "data": {
+              "hand": {
+                "namespace": "poc",
+                "value": "hand1"
+              },
+              "config": {
+                "seats": [
+                  {
+                    "seat": {
+                      "value": 0
+                    },
+                    "player": {
+                      "value": "p0"
+                    },
+                    "starting_stack": 200
+                  },
+                  {
+                    "seat": {
+                      "value": 1
+                    },
+                    "player": {
+                      "value": "p1"
+                    },
+                    "starting_stack": 200
+                  }
+                ],
+                "button": {
+                  "value": 0
+                },
+                "small_blind": 1,
+                "big_blind": 2,
+                "chip_unit": "research-chip",
+                "variant": "nlhe-cash",
+                "rules_version": "nlhe-cash-v1",
+                "schema_version": 1
+              }
+            }
+          },
+          {
+            "revision": 2,
+            "kind": "Posted",
+            "data": {
+              "posting": {
+                "player": {
+                  "value": "p0"
+                },
+                "nominal": 1,
+                "posted": 1
+              }
+            }
+          },
+          {
+            "revision": 3,
+            "kind": "Posted",
+            "data": {
+              "posting": {
+                "player": {
+                  "value": "p1"
+                },
+                "nominal": 2,
+                "posted": 2
+              }
+            }
+          },
+          {
+            "revision": 8,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 0,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "preflop",
+                "action": {
+                  "kind": "call",
+                  "amount": 1
+                },
+                "contributed": 1,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 9,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 1,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "preflop",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 10,
+            "kind": "Closed",
+            "data": {
+              "round": "preflop"
+            }
+          },
+          {
+            "revision": 12,
+            "kind": "BoardDealt",
+            "data": {
+              "round": "flop",
+              "cards": [
+                "Ks",
+                "2c",
+                "3d"
+              ]
+            }
+          },
+          {
+            "revision": 13,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 2,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "flop",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 14,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 3,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "flop",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 15,
+            "kind": "Closed",
+            "data": {
+              "round": "flop"
+            }
+          },
+          {
+            "revision": 17,
+            "kind": "BoardDealt",
+            "data": {
+              "round": "turn",
+              "cards": [
+                "Ad"
+              ]
+            }
+          },
+          {
+            "revision": 18,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 4,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "turn",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 19,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 5,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "turn",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 20,
+            "kind": "Closed",
+            "data": {
+              "round": "turn"
+            }
+          },
+          {
+            "revision": 22,
+            "kind": "BoardDealt",
+            "data": {
+              "round": "river",
+              "cards": [
+                "Kc"
+              ]
+            }
+          },
+          {
+            "revision": 23,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 6,
+                "player": {
+                  "value": "p1"
+                },
+                "round": "river",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 24,
+            "kind": "Accepted",
+            "data": {
+              "event": {
+                "sequence": 7,
+                "player": {
+                  "value": "p0"
+                },
+                "round": "river",
+                "action": {
+                  "kind": "check",
+                  "amount": null
+                },
+                "contributed": 0,
+                "all_in": false
+              }
+            }
+          },
+          {
+            "revision": 25,
+            "kind": "Closed",
+            "data": {
+              "round": "river"
+            }
+          },
+          {
+            "revision": 26,
+            "kind": "Ended",
+            "data": {
+              "reason": "showdown"
+            }
+          },
+          {
+            "revision": 27,
+            "kind": "Exposed",
+            "data": {
+              "hand": {
+                "player": {
+                  "value": "p0"
+                },
+                "hole_cards": [
+                  "5h",
+                  "Js"
+                ]
+              }
+            }
+          },
+          {
+            "revision": 28,
+            "kind": "Paid",
+            "data": {
+              "ledger": {
+                "reason": "showdown",
+                "entries": [
+                  {
+                    "participant": {
+                      "player": {
+                        "value": "p0"
+                      },
+                      "seat": {
+                        "value": 0
+                      },
+                      "starting": 200,
+                      "remaining": 198,
+                      "committed": 2,
+                      "folded": false,
+                      "recorded_returns": 0
+                    },
+                    "new_refund": 0,
+                    "award": 4
+                  },
+                  {
+                    "participant": {
+                      "player": {
+                        "value": "p1"
+                      },
+                      "seat": {
+                        "value": 1
+                      },
+                      "starting": 200,
+                      "remaining": 198,
+                      "committed": 2,
+                      "folded": false,
+                      "recorded_returns": 0
+                    },
+                    "new_refund": 0,
+                    "award": 0
+                  }
+                ],
+                "pots": [
+                  {
+                    "layer": {
+                      "lower": 0,
+                      "upper": 2,
+                      "contributors": [
+                        {
+                          "value": "p0"
+                        },
+                        {
+                          "value": "p1"
+                        }
+                      ],
+                      "eligibility": {
+                        "players": [
+                          {
+                            "value": "p0"
+                          },
+                          {
+                            "value": "p1"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "payouts": [
+                  {
+                    "winners": {
+                      "pot_index": 0,
+                      "players": [
+                        {
+                          "value": "p0"
+                        }
+                      ]
+                    },
+                    "allocations": [
+                      {
+                        "player": {
+                          "value": "p0"
+                        },
+                        "amount": 4
+                      }
+                    ]
+                  }
+                ],
+                "board": [
+                  "Ks",
+                  "2c",
+                  "3d",
+                  "Ad",
+                  "Kc"
+                ],
+                "exposed": [
+                  {
+                    "player": {
+                      "value": "p0"
+                    },
+                    "hole_cards": [
+                      "5h",
+                      "Js"
+                    ]
+                  }
+                ],
+                "schema_version": 1,
+                "chip_unit": "research-chip"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "sequence": 0,
+            "player": {
+              "value": "p0"
+            },
+            "round": "preflop",
+            "action": {
+              "kind": "call",
+              "amount": 1
+            },
+            "contributed": 1,
+            "all_in": false
+          },
+          {
+            "sequence": 1,
+            "player": {
+              "value": "p1"
+            },
+            "round": "preflop",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 2,
+            "player": {
+              "value": "p1"
+            },
+            "round": "flop",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 3,
+            "player": {
+              "value": "p0"
+            },
+            "round": "flop",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 4,
+            "player": {
+              "value": "p1"
+            },
+            "round": "turn",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 5,
+            "player": {
+              "value": "p0"
+            },
+            "round": "turn",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 6,
+            "player": {
+              "value": "p1"
+            },
+            "round": "river",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          },
+          {
+            "sequence": 7,
+            "player": {
+              "value": "p0"
+            },
+            "round": "river",
+            "action": {
+              "kind": "check",
+              "amount": null
+            },
+            "contributed": 0,
+            "all_in": false
+          }
+        ],
+        "refunds": [],
+        "settlement": {
+          "reason": "showdown",
+          "entries": [
+            {
+              "participant": {
+                "player": {
+                  "value": "p0"
+                },
+                "seat": {
+                  "value": 0
+                },
+                "starting": 200,
+                "remaining": 198,
+                "committed": 2,
+                "folded": false,
+                "recorded_returns": 0
+              },
+              "new_refund": 0,
+              "award": 4
+            },
+            {
+              "participant": {
+                "player": {
+                  "value": "p1"
+                },
+                "seat": {
+                  "value": 1
+                },
+                "starting": 200,
+                "remaining": 198,
+                "committed": 2,
+                "folded": false,
+                "recorded_returns": 0
+              },
+              "new_refund": 0,
+              "award": 0
+            }
+          ],
+          "pots": [
+            {
+              "layer": {
+                "lower": 0,
+                "upper": 2,
+                "contributors": [
+                  {
+                    "value": "p0"
+                  },
+                  {
+                    "value": "p1"
+                  }
+                ],
+                "eligibility": {
+                  "players": [
+                    {
+                      "value": "p0"
+                    },
+                    {
+                      "value": "p1"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "payouts": [
+            {
+              "winners": {
+                "pot_index": 0,
+                "players": [
+                  {
+                    "value": "p0"
+                  }
+                ]
+              },
+              "allocations": [
+                {
+                  "player": {
+                    "value": "p0"
+                  },
+                  "amount": 4
+                }
+              ]
+            }
+          ],
+          "board": [
+            "Ks",
+            "2c",
+            "3d",
+            "Ad",
+            "Kc"
+          ],
+          "exposed": [
+            {
+              "player": {
+                "value": "p0"
+              },
+              "hole_cards": [
+                "5h",
+                "Js"
+              ]
+            }
+          ],
+          "schema_version": 1,
+          "chip_unit": "research-chip"
+        },
+        "information": null,
+        "chip_conservation": true,
+        "zero_sum_profit": true,
+        "replay": {
+          "active": false,
+          "index": 0,
+          "length": 0
+        },
+        "commands": 8,
+        "terminal_reason": "showdown"
+      },
+      "turns": 8,
+      "times": [
+        null,
+        3,
+        2,
+        4,
+        3,
+        4,
+        4,
+        5,
+        5,
+        3
+      ],
+      "boot": {
+        "ready": true,
+        "load_ms": 1334,
+        "durable_replay": true,
+        "python": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+        "replay_ms": 28.999999999999915,
+        "wasm_heap_bytes": 36306944
+      },
+      "heap": 36306944
+    }
+  }
+]

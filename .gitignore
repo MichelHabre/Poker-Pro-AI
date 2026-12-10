@@ -25,3 +25,8 @@ artifacts/
 runs/
 research/datasets/raw/
 research/datasets/processed/
+# Browser build and local test caches
+node_modules/
+web/.cache/
+web/test-results/
+web/playwright-report/
