@@ -24,8 +24,8 @@ TypeScript only presents authoritative values. No strategic AI is implemented.
 **V0.3F is completed, released, owner-deployed and publicly verified** at the Live
 Demo above, from immutable release commit `2f9666ff275d7cff287f6225bcf5828371b45941`.
 [Verification and limitations](docs/deployment-v0.3.1.md) distinguish independent
-public tests from owner observations. Further deployment changes and V0.4 require
-separate approval; V0.4 has not begun.
+public tests from owner observations. Further deployment changes require separate approval. V0.4A is an authorized
+research candidate below; subsequent research and publication remain gated.
 See [release notes and validation](docs/release-notes-v0.3.1.md).
 
 ![Actual public desktop playground](docs/screenshots/v0.3.1-public-desktop.png)
@@ -56,6 +56,24 @@ bounded checkdown hand31–198ms,
 Workload, cache, transfer/memory caveats and original/final raw data are in the
 browser report. These are neither strategic decision latency nor production
 internet/mobile guarantees.
+
+## V0.4A game-theoretic foundation — candidate for review
+
+Typed finite two-player zero-sum game contracts, exact rational chance/utility values,
+bounded history traversal, and a separate research-layer Kuhn poker model are
+implemented on the feature branch. Independent complete-tree validation compares
+**55 histories, 54 edges, 30 terminal payoffs and 12 information sets**, including
+perfect recall across all 24 player histories. Generic contracts remain independent
+of NLHE, the optional evaluator and the browser. No strategic algorithm is implemented.
+
+Candidate validation: **1,025 normal tests**, retained exhaustive2,598,960-hand/
+7,462-value ranking, strict typing, source/wheel checks and all51 browser tests pass.
+See [specification / proposed ADR0010](docs/decisions/0010-finite-game-foundation.md),
+[validation and raw evidence](docs/validation-v0.4a.md) and
+[remaining roadmap](docs/roadmap.md). Package metadata remains **0.3.1**; the deployed
+v0.3.1 application is unchanged. Proposed v0.4.0-alpha.1 / Python0.4.0a1 requires a
+separately approved release-preparation PR. Merge, publication and V0.4B require
+separate approval. Existing LIMITED / NOT EVALUATED readiness assessments remain.
 
 ## Overview
 

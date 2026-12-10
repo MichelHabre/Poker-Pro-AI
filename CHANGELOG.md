@@ -4,6 +4,24 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## V0.4A — Game-Theoretic Foundation (unreleased candidate)
+
+- Specification-first proposed ADR0010; stdlib-only exact finite-game contracts,
+  immutable nodes, deterministic bounded history traversal, explicit cycle/budget
+  failures, zero-weight structural edges, partition consistency and recall checks.
+- Separate research Kuhn model and independent rules-table/contribution/payout oracle:
+  55 histories,1/24/30 chance/player/terminal,54 edges,depth4;12 information sets,
+  six per player/two histories each;30 terminal payoff and24 recall-member comparisons.
+- Adversarial runtime validation, transposition/cycle/recall/budget tests and injected
+  independent-oracle defects. Source archive and rebuilt-wheel isolated checks;
+  existing NLHE, replay, evaluator and browser behavior preserved.
+- [Validation/raw evidence](docs/validation-v0.4a.md); no strategy utility, best response,
+  CFR, solving, training or optimization. Future -1/18 value is a published reference,
+  not a result computed by this candidate. Readiness limitations remain unchanged.
+- Package0.3.1 and public v0.3.1 remain unchanged; proposed
+  v0.4.0-alpha.1/Python0.4.0a1 needs separate approval. PR publication only,
+  stop before merge/release/deployment/V0.4B. Expenditure $0 CAD.
+
 ## Post-release documentation closure — V0.3F public deployment (2026-12-10 UTC)
 
 - Owner-authorized deployment run [48449252100](https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/48449252100)

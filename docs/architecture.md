@@ -1,5 +1,10 @@
 # Architecture foundation
 
+Current candidate: V0.4A finite-game contracts and independent Kuhn research model;
+not merged or released. Package0.3.1/deployedv0.3.1 are preserved. No strategy/solver.
+See [ADR0010](decisions/0010-finite-game-foundation.md) and [validation](validation-v0.4a.md).
+The milestone history below retains the scopes in which earlier boundaries arose.
+
 Status: V0.2A/B/C mathematical foundation completed in separate alpha.1/alpha.2/
 alpha.3 prereleases. Consolidated v0.2.0 is the approved regular
 release, package metadata 0.2.0; the project remains pre-1.0. V0.3A contracts/feasibility are completed (v0.3.0-alpha.1, Python 0.3.0a1).
@@ -23,7 +28,8 @@ PokerKit 0.7.8 behind an adapter; pytest and mypy are development tools.
 
 | Layer | May import project layers | Responsibility |
 | --- | --- | --- |
-| core | none | Domain values, mathematical algorithms, policy and simulator ports |
+| core | none | Domain values, mathematics, finite-game contracts/traversal and simulator ports |
+| research | core | Concrete bounded games and independent mathematical validation |
 | adapters | core | Parse inputs and wrap external simulation providers |
 | training | core, adapters | Seeded experiments, self-play, evaluation |
 | api | core, adapters | Application orchestration, schema validation, serialization |
@@ -371,3 +377,30 @@ application controls. Static deployment workflow is manual exact-release-revisio
 preparation only; no Pages settings/public deployment performed. Package0.3.1
 alignment changes metadata and actual reference digests, not core rules/evaluation.
 ADR0009 is accepted. See release-notes-v0.3.1.md for release validation.
+
+
+## V0.4A candidate — finite histories and exact Kuhn
+
+`core.extensive_game` is stdlib-only: frozen typed chance/player/terminal nodes,
+exact Fraction chance mass and zero-sum utilities, a generic immutable/hashable-state
+port, and iterative deterministic bounded traversal. Histories retain edge sequences;
+equal states on distinct sibling histories are not deduplicated. Current-path cycles
+fail explicitly, as do inclusive node/depth/edge budget overruns. Zero-weight chance
+edges remain structurally visible. Actor/action consistency and prior own
+information-set/action sequences are checked across each partition.
+
+`research.kuhn` owns the privileged two-card state and a distinct selected
+KuhnInformation containing only actor, own rank and ordered public actions.
+`research.kuhn_reference` imports no production model, contract or utility helper;
+its rules table, per-player contribution/payout arithmetic and prefix-based recall
+check are independent. `research.kuhn_validation` compares every production history
+against that oracle. Research -> core is allowed; reverse imports remain forbidden
+and tested. All ship in source archives/wheels; research is not a training layer.
+
+The existing DecisionInformation1/NLHE recall argument is unchanged; a complete Kuhn
+recall check does not prove full NLHE recall or training feasibility. Budgets constrain
+finite enumeration, not malicious/blocked callbacks or universal memory use. State
+immutability/equality and pure terminating provider transitions are explicit port
+obligations. No game solving, strategy utility, best response, exploitability, CFR,
+self-play or abstraction. Future behavioral profile/reach requirements are specified
+in ADR0010 for separately approved V0.4B. No frontend, rules, locks or deployment change.

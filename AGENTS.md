@@ -8,7 +8,14 @@
   Preserve package0.3.1, deployedv0.3.1, all twelve tags/eleven releases, NLHE and web.
   No strategy evaluation/best response/CFR/training/optimization/V0.4B. Stop after
   eight final-head CI jobs for independent review; no merge/version/release/deploy.
-  See docs/decisions/0010-finite-game-foundation.md. All paid expenditure $0 CAD.
+  See docs/decisions/0010-finite-game-foundation.md and docs/validation-v0.4a.md.
+  Count histories separately from states; detect cycles on the ancestor path only.
+  Chance mass is exact/nonnegative/unique/sum1; retain zero-weight structural edges.
+  Reject budget overruns, inconsistent information sets and imperfect recall. Keep
+  reference rules/payoffs/recall independent of production helpers. Never provide
+  privileged Kuhn states/tree records to future selected-player boundaries.
+  Proposed v0.4.0-alpha.1/Python0.4.0a1 requires separately approved preparation.
+  All paid expenditure $0 CAD.
 - V0.3F Visual Simulator Playground development/local validation/PR publication is
   completed as v0.3.1, Python0.3.1, from v0.3.0/e76610d. Final approval covers
   PR21 approved be7bdc2 merge c81438e, separate validated release preparation,
