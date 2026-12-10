@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidated V0.3.0 is approved for regular publication (Python0.3.0); later milestones require separate approval. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidated V0.3.0 is released (Python0.3.0); V0.3F is completed as v0.3.1 (Python0.3.1); public hosting and V0.4 require separate approval. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |

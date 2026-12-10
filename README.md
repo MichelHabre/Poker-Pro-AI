@@ -302,21 +302,21 @@ The [research directory](research/README.md) organizes paper notes, dataset prov
 | Technology | Role | Status |
 |---|---|---|
 | Python | Core development | Requires 3.11+; consolidation locally validated on 3.11/3.12/3.13 |
-| pytest | Automated testing | 838 passing normal tests (822 retained + 16 consolidation cases), plus one exhaustive test |
+| pytest | Automated testing | 908 passing normal tests (838 retained + 70 playground cases), plus one exhaustive test |
 | mypy | Static type checking | Active; strict checks on core and adapter modules |
-| GitHub Actions | Continuous integration | Python 3.11/3.12/3.13 checks; exhaustive validation on 3.12; final-main and tag evidence in release notes |
+| GitHub Actions | Continuous integration | Python 3.11/3.12/3.13 plus actual Chromium/Firefox/WebKit; exhaustive on 3.12; final-main/tag evidence in release notes |
 | PokerKit | Optional hand evaluation and research | Optional 0.7.8 hand evaluator behind an adapter; complete PokerKit simulator not adopted; PP owns simulation |
 | NumPy | Numerical computing | Future candidate; not selected or installed as a project dependency |
 | OpenSpiel | Game-theoretic algorithms | Future candidate; not selected or installed as a project dependency |
 | PyTorch | Machine learning | Future candidate; not selected or installed as a project dependency |
 | FastAPI | Engine API | Future candidate; not selected or installed as a project dependency |
-| Next.js | User interfaces | Future candidate; no website work authorized |
+| Next.js | User interfaces | Not selected; static TypeScript playground implemented, public deployment owner-gated |
 
 Mandatory runtime dependencies remain empty; the optional `evaluation` extra pins PokerKit 0.7.8, also included in development requirements. Prefer validated existing functionality over rebuilding it; PokerKit adoption is subject to the [existing evaluation and adoption gate](docs/decisions/0001-pokerkit.md). Avoid paid services and unnecessary dependencies.
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3A–V0.3E are completed; V0.3.0 consolidation has final technical/publication approval; later milestones remain separately gated.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3A–V0.3E are completed; V0.3.0 consolidation is released; V0.3F is completed as v0.3.1; public deployment and V0.4 remain separately gated.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure

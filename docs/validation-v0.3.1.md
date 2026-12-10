@@ -23,7 +23,7 @@ Pyodide0.27.7/Python3.12.7 and PokerKit0.7.8 in actual browsers.
   source-archive wheel installed in an independent venv passed both core-only
   and optional-PokerKit0.7.8 smoke modes at0.3.1. CI checks both modes on3.11–3.13.
 - Strict TypeScript and static build passed;29 isolated build regressions passed.
-- Browser suite runs51 actual cases (17 each engine),106 native equivalence
+- Browser suite passed51 actual cases in5.1min (17 each engine),106 native equivalence
   boundaries per browser, retained replay and all correction regressions. Final
   successful exact-head/main/tag outcomes and immutable run URLs are recorded
   in the official release record, not predicted here before completion.
@@ -35,7 +35,9 @@ bytes and SHA256, excluding manifest self-reference. Manifest additionally conta
 engine0.3.1, exact wheel identity, Pyodide/PokerKit versions and source revision/
 dirty status. Release artifact must have clean final-source provenance. No stale
 0.3.0 wheel. Normal builds do not alter package-lock.json or vendor-lock.json.
-Repeated equivalent source builds must match inventory bytes and manifest; the
+Clean repeated builds matched inventory bytes and manifest, and the initial
+version-aligned Linux PR artifact matched all19 macOS assets exactly; final-head
+CI rechecks this after final README consistency corrections. The
 isolated29-case suite also verifies failed-build preservation, missing11 required
 lock keys, bad hashes/cached inputs, stale output and next-version/restoration.
 

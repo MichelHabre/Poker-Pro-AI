@@ -2,7 +2,7 @@
   "release": "v0.3.1",
   "engine": "0.3.1",
   "scope": "19 logical assets excluding manifest self-reference; exact source provenance remains in each clean CI build manifest",
-  "total_asset_bytes": 14340737,
+  "total_asset_bytes": 14340755,
   "inventory": [
     {
       "path": "ENGINE_NOTICES.txt",
@@ -86,8 +86,8 @@
     },
     {
       "path": "wheels/poker_pro_ai-0.3.1-py3-none-any.whl",
-      "bytes": 83889,
-      "sha256": "cfec5b5cea14b452cf3fa9bf7af96b06356f8e504d3326442f405ffa6e3702c9"
+      "bytes": 83907,
+      "sha256": "fecb795d387d745e58936b8e2aadf68bc196e2d3a2c3a2c9c550a0d026a07038"
     },
     {
       "path": "wheels/pokerkit-0.7.8-py3-none-any.whl",
