@@ -135,6 +135,8 @@ def main() -> None:
     location = Path(package_file).resolve().parent
     assert location.is_relative_to(Path(sys.prefix).resolve()), location
     assert (location/'py.typed').is_file()
+    from poker_pro_ai.research.kuhn_validation import validate_kuhn
+    assert validate_kuhn()['history_nodes'] == 55
     assert combinations_count(52, 2) == 1326
     assert len(Deck(seed=20261207)) == 52
     assert ChipDistribution([(-50, Fraction(1, 2)), (0, Fraction(1, 4)),
