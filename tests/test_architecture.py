@@ -50,7 +50,7 @@ def test_dependency_direction(layer: str) -> None:
 def test_installed_distribution() -> None:
     """Check installed metadata and PEP 561 marker, without sys.path overrides."""
     package = distribution("poker-pro-ai")
-    assert package.version == "0.3.0"
+    assert package.version == "0.3.1"
     assert package.metadata["Requires-Python"] == ">=3.11"
     assert (PACKAGE / "py.typed").is_file()
     runtime = [req for req in package.requires or [] if "extra ==" not in req]

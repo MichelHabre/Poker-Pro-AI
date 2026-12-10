@@ -49,3 +49,7 @@ isolation, safe malformed/duplicate/stale requests, explicit inspection, replay
 read-only behavior, worker cancellation and actual browser results. Preserved core
 replay tests cover malformed/tampered/oversized external records; playground does
 not expose private record upload at all.
+
+Release v0.3.1 preserves these boundaries and core/replay schemas. Release approval
+does not authorize public deployment. Required owner configuration and handoff are
+in playground-local-and-deployment.md. No project license has been selected.

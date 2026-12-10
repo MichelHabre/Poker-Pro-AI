@@ -10,6 +10,11 @@ const candidate=process.env.PYTHON??(existsSync(path.join(repo,'.venv/bin/python
 const interpreter=spawnSync(candidate,['-c','import sys;print(sys.executable)'],{encoding:'utf8'});
 assert.equal(interpreter.status,0,'Python interpreter must be available');
 const python=interpreter.stdout.trim();
+const projectBytes=readFileSync(path.join(repo,'pyproject.toml'),'utf8');
+const baseline=JSON.parse(spawnSync(python,['-c',"import tomllib,json,sys; print(json.dumps(tomllib.load(open(sys.argv[1],'rb'))['project']['version']))",path.join(repo,'pyproject.toml')],{encoding:'utf8'}).stdout);
+assert.match(baseline,/^\d+\.\d+\.\d+$/,'release baseline is a stable package version');
+const parts=baseline.split('.').map(Number),future=`${parts[0]}.${parts[1]}.${parts[2]+1}`;
+assert.notEqual(future,baseline);
 const run=()=>spawnSync(process.execPath,['build.mjs'],{cwd:target,env:{...process.env,PYTHON:python},encoding:'utf8',timeout:120000});
 let checks=0;
 try{
@@ -24,7 +29,7 @@ try{
  for(const name of ['unreviewed.txt','wheels/poker_pro_ai-0.2.0-py3-none-any.whl','runtime/obsolete.wasm'])writeFileSync(path.join(target,'dist',name),'stale');
  result=run();assert.equal(result.status,0,result.stderr);const second=readFileSync(path.join(target,'dist/manifest.json'));assert.deepEqual(first,second);checks++;
  const manifest=JSON.parse(second);assert.equal(manifest.inventory.length,19);assert.equal(manifest.source.revision.length,40);
- assert.deepEqual(readdirSync(path.join(target,'dist/wheels')).sort(),['poker_pro_ai-0.3.0-py3-none-any.whl','pokerkit-0.7.8-py3-none-any.whl']);
+ assert.deepEqual(readdirSync(path.join(target,'dist/wheels')).sort(),[`poker_pro_ai-${baseline}-py3-none-any.whl`,'pokerkit-0.7.8-py3-none-any.whl']);
  assert(!readdirSync(path.join(target,'dist')).includes('unreviewed.txt'));assert(!readdirSync(path.join(target,'dist/runtime')).includes('obsolete.wasm'));assert.deepEqual(readFileSync(lockpath),original);checks++;
  for(const key of Object.keys(lock)){
   const missing={...lock};delete missing[key];writeFileSync(lockpath,JSON.stringify(missing));result=run();assert.notEqual(result.status,0,'missing lock '+key);assert.deepEqual(readFileSync(path.join(target,'dist/manifest.json')),second);checks++;
@@ -36,10 +41,10 @@ try{
   const file=path.join(target,'.cache',name),data=readFileSync(file);writeFileSync(file,'corrupt');assert.notEqual(run().status,0,'corrupt '+name);writeFileSync(file,data);checks++;
  }
  assert.deepEqual(readFileSync(lockpath),original);assert.deepEqual(readFileSync(path.join(target,'dist/manifest.json')),second);checks++;
- const project=path.join(root,'pyproject.toml'),projectBytes=readFileSync(project,'utf8');
- writeFileSync(project,projectBytes.replace('version = \"0.3.0\"','version = \"0.3.1\"'));
- result=run();assert.equal(result.status,0,result.stderr);assert.equal(JSON.parse(readFileSync(path.join(target,'dist/manifest.json'))).engine,'0.3.1');
- assert.deepEqual(readdirSync(path.join(target,'dist/wheels')).sort(),['poker_pro_ai-0.3.1-py3-none-any.whl','pokerkit-0.7.8-py3-none-any.whl']);checks++;
+ const project=path.join(root,'pyproject.toml');
+ writeFileSync(project,projectBytes.replace(`version = "${baseline}"`,`version = "${future}"`));
+ result=run();assert.equal(result.status,0,result.stderr);assert.equal(JSON.parse(readFileSync(path.join(target,'dist/manifest.json'))).engine,future);
+ assert.deepEqual(readdirSync(path.join(target,'dist/wheels')).sort(),[`poker_pro_ai-${future}-py3-none-any.whl`,'pokerkit-0.7.8-py3-none-any.whl']);checks++;
  writeFileSync(project,projectBytes);result=run();assert.equal(result.status,0,result.stderr);assert.deepEqual(readFileSync(path.join(target,'dist/manifest.json')),second);checks++;
  console.log(JSON.stringify({checks,inventory_assets:19,byte_identical_repeated_build:true,locks_unchanged:true,failed_build_preserves_previous_output:true}));
 }finally{rmSync(root,{recursive:true,force:true});}

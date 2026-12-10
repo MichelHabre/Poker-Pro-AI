@@ -3,24 +3,25 @@
 **An intelligent poker decision engine research project pursuing mathematics, game theory, and eventually machine learning.**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/Version-0.3.0-blue)
+![Version](https://img.shields.io/badge/Version-0.3.1-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Field](https://img.shields.io/badge/Field-Artificial%20Intelligence-purple)
 ![Tests](https://img.shields.io/badge/Validation-See%20Report-brightgreen)
 
 ---
 
-## V0.3F visual playground — review candidate
+## V0.3F visual playground — v0.3.1
 
 Play simulated heads-up hands, watch bounded scripted demonstrations, inspect
 selected engine outputs and replay actual audited hands in the browser. The same
-Python **0.3.0** engine runs in a dedicated Pyodide worker with PokerKit0.7.8;
+Python **0.3.1** engine runs in a dedicated Pyodide worker with PokerKit0.7.8;
 TypeScript only presents authoritative values. No strategic AI is implemented.
 
 **Local preview:** http://127.0.0.1:4173/Poker-Pro-AI/ after following the
 [local build instructions](docs/playground-local-and-deployment.md).
-There is no verified public live demo yet. Proposed future release **v0.3.1**;
-merge/version/tag/release/public hosting await final approval. V0.4 has not begun.
+There is no verified public live demo yet. **v0.3.1** is the approved regular release;
+public distribution/deployment remains separately owner-gated. V0.4 has not begun.
+See [release notes and validation](docs/release-notes-v0.3.1.md).
 
 ![Actual desktop playground](docs/screenshots/v0.3f-desktop.png)
 
@@ -63,7 +64,7 @@ AI. [Official release](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/
 records final release-preparation PR/commit and verified main/tag CI.
 No trained strategy, professional strategic performance or GTO convergence is established.
 
-**V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. Those mathematical prereleases contain no executable betting. V0.3B below adds per-street betting; the released mathematical milestones contain no full simulator. V0.3D below adds bounded complete heads-up execution; no strategy, trained model or API service is implemented. The V0.3F candidate above adds an isolated browser interface.**
+**V0.2B is released as the v0.2.0-alpha.2 prerelease, adding exact probability, static weighted ranges and exact/Monte Carlo showdown equity to V0.2A cards, deterministic decks and five/seven-card hand evaluation. V0.2C completes the initial mathematical foundation as the v0.2.0-alpha.3 prerelease, adding assumption-dependent EV and decision mathematics. Those mathematical prereleases contain no executable betting. V0.3B below adds per-street betting; the released mathematical milestones contain no full simulator. V0.3D below adds bounded complete heads-up execution; no strategy, trained model or API service is implemented. The V0.3F release above adds an isolated browser interface.**
 
 > The objective is to evaluate decisions with incomplete information, rather than predict the winning cards. Optimality must be established for a specified game and method; it is not assumed.
 
@@ -89,9 +90,8 @@ professional strategy or full strategic decision latency claim.
 The official release record supplies post-commit CI/publication evidence. Package
 **0.3.0**; earlier prereleases/measurements retain their original metadata.
 
-The subsequent **V0.3F review candidate** is described above. Its pinned browser
-stack is selected and locally validated; proposedv0.3.1/public hosting still require
-final approval. No interface was added during the historical V0.3.0 publication.
+The subsequent **V0.3F v0.3.1 release** is described above. Its pinned browser
+stack is validated; public hosting still requires separate owner authorization. No interface was added during the historical V0.3.0 publication.
 
 ## V0.3E completed — simulator efficiency and readiness assessment
 
@@ -302,21 +302,21 @@ The [research directory](research/README.md) organizes paper notes, dataset prov
 | Technology | Role | Status |
 |---|---|---|
 | Python | Core development | Requires 3.11+; consolidation locally validated on 3.11/3.12/3.13 |
-| pytest | Automated testing | 838 passing normal tests (822 retained + 16 consolidation cases), plus one exhaustive test |
+| pytest | Automated testing | 908 passing normal tests (838 retained + 70 playground cases), plus one exhaustive test |
 | mypy | Static type checking | Active; strict checks on core and adapter modules |
-| GitHub Actions | Continuous integration | Python 3.11/3.12/3.13 checks; exhaustive validation on 3.12; final-main and tag evidence in release notes |
+| GitHub Actions | Continuous integration | Python 3.11/3.12/3.13 plus actual Chromium/Firefox/WebKit; exhaustive on 3.12; final-main/tag evidence in release notes |
 | PokerKit | Optional hand evaluation and research | Optional 0.7.8 hand evaluator behind an adapter; complete PokerKit simulator not adopted; PP owns simulation |
 | NumPy | Numerical computing | Future candidate; not selected or installed as a project dependency |
 | OpenSpiel | Game-theoretic algorithms | Future candidate; not selected or installed as a project dependency |
 | PyTorch | Machine learning | Future candidate; not selected or installed as a project dependency |
 | FastAPI | Engine API | Future candidate; not selected or installed as a project dependency |
-| Next.js | User interfaces | Future candidate; no website work authorized |
+| Next.js | User interfaces | Not selected; static TypeScript playground implemented, public deployment owner-gated |
 
 Mandatory runtime dependencies remain empty; the optional `evaluation` extra pins PokerKit 0.7.8, also included in development requirements. Prefer validated existing functionality over rebuilding it; PokerKit adoption is subject to the [existing evaluation and adoption gate](docs/decisions/0001-pokerkit.md). Avoid paid services and unnecessary dependencies.
 
 ## Development Roadmap
 
-This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3A–V0.3E are completed; V0.3.0 consolidation has final technical/publication approval; later milestones remain separately gated.
+This summary follows the existing [development roadmap](docs/roadmap.md), which contains exit criteria and open decisions. V0.1 and all three initial mathematical submilestones V0.2A, V0.2B and V0.2C are completed, with separate prereleases preserved. Consolidated v0.2.0 received final technical/publication approval. V0.3A–V0.3E are completed; V0.3.0 consolidation is released; V0.3F is completed as v0.3.1; public deployment and V0.4 remain separately gated.
 
 - [x] **V0.1 — Architectural Foundation**
   - Repository initialization and modular project structure
@@ -345,7 +345,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 - [x] **V0.3D — Complete Simulation and Deterministic Replay (v0.3.0-alpha.4 prerelease)**
 - [x] **V0.3E — Simulator Optimization, Independent Validation and Training Readiness (v0.3.0-alpha.5 prerelease)**
 - [x] **V0.3.0 — Poker Simulation Engine (approved regular release)**
-- [ ] **V0.3F — Visual Simulator Playground (implemented review candidate; release/public hosting pending)**
+- [x] **V0.3F — Visual Simulator Playground (v0.3.1; public hosting separately gated)**
 - [ ] **V0.4 — Game Theory Foundation**
   - CFR on a small, formally specified imperfect-information game
   - Written regret equations and information sets
@@ -365,7 +365,7 @@ This summary follows the existing [development roadmap](docs/roadmap.md), which 
 
 V0.7–V1.0 milestones and release criteria have not been defined in the existing roadmap. A professional-level release remains a long-term objective without a promised date or strength level.
 
-All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation is released; V0.3F development is implemented for review. V0.3F publication/deployment and V0.4 require separate approval.
+All three initial mathematical submilestones are complete: V0.2A cards/decks/evaluation, V0.2B probability/equity, and V0.2C expected value/decision mathematics. Their prereleases remain separate historical records. The [consolidation checklist](docs/release-v0.2.0-checklist.md) records regression, documentation, integration and compatibility review, approval and publication evidence. V0.3A and V0.3B are completed; V0.3C is completed; V0.3D and V0.3E are completed; consolidation is released; V0.3F is completed as v0.3.1. Public deployment and V0.4 require separate approval.
 
 ## Performance and Validation
 
@@ -444,9 +444,9 @@ Existing documentation remains available:
 
 ## Current Development Status
 
-Current approved regular release: **v0.3.0**, Python **0.3.0**, with **838 normal tests**,
+Current approved regular release: **v0.3.1**, Python **0.3.1**, with **908 normal tests**,
 retained exhaustive **2,598,960 five-card hands /7,462 ordered comparison values**,
-strict typing for **30 production modules /22 scripts**, Python **3.11–3.13** CI,
+strict typing for **32 production modules /22 scripts** and the build helper, Python **3.11–3.13** CI,
 both installed-wheel modes and unchanged durable cross-runtime replay fixtures.
 PP owns authoritative heads-up simulation and general2–9-player settlement math;
 PokerKit stays optional evaluation/research infrastructure. Trusted execution reduces

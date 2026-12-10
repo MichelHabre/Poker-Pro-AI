@@ -4,10 +4,12 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## Unreleased — V0.3F Visual Simulator Playground
+## v0.3.1 — Visual Simulator Playground (approved regular release, 2026-12-10)
 
-Feature review candidate; engine remains0.3.0. Proposed releasev0.3.1 only after
-final approval. No merge/tag/release/public deployment or V0.4.
+PR #21 approved be7bdc2 merged as c81438e with all fourteen commits preserved.
+Separate validated release preparation aligns Python0.3.1 and browser fixtures;
+no core/evaluator changes. [Release notes](docs/release-notes-v0.3.1.md).
+Public deployment remains separately owner-gated. No V0.4.
 
 - Real Python engine/PokerKit in pinned Pyodide worker; optional selected boundary
   and four observation-only scripted demos outside unchanged core.
@@ -21,7 +23,7 @@ final approval. No merge/tag/release/public deployment or V0.4.
   fixture boot-envelope assertion and controls remaining active while pending.
 - [Validation/limitations](docs/validation-v0.3f.md), [browser measurements](docs/browser-performance-v0.3f.md).
 
-### V0.3F final-review corrections (unreleased)
+### V0.3F final-review corrections (included)
 
 - Frontend/worker generations, owned continuations/timers and immediate discarded
   state rendering; context-bound math/research results and assumptions invalidation.
@@ -32,7 +34,10 @@ final approval. No merge/tag/release/public deployment or V0.4.
 - Manual exact-release deployment guards strengthened; public distribution approval
   and real GitHub environment restrictions remain owner prerequisites. No deployment.
 - [Additive review record](docs/review-corrections-v0.3f.md); preserve original reports,
-  screenshots and benchmarks. Engine0.3.0/core/rules/replay remain unchanged.
+  screenshots and benchmarks. Core/rules/replay remain unchanged; package0.3.1.
+- Version-derived build regression baseline/future-version transition, regenerated
+  actual native digests, current metadata/docs alignment; existing push trigger
+  already validates release tags with Python and actual browsers. No automatic deployment.
 
 ## v0.3.0 — Poker Simulation Engine (approved regular release, 2026-12-09)
 

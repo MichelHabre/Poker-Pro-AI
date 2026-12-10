@@ -350,9 +350,9 @@ upgraded; no strategy/training/production-certification claim. Final approval co
 PR #19 merge365782c and separate version0.3.0 preparation using the preserved
 [inventory](version-alignment-v0.3.0.md). Official release records exact final-main/
 tag CI. No UI/API/hosting or V0.4 implementation occurred during that historical
-publication. The subsequently authorized V0.3F candidate is described below.
+publication. The subsequently completed V0.3F v0.3.1 release is described below.
 
-## V0.3F candidate browser application
+## V0.3F v0.3.1 browser application
 
 See [ADR0009](decisions/0009-browser-playground.md) and
 [protocol1](playground-protocol-v1.md). TypeScript HTML/CSS -> one correlated worker
@@ -368,5 +368,6 @@ Build tools vendor pinned runtime/wheels/notices with SHA256, serve relative
 repository-subpath assets and require no external backend. Browser Python3.12.7
 is distinct from supported native3.11–3.13. Resource caps and cancellation are
 application controls. Static deployment workflow is manual exact-release-revision
-preparation only; no Pages settings/public deployment performed. Package remains
-0.3.0 until separately reviewed futurev0.3.1 alignment.
+preparation only; no Pages settings/public deployment performed. Package0.3.1
+alignment changes metadata and actual reference digests, not core rules/evaluation.
+ADR0009 is accepted. See release-notes-v0.3.1.md for release validation.
