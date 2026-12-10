@@ -1,21 +1,24 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Current authorization: V0.4A candidate development, local validation, feature push
-  and PR only, superseding earlier V0.4 prohibition solely for this bounded scope.
-  Commit specification/ADR0010 before code. Generic exact finite-game contracts and
-  bounded traversal belong in core; Kuhn/reference in research -> core only.
-  Preserve package0.3.1, deployedv0.3.1, all twelve tags/eleven releases, NLHE and web.
-  No strategy evaluation/best response/CFR/training/optimization/V0.4B. Stop after
-  eight final-head CI jobs for independent review; no merge/version/release/deploy.
-  See docs/decisions/0010-finite-game-foundation.md and docs/validation-v0.4a.md.
-  Count histories separately from states; detect cycles on the ancestor path only.
-  Chance mass is exact/nonnegative/unique/sum1; retain zero-weight structural edges.
-  Reject budget overruns, inconsistent information sets and imperfect recall. Keep
-  reference rules/payoffs/recall independent of production helpers. Never provide
-  privileged Kuhn states/tree records to future selected-player boundaries.
-  Proposed v0.4.0-alpha.1/Python0.4.0a1 requires separately approved preparation.
-  All paid expenditure $0 CAD.
+- Current authorization: final V0.4A publication, superseding earlier candidate-only
+  gates solely for this release. Approved PR24 head0d0d8ee merged asd02ee10 with
+  all eight commits preserved. Separate release-alignment PR may change only
+  Python0.4.0a1 metadata/assertions/smoke checks, alpha build-test compatibility,
+  current generated native reference and documentation. No domain/refactor/optimization.
+  Require eight successful exact-head jobs before its history-preserving merge,
+  four successful final-main jobs before annotatedv0.4.0-alpha.1, then four tag jobs
+  before official prerelease. This final approval authorizes those steps; no registry
+  publication, deployment, protection change or V0.4B. Preserve all12 historical tags/
+  11 releases and deployedv0.3.1/source2f9666f; alpha.1 adds its own immutable record.
+  Follow accepted ADR0010. Generic exact finite-game contracts/traversal belong in
+  core; concrete Kuhn/reference in research -> core only. No strategy utility,
+  best response, exploitability, CFR, self-play, training or NLHE abstraction.
+  Count histories separately; current-path cycles only; retain zero-weight chance
+  edges and exact nonnegative unique sum1 mass. Explicit budget/partition/recall
+  failures; independent reference rules/payoffs/recall. Never pass privileged Kuhn
+  states/tree records to selected-player boundaries. See docs/validation-v0.4a.md
+  and docs/release-validation-v0.4a.md. Paid expenditure $0 CAD.
 - V0.3F Visual Simulator Playground development/local validation/PR publication is
   completed as v0.3.1, Python0.3.1, from v0.3.0/e76610d. Final approval covers
   PR21 approved be7bdc2 merge c81438e, separate validated release preparation,
@@ -123,6 +126,11 @@
 - Preserve user changes. Do not publish, push, or select a project license implicitly.
 
 ## Permanent GitHub milestone workflow
+- Version alignment includes package metadata, installed assertions, CI wheel glob,
+  both smoke modes and both standalone distribution-verifier smoke calls, current
+  native/browser generator output and build-regression baseline/temporary/restoration
+  compatibility. Preserve historical fixtures/locks/inventories. Verify prerelease
+  status and latest regular release independently; alpha publication never implies deployment.
 - Preserve every major milestone and development submilestone on GitHub. Use a
   dedicated descriptive feature branch; never develop directly on main.
 - Make descriptive incremental commits. Push only within the user's authorized

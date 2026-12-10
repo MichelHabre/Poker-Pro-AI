@@ -1,6 +1,9 @@
 # ADR 0010 — Exact finite-game foundation
 
-Status: proposed for V0.4A independent review. Specification committed before code.
+Status: accepted by final owner approval after independent review of PR24 at0d0d8ee;
+merged asd02ee10. Approved prereleasev0.4.0-alpha.1 / Python0.4.0a1. The original
+specification below was committed before code; its historical candidate gate is
+superseded only by the final publication record at the end.
 ADR0001–0009 already exist; no existing number is reused.
 
 ## Decision and alternatives
@@ -98,3 +101,13 @@ training, optimization, NLHE abstraction or frontend changes. Retain908 baseline
 exhaustive ranking, strict types, wheel/source and browser regressions. Eight final-head
 CI jobs must pass; open PR and stop for review. No merge/tag/release/deployment.
 Paid expenditure must remain $0 CAD; existing readiness limitations are preserved.
+
+
+## Final publication approval
+
+PR24 approved at0d0d8ee merged asd02ee10, preserving all eight commits. A separate
+release-alignment PR handles Python0.4.0a1 metadata/assertions, current reference,
+alpha-compatible build regression and docs only. Domain contracts, Kuhn and independent
+reference remain unchanged. Final-head CI, final-main CI, annotated alpha.1 and tag
+CI precede the approved GitHub prerelease; see [release validation](../release-validation-v0.4a.md)
+and official release for completion IDs. No deployment, registry or V0.4B approval.

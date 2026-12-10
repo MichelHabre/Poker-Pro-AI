@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidated V0.3.0 is released (Python0.3.0); V0.3F is completed as v0.3.1 (Python0.3.1); V0.3F is publicly deployed and verified; further deployment changes require separate approval. V0.4A candidate development/PR is authorized; later research/publication remains gated. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidated V0.3.0 is released (Python0.3.0); V0.3F is completed as v0.3.1 (Python0.3.1); V0.3F is publicly deployed and verified; further deployment changes require separate approval. V0.4A is completed with final alpha.1 publication approval; V0.4B remains gated. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | V0.3.0 (completed, approved regular release) | Consolidated simulator without new production features; Python0.3.0 | 838 normal tests, exhaustive mathematics, integration review, bounded equivalence/performance, packaging/history preservation; approved PR #19 merge365782c and separately validated release preparation/main/tag CI |
 | V0.3F (completed as regular v0.3.1) | Real-engine static visual playground, Python0.3.1 | Selected Pyodide worker, Play/Spectate/Inspect/math/replay;908 Python/51 browser cases,106 native equivalence boundaries per browser; approved history-preserving publication and owner-deployed, independently verified public Pages; deployment-v0.3.1.md; see validation-v0.3f.md |
 | V0.4 (research sequence) | Game theory on small formally specified games, eventually CFR | Separately approved submilestones; no NLHE strategic-strength inference |
-| V0.4A (implemented candidate, not released) | Finite-game contracts, exact Kuhn, bounded independent full-tree validation | 55 histories,30 terminal payoffs,12 information sets,full-tree recall; validation-v0.4a.md; independent review and merge/publication approval pending |
+| V0.4A (completed, approved alpha.1 prerelease) | Finite-game contracts, exact Kuhn, bounded independent full-tree validation | 55 histories,30 terminal payoffs,12 information sets,full-tree recall; validation-v0.4a.md; independent review passed at0d0d8ee, PR24 mergedd02ee10; release validation and official record retain final CI |
 | V0.4B (not authorized) | Behavioral profiles, expected strategy utility, reach and information-set-consistent best response | Separate specification/approval and independent exact strategy/value references; ADR0010 records inherited requirements |
 | Later V0.4 research (not authorized) | Regret minimization and convergence diagnostics | Equations, independent checks, resource limits and separately approved acceptance criteria |
 | V0.5 | Bounded NLHE abstraction and local self-play experiments | Documented abstraction error, resource limits, held-out evaluation; no claim of full-game equilibrium |
@@ -308,17 +308,23 @@ gated; no algorithm implementation, training, optimization or paid compute now. 
 LIMITED for bounded research, NOT EVALUATED / NOT READY for large-scale training.
 
 
-## V0.4A candidate gate
+## V0.4A completed — approved v0.4.0-alpha.1 prerelease
 
 Approved base32a1277, feature/v0.4a-game-theoretic-foundation. Proposed ADR0010 was
-committed before implementation. Candidate adds no strategy evaluation, CFR, best
+committed before implementation. The milestone adds no strategy evaluation, CFR, best
 response, exploitability, training, NLHE abstraction, optimization or UI. Full Kuhn
 structure/payoffs/recall have independent finite evidence, not equilibrium computation.
 Published -1/18 first-player value is reserved for later strategy validation.
 
-Package stays0.3.1 and public v0.3.1 stays deployed. Proposed prerelease
-v0.4.0-alpha.1 / Python0.4.0a1 requires separate release preparation after review.
-Candidate PR requires eight final-head branch/PR CI jobs and stops for owner review.
-No merge/tag/release/deploy or V0.4B authorization. Historical readiness stays LIMITED
-for bounded research, NOT EVALUATED / NOT READY for large-scale solving/training.
-See [validation](validation-v0.4a.md). Paid expenditure remains $0 CAD.
+Independent review passed exact head0d0d8ee; approved PR24 merged asd02ee10 with
+all eight incremental commits intact. Separate release-alignment PR updates package
+0.4.0a1, alpha baseline compatibility, current reference/version assertions and docs
+only. No game or strategic functionality changes. Require eight final-head jobs,
+history-preserving merge, four final-main jobs, annotatedv0.4.0-alpha.1 and four tag
+jobs before prerelease publication. [Release validation](release-validation-v0.4a.md)
+and the official release retain post-commit publication evidence.
+
+Publicv0.3.1/source2f9666f remains deployed and is the latest regular release.
+V0.4B, registry publication and deployment changes are not authorized. Historical
+readiness stays LIMITED for bounded research, NOT EVALUATED / NOT READY for large-
+scale solving/training. Paid expenditure remains $0 CAD.

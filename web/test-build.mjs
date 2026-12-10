@@ -12,8 +12,11 @@ assert.equal(interpreter.status,0,'Python interpreter must be available');
 const python=interpreter.stdout.trim();
 const projectBytes=readFileSync(path.join(repo,'pyproject.toml'),'utf8');
 const baseline=JSON.parse(spawnSync(python,['-c',"import tomllib,json,sys; print(json.dumps(tomllib.load(open(sys.argv[1],'rb'))['project']['version']))",path.join(repo,'pyproject.toml')],{encoding:'utf8'}).stdout);
-assert.match(baseline,/^\d+\.\d+\.\d+$/,'release baseline is a stable package version');
-const parts=baseline.split('.').map(Number),future=`${parts[0]}.${parts[1]}.${parts[2]+1}`;
+// PEP 440 stable and alpha baselines: alpha1 -> alpha2; stable -> next patch.
+const parts=baseline.match(/^(\d+)\.(\d+)\.(\d+)(?:a(\d+))?$/);
+assert(parts,'release baseline must be a stable or alpha package version');
+const [,major,minor,patch,alpha]=parts;
+const future=alpha===undefined?`${major}.${minor}.${Number(patch)+1}`:`${major}.${minor}.${patch}a${Number(alpha)+1}`;
 assert.notEqual(future,baseline);
 const run=()=>spawnSync(process.execPath,['build.mjs'],{cwd:target,env:{...process.env,PYTHON:python},encoding:'utf8',timeout:120000});
 let checks=0;

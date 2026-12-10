@@ -4,7 +4,25 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
-## V0.4A — Game-Theoretic Foundation (unreleased candidate)
+## v0.4.0-alpha.1 — Game-Theoretic Foundation (approved prerelease, 2026-12-10)
+
+- Independently reviewed PR #24 head `0d0d8ee` merged as
+  `d02ee10984e91db3c3220882046d810f5c0ff2df`, preserving all eight commits.
+- Python package 0.4.0a1; separate release-alignment PR changes only metadata,
+  version assertions/smoke checks, alpha-aware browser build regression, current
+  native reference and release documentation. No game, solver or frontend behavior change.
+- ADR0010 accepted for bounded exact contracts/Kuhn structure/payoffs/recall.
+  1,025 normal tests; retained exhaustive 2,598,960 hands/7,462 comparison values;
+  strict typing, both wheel modes, source rebuild,29 build checks and51 browser cases.
+- Alpha baseline regression now chooses0.4.0a2 as a valid distinct temporary version
+  and restores0.4.0a1; stable baseline support, lock/integrity/failure checks retained.
+- [Release validation](docs/release-validation-v0.4a.md) records local evidence;
+  [official prerelease](https://github.com/MichelHabre/Poker-Pro-AI/releases/tag/v0.4.0-alpha.1)
+  retains post-commit merge/tag/CI publication records. Historical evidence is unchanged.
+- v0.3.1 remains latest regular release and deployed source2f9666f; no redeployment,
+  registry publication, protection change or V0.4B. Paid expenditure $0 CAD.
+
+## V0.4A — Original implementation candidate record (reviewed at 0d0d8ee)
 
 - Specification-first proposed ADR0010; stdlib-only exact finite-game contracts,
   immutable nodes, deterministic bounded history traversal, explicit cycle/budget

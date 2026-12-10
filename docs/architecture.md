@@ -1,7 +1,8 @@
 # Architecture foundation
 
-Current candidate: V0.4A finite-game contracts and independent Kuhn research model;
-not merged or released. Package0.3.1/deployedv0.3.1 are preserved. No strategy/solver.
+V0.4A finite-game contracts and independent Kuhn research model have final review
+and publication approval as v0.4.0-alpha.1 / Python0.4.0a1. PR24 merged asd02ee10;
+release alignment changes no domain code. Deployedv0.3.1 remains unchanged. No strategy/solver.
 See [ADR0010](decisions/0010-finite-game-foundation.md) and [validation](validation-v0.4a.md).
 The milestone history below retains the scopes in which earlier boundaries arose.
 
@@ -379,7 +380,7 @@ alignment changes metadata and actual reference digests, not core rules/evaluati
 ADR0009 is accepted. See release-notes-v0.3.1.md for release validation.
 
 
-## V0.4A candidate — finite histories and exact Kuhn
+## V0.4A completed — finite histories and exact Kuhn
 
 `core.extensive_game` is stdlib-only: frozen typed chance/player/terminal nodes,
 exact Fraction chance mass and zero-sum utilities, a generic immutable/hashable-state
