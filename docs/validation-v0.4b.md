@@ -154,3 +154,15 @@ rather than complete security audit, browser-local rather than secure competitiv
 multiplayer, undecided license, nonblocking Node.js Actions warnings and deferred
 initial math-panel placeholder defect. All historical assets/reports/fixtures/locks
 and v0.3.1 public deployment remain preserved. Total expenditure $0 CAD.
+
+## Clean candidate recheck
+
+After all69 new tests and current documentation were committed at
+`0890ebccd7193649b8337305757f953586a1ac94` (dirty=false), the source-archive/rebuilt-
+wheel checker passed again in both modes, including all640 strategy comparisons:
+[final distribution evidence](benchmarks/v0.4b/distribution-final.json).
+[Clean strategy recheck](benchmarks/v0.4b/strategies-final.json) reproduced the same
+exact result hash3751c8c34b17f828c153880c6f6b0b68a8bddcd358926384aa8c5256a941ec76.
+Its additional timing samples are retained as a repeat, not a speedup claim. No
+production code changed after the original benchmark; reports retain both runs.
+Final-head CI on the eventual PR commit validates the evidence-only descendants.
