@@ -293,3 +293,50 @@ def test_terminal_only_game_empty_profile_and_player_without_sets() -> None:
     m = profile_metrics(game, BehavioralProfile(game, []))
     assert m.utilities == (7, -7) and m.gains == (0, 0)
     assert all(r.policy == () for r in m.responses)
+
+
+def test_responder_one_reach_and_response_are_symmetric() -> None:
+    original = coin_game(F(1, 4), own=True, opponent=True)
+    nodes: dict[tuple[str, ...], Node] = {}
+    for h, n in original.nodes.items():
+        if isinstance(n, PlayerNode):
+            nodes[h] = PlayerNode(1-n.player, n.information_set, n.actions)
+        elif isinstance(n, TerminalNode):
+            nodes[h] = TerminalNode((n.utilities[1], n.utilities[0]))
+        else:
+            nodes[h] = n
+    game = TableGame(nodes)
+    profile = coin_profile(game, gated=True, own=True)
+    response = best_response(game, profile, 1)
+    assert response.utility == F(1, 20)
+    assert dict(response.policy) == {'entry': 'play', 'guess': 'H'}
+    reaches = {r.history: r for r in evaluate_profile(game, profile).reaches}
+    r = reaches[('play', 'H', 'gate')]
+    assert r.r1 == r.full == 0 and r.counterfactual(1) == F(1, 5)
+
+
+def test_nonzero_exact_tie_prefers_declared_order() -> None:
+    game = TableGame({(): PlayerNode(0, 'tie', ('z', 'a')),
+                      ('z',): payoff(2), ('a',): payoff(2)})
+    profile = BehavioralProfile(game, [('tie', [('a', F(1)), ('z', F())])])
+    r = best_response(game, profile, 0)
+    assert r.policy == (('tie', 'z'),) and r.utility == 2
+
+
+def test_imperfect_recall_rejected_before_evaluation() -> None:
+    game = TableGame({(): PlayerNode(0, 'first', ('a', 'b'))})
+    for a in ('a', 'b'):
+        game.nodes[(a,)] = PlayerNode(0, 'forgotten', ('end',))
+        game.nodes[(a, 'end')] = payoff(1)
+    with pytest.raises(GameValidationError, match='imperfect recall'):
+        BehavioralProfile(game, [('first', [('a', F(1)), ('b', F())]),
+                                ('forgotten', [('end', F(1))])])
+
+
+def test_standalone_complete_strategy_validation() -> None:
+    from poker_pro_ai.research.kuhn_strategy_validation import validate_strategies
+    result = validate_strategies()
+    assert result['fixture_count'] == 5
+    assert result['individual_policy_values_checked'] == 640
+    assert result['exhaustive_maxima_checked'] == 10
+    assert len(result['budget_rejections']) == 3 and result['failed_cases'] == []

@@ -137,6 +137,8 @@ def main() -> None:
     assert (location/'py.typed').is_file()
     from poker_pro_ai.research.kuhn_validation import validate_kuhn
     assert validate_kuhn()['history_nodes'] == 55
+    from poker_pro_ai.research.kuhn_strategy_validation import validate_strategies
+    assert validate_strategies()['individual_policy_values_checked'] == 640
     assert combinations_count(52, 2) == 1326
     assert len(Deck(seed=20261207)) == 52
     assert ChipDistribution([(-50, Fraction(1, 2)), (0, Fraction(1, 4)),
