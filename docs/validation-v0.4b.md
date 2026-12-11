@@ -166,3 +166,27 @@ exact result hash3751c8c34b17f828c153880c6f6b0b68a8bddcd358926384aa8c5256a941ec7
 Its additional timing samples are retained as a repeat, not a speedup claim. No
 production code changed after the original benchmark; reports retain both runs.
 Final-head CI on the eventual PR commit validates the evidence-only descendants.
+
+## Preserved first candidate CI timeout
+
+At feature head9e0e9d0 / tested synthetic2c810c2, all six Python jobs and the PR
+browser job passed. Push browser run48697766119/job149689274655 was cancelled by
+GitHub's unchanged15-minute limit in `Run npm test`, after32 passing cases and no
+observed assertion failure. WebKit had not started. All29 build checks/106 native
+comparisons passed before browser execution. The PR browser run48697863041 passed
+all51 cases in9.8minutes at the same source tree.
+
+[Actual annotation/job/timing record](benchmarks/v0.4b/ci-timeout-48697766119.json)
+and [complete original job log, losslessly gzip-compressed](benchmarks/v0.4b/ci-timeout-48697766119.log.gz)
+preserve the failed attempt, raw byte count/SHA256 and rounded per-case times.
+Failed run completed-case sums: Chromium128.2s,Firefox644.8s; companion passing run:
+Chromium98.2s,Firefox344.4s,WebKit142.3s. These sums exclude interrupted work and use
+rounded Playwright displays; they are not exact CPU profiles. Underlying runner/
+environment cause is not established. Do not infer an application defect or blame
+specific hardware from this evidence. Existing Node.js warnings remain nonblocking.
+
+An additive evidence-only commit preserves this record; production code, browser
+source, test selection and timeout remain unchanged. The new final head requires
+all eight push/PR jobs again, with its synthetic SHA recorded separately in the PR.
+This is a new-head revalidation, not an unchanged-SHA retry. No validation bypass,
+optimization or timeout extension. Original run/artifact records remain intact.

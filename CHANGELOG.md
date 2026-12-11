@@ -15,6 +15,9 @@ commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 - 1,094 normal tests, retained exhaustive2598960/7462, strict typing, both
   installed-wheel modes and source rebuild; measured workloads and limits in
   [candidate report](docs/validation-v0.4b.md), new raw evidence paths only.
+- Preserve first candidate push-browser15-minute cancellation,32 passing cases,
+  companion51-case PR pass and full compressed original log/timing record;
+  evidence-only successor requires all eight final-head jobs, unchanged timeout.
 - Package stays0.4.0a1. No merge/release/deployment/V0.4C/CFR/training authorization.
   Historical13 tags/12 releases and publicv0.3.1 preserved. Expenditure $0 CAD.
 

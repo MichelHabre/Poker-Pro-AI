@@ -11,3 +11,5 @@ include web/*.json web/*.mjs web/*.py web/*.html web/*.md web/*.ts
 recursive-include web/src *.ts *.css
 recursive-include web/tests *.ts *.json
 recursive-include docs/screenshots *.png
+# Preserve compact original failed-CI evidence alongside its JSON/hash record.
+recursive-include docs/benchmarks/v0.4b *.gz

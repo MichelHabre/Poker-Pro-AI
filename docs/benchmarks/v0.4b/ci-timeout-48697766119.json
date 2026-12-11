@@ -1,0 +1,668 @@
+{
+  "head": "9e0e9d085fc25820befe005ffd5ffef0458c3921",
+  "synthetic": "2c810c2f069b0b332225396a3d2d37cd9bdc5d3e",
+  "failed_push_run": 48697766119,
+  "failed_job": 149689274655,
+  "job": {
+    "id": 149689274655,
+    "run_id": 48697766119,
+    "workflow_name": "browser",
+    "head_branch": "feature/v0.4b-strategy-evaluation",
+    "run_url": "https://api.github.com/repos/MichelHabre/Poker-Pro-AI/actions/runs/48697766119",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWJeuoM8AAAAi2i0RHw",
+    "head_sha": "9e0e9d085fc25820befe005ffd5ffef0458c3921",
+    "url": "https://api.github.com/repos/MichelHabre/Poker-Pro-AI/actions/jobs/149689274655",
+    "html_url": "https://github.com/MichelHabre/Poker-Pro-AI/actions/runs/48697766119/job/149689274655",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-11T02:23:41Z",
+    "started_at": "2026-12-11T02:23:44Z",
+    "completed_at": "2026-12-11T02:39:00Z",
+    "name": "playground",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-11T02:23:44Z",
+        "completed_at": "2026-12-11T02:23:46Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-11T02:23:46Z",
+        "completed_at": "2026-12-11T02:23:47Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-11T02:23:47Z",
+        "completed_at": "2026-12-11T02:23:47Z"
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-11T02:23:47Z",
+        "completed_at": "2026-12-11T02:23:53Z"
+      },
+      {
+        "name": "Run python -m pip install -r requirements-dev.txt",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-11T02:23:53Z",
+        "completed_at": "2026-12-11T02:24:02Z"
+      },
+      {
+        "name": "Run python -m pip install --no-build-isolation --no-deps -e .",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-11T02:24:02Z",
+        "completed_at": "2026-12-11T02:24:03Z"
+      },
+      {
+        "name": "Run npm ci",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-11T02:24:03Z",
+        "completed_at": "2026-12-11T02:24:04Z"
+      },
+      {
+        "name": "Run npx playwright install --with-deps chromium firefox webkit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-11T02:24:04Z",
+        "completed_at": "2026-12-11T02:24:50Z"
+      },
+      {
+        "name": "Run python -m mypy web/prepare.py",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-11T02:24:50Z",
+        "completed_at": "2026-12-11T02:24:51Z"
+      },
+      {
+        "name": "Run npm run typecheck && npm run build",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-11T02:24:51Z",
+        "completed_at": "2026-12-11T02:24:54Z"
+      },
+      {
+        "name": "Run npm run test:build && git diff --exit-code -- package-lock.json vendor-lock.json",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-11T02:24:54Z",
+        "completed_at": "2026-12-11T02:25:10Z"
+      },
+      {
+        "name": "Run python -m web.native_cases && git diff --exit-code -- web/tests/native-reference.json",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-11T02:25:10Z",
+        "completed_at": "2026-12-11T02:25:12Z"
+      },
+      {
+        "name": "Run npm test",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "number": 13,
+        "started_at": "2026-12-11T02:25:12Z",
+        "completed_at": "2026-12-11T02:38:56Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-11T02:38:56Z",
+        "completed_at": "2026-12-11T02:38:57Z"
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 26,
+        "started_at": "2026-12-11T02:38:57Z",
+        "completed_at": "2026-12-11T02:38:57Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 27,
+        "started_at": "2026-12-11T02:38:57Z",
+        "completed_at": "2026-12-11T02:38:57Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 28,
+        "started_at": "2026-12-11T02:38:57Z",
+        "completed_at": "2026-12-11T02:38:58Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 29,
+        "started_at": "2026-12-11T02:38:58Z",
+        "completed_at": "2026-12-11T02:38:58Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/MichelHabre/Poker-Pro-AI/check-runs/149689274655",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000000378,
+    "runner_name": "GitHub Actions 1000000378",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/MichelHabre/Poker-Pro-AI/blob/9e0e9d085fc25820befe005ffd5ffef0458c3921/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job has exceeded the maximum execution time of 15m0s",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/MichelHabre/Poker-Pro-AI/blob/9e0e9d085fc25820befe005ffd5ffef0458c3921/.github",
+      "start_line": 15,
+      "start_column": null,
+      "end_line": 15,
+      "end_column": null,
+      "annotation_level": "warning",
+      "title": "",
+      "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/MichelHabre/Poker-Pro-AI/blob/9e0e9d085fc25820befe005ffd5ffef0458c3921/.github",
+      "start_line": 52,
+      "start_column": null,
+      "end_line": 52,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The operation was canceled.",
+      "raw_details": ""
+    }
+  ],
+  "raw_log_gzip": "ci-timeout-48697766119.log.gz",
+  "raw_log_bytes": 173111,
+  "raw_log_sha256": "32882bfea542268538f26bf7ae1b1b84895db6e1d49dfca6eb79c5d229dffad8",
+  "gzip_bytes": 33223,
+  "gzip_sha256": "7c732d316506fec3df51fb6e563ea604aec5e6b7bc82ecda4e41b5adda265a0a",
+  "failed_timing": {
+    "passed_cases": 32,
+    "cases": [
+      {
+        "case": 1,
+        "browser": "chromium",
+        "displayed_seconds": 14.3
+      },
+      {
+        "case": 2,
+        "browser": "chromium",
+        "displayed_seconds": 9.0
+      },
+      {
+        "case": 3,
+        "browser": "chromium",
+        "displayed_seconds": 9.0
+      },
+      {
+        "case": 4,
+        "browser": "chromium",
+        "displayed_seconds": 8.8
+      },
+      {
+        "case": 5,
+        "browser": "chromium",
+        "displayed_seconds": 8.8
+      },
+      {
+        "case": 6,
+        "browser": "chromium",
+        "displayed_seconds": 9.1
+      },
+      {
+        "case": 7,
+        "browser": "chromium",
+        "displayed_seconds": 4.8
+      },
+      {
+        "case": 8,
+        "browser": "chromium",
+        "displayed_seconds": 5.3
+      },
+      {
+        "case": 9,
+        "browser": "chromium",
+        "displayed_seconds": 5.0
+      },
+      {
+        "case": 10,
+        "browser": "chromium",
+        "displayed_seconds": 8.9
+      },
+      {
+        "case": 11,
+        "browser": "chromium",
+        "displayed_seconds": 9.2
+      },
+      {
+        "case": 12,
+        "browser": "chromium",
+        "displayed_seconds": 5.3
+      },
+      {
+        "case": 13,
+        "browser": "chromium",
+        "displayed_seconds": 5.7
+      },
+      {
+        "case": 14,
+        "browser": "chromium",
+        "displayed_seconds": 5.7
+      },
+      {
+        "case": 15,
+        "browser": "chromium",
+        "displayed_seconds": 6.4
+      },
+      {
+        "case": 16,
+        "browser": "chromium",
+        "displayed_seconds": 8.8
+      },
+      {
+        "case": 17,
+        "browser": "chromium",
+        "displayed_seconds": 4.1
+      },
+      {
+        "case": 18,
+        "browser": "firefox",
+        "displayed_seconds": 78.0
+      },
+      {
+        "case": 19,
+        "browser": "firefox",
+        "displayed_seconds": 51.7
+      },
+      {
+        "case": 20,
+        "browser": "firefox",
+        "displayed_seconds": 52.0
+      },
+      {
+        "case": 21,
+        "browser": "firefox",
+        "displayed_seconds": 51.1
+      },
+      {
+        "case": 22,
+        "browser": "firefox",
+        "displayed_seconds": 51.3
+      },
+      {
+        "case": 23,
+        "browser": "firefox",
+        "displayed_seconds": 51.5
+      },
+      {
+        "case": 24,
+        "browser": "firefox",
+        "displayed_seconds": 26.5
+      },
+      {
+        "case": 25,
+        "browser": "firefox",
+        "displayed_seconds": 27.3
+      },
+      {
+        "case": 26,
+        "browser": "firefox",
+        "displayed_seconds": 26.9
+      },
+      {
+        "case": 27,
+        "browser": "firefox",
+        "displayed_seconds": 51.9
+      },
+      {
+        "case": 28,
+        "browser": "firefox",
+        "displayed_seconds": 51.4
+      },
+      {
+        "case": 29,
+        "browser": "firefox",
+        "displayed_seconds": 38.4
+      },
+      {
+        "case": 30,
+        "browser": "firefox",
+        "displayed_seconds": 27.6
+      },
+      {
+        "case": 31,
+        "browser": "firefox",
+        "displayed_seconds": 26.9
+      },
+      {
+        "case": 32,
+        "browser": "firefox",
+        "displayed_seconds": 32.3
+      }
+    ],
+    "sum_displayed_seconds": {
+      "chromium": 128.2,
+      "firefox": 644.8,
+      "webkit": 0
+    },
+    "note": "Durations parsed from rounded Playwright display; sums approximate; interrupted case excluded"
+  },
+  "companion_passed_pr": {
+    "run": 48697863041,
+    "job": 149689605438,
+    "result": "51 passed (9.8m)",
+    "timing": {
+      "passed_cases": 51,
+      "cases": [
+        {
+          "case": 1,
+          "browser": "chromium",
+          "displayed_seconds": 11.0
+        },
+        {
+          "case": 2,
+          "browser": "chromium",
+          "displayed_seconds": 6.9
+        },
+        {
+          "case": 3,
+          "browser": "chromium",
+          "displayed_seconds": 6.7
+        },
+        {
+          "case": 4,
+          "browser": "chromium",
+          "displayed_seconds": 7.0
+        },
+        {
+          "case": 5,
+          "browser": "chromium",
+          "displayed_seconds": 6.7
+        },
+        {
+          "case": 6,
+          "browser": "chromium",
+          "displayed_seconds": 6.9
+        },
+        {
+          "case": 7,
+          "browser": "chromium",
+          "displayed_seconds": 3.7
+        },
+        {
+          "case": 8,
+          "browser": "chromium",
+          "displayed_seconds": 4.0
+        },
+        {
+          "case": 9,
+          "browser": "chromium",
+          "displayed_seconds": 3.8
+        },
+        {
+          "case": 10,
+          "browser": "chromium",
+          "displayed_seconds": 6.8
+        },
+        {
+          "case": 11,
+          "browser": "chromium",
+          "displayed_seconds": 7.1
+        },
+        {
+          "case": 12,
+          "browser": "chromium",
+          "displayed_seconds": 4.0
+        },
+        {
+          "case": 13,
+          "browser": "chromium",
+          "displayed_seconds": 4.6
+        },
+        {
+          "case": 14,
+          "browser": "chromium",
+          "displayed_seconds": 4.5
+        },
+        {
+          "case": 15,
+          "browser": "chromium",
+          "displayed_seconds": 4.7
+        },
+        {
+          "case": 16,
+          "browser": "chromium",
+          "displayed_seconds": 6.6
+        },
+        {
+          "case": 17,
+          "browser": "chromium",
+          "displayed_seconds": 3.2
+        },
+        {
+          "case": 18,
+          "browser": "firefox",
+          "displayed_seconds": 36.9
+        },
+        {
+          "case": 19,
+          "browser": "firefox",
+          "displayed_seconds": 24.5
+        },
+        {
+          "case": 20,
+          "browser": "firefox",
+          "displayed_seconds": 24.5
+        },
+        {
+          "case": 21,
+          "browser": "firefox",
+          "displayed_seconds": 24.5
+        },
+        {
+          "case": 22,
+          "browser": "firefox",
+          "displayed_seconds": 24.8
+        },
+        {
+          "case": 23,
+          "browser": "firefox",
+          "displayed_seconds": 24.3
+        },
+        {
+          "case": 24,
+          "browser": "firefox",
+          "displayed_seconds": 12.6
+        },
+        {
+          "case": 25,
+          "browser": "firefox",
+          "displayed_seconds": 13.2
+        },
+        {
+          "case": 26,
+          "browser": "firefox",
+          "displayed_seconds": 13.0
+        },
+        {
+          "case": 27,
+          "browser": "firefox",
+          "displayed_seconds": 24.2
+        },
+        {
+          "case": 28,
+          "browser": "firefox",
+          "displayed_seconds": 24.7
+        },
+        {
+          "case": 29,
+          "browser": "firefox",
+          "displayed_seconds": 18.1
+        },
+        {
+          "case": 30,
+          "browser": "firefox",
+          "displayed_seconds": 13.6
+        },
+        {
+          "case": 31,
+          "browser": "firefox",
+          "displayed_seconds": 13.3
+        },
+        {
+          "case": 32,
+          "browser": "firefox",
+          "displayed_seconds": 16.1
+        },
+        {
+          "case": 33,
+          "browser": "firefox",
+          "displayed_seconds": 24.0
+        },
+        {
+          "case": 34,
+          "browser": "firefox",
+          "displayed_seconds": 12.1
+        },
+        {
+          "case": 35,
+          "browser": "webkit",
+          "displayed_seconds": 16.0
+        },
+        {
+          "case": 36,
+          "browser": "webkit",
+          "displayed_seconds": 10.2
+        },
+        {
+          "case": 37,
+          "browser": "webkit",
+          "displayed_seconds": 9.9
+        },
+        {
+          "case": 38,
+          "browser": "webkit",
+          "displayed_seconds": 9.9
+        },
+        {
+          "case": 39,
+          "browser": "webkit",
+          "displayed_seconds": 10.2
+        },
+        {
+          "case": 40,
+          "browser": "webkit",
+          "displayed_seconds": 9.7
+        },
+        {
+          "case": 41,
+          "browser": "webkit",
+          "displayed_seconds": 5.7
+        },
+        {
+          "case": 42,
+          "browser": "webkit",
+          "displayed_seconds": 6.1
+        },
+        {
+          "case": 43,
+          "browser": "webkit",
+          "displayed_seconds": 6.1
+        },
+        {
+          "case": 44,
+          "browser": "webkit",
+          "displayed_seconds": 9.7
+        },
+        {
+          "case": 45,
+          "browser": "webkit",
+          "displayed_seconds": 10.1
+        },
+        {
+          "case": 46,
+          "browser": "webkit",
+          "displayed_seconds": 4.8
+        },
+        {
+          "case": 47,
+          "browser": "webkit",
+          "displayed_seconds": 6.5
+        },
+        {
+          "case": 48,
+          "browser": "webkit",
+          "displayed_seconds": 6.5
+        },
+        {
+          "case": 49,
+          "browser": "webkit",
+          "displayed_seconds": 6.9
+        },
+        {
+          "case": 50,
+          "browser": "webkit",
+          "displayed_seconds": 9.7
+        },
+        {
+          "case": 51,
+          "browser": "webkit",
+          "displayed_seconds": 4.3
+        }
+      ],
+      "sum_displayed_seconds": {
+        "chromium": 98.2,
+        "firefox": 344.4,
+        "webkit": 142.29999999999998
+      },
+      "note": "Durations parsed from rounded Playwright display; sums approximate; interrupted case excluded"
+    }
+  },
+  "assertion_failure_observed_before_cancellation": false,
+  "timeout_minutes": 15,
+  "code_tests_timeout_changes": "none; next head adds only preserved evidence and documentation",
+  "cause": "GitHub maximum execution time; Firefox displayed case times much slower than companion PR; underlying runner/environment cause not established",
+  "paid_CAD": 0
+}
