@@ -5,7 +5,7 @@ V0.2A cards/decks/evaluation (v0.2.0-alpha.1), V0.2B probability/equity
 (v0.2.0-alpha.2), V0.2C expected value/decision mathematics (v0.2.0-alpha.3,
 Python 0.2.0a3). Their separate prereleases remain preserved. Consolidated
 v0.2.0 Mathematical Foundation is the approved regular release (Python 0.2.0),
-remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidated V0.3.0 is released (Python0.3.0); V0.3F is completed as v0.3.1 (Python0.3.1); V0.3F is publicly deployed and verified; further deployment changes require separate approval. V0.4A is completed with final alpha.1 publication approval; V0.4B remains gated. No dates/strength are promised.
+remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1); V0.3B is completed as v0.3.0-alpha.2 (Python 0.3.0a2); V0.3C is completed as v0.3.0-alpha.3 (Python 0.3.0a3); V0.3D is completed as v0.3.0-alpha.4 (Python 0.3.0a4); V0.3E is completed as v0.3.0-alpha.5 (Python0.3.0a5); consolidated V0.3.0 is released (Python0.3.0); V0.3F is completed as v0.3.1 (Python0.3.1); V0.3F is publicly deployed and verified; further deployment changes require separate approval. V0.4A is completed with final alpha.1 publication approval; V0.4B is an authorized candidate pending independent review. No dates/strength are promised.
 
 | Milestone | Proposed scope | Exit evidence |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ remaining pre-1.0 research. V0.3A is completed as v0.3.0-alpha.1 (Python 0.3.0a1
 | V0.3F (completed as regular v0.3.1) | Real-engine static visual playground, Python0.3.1 | Selected Pyodide worker, Play/Spectate/Inspect/math/replay;908 Python/51 browser cases,106 native equivalence boundaries per browser; approved history-preserving publication and owner-deployed, independently verified public Pages; deployment-v0.3.1.md; see validation-v0.3f.md |
 | V0.4 (research sequence) | Game theory on small formally specified games, eventually CFR | Separately approved submilestones; no NLHE strategic-strength inference |
 | V0.4A (completed, approved alpha.1 prerelease) | Finite-game contracts, exact Kuhn, bounded independent full-tree validation | 55 histories,30 terminal payoffs,12 information sets,full-tree recall; validation-v0.4a.md; independent review passed at0d0d8ee, PR24 mergedd02ee10; release validation and official record retain final CI |
-| V0.4B (not authorized) | Behavioral profiles, expected strategy utility, reach and information-set-consistent best response | Separate specification/approval and independent exact strategy/value references; ADR0010 records inherited requirements |
+| V0.4B (candidate, not merged/released) | Behavioral profiles, expected strategy utility, reach and information-set-consistent best response | Specification-first ADR0011; exact profiles/reach/utility/BR/metrics; five independent fixtures/640 pure-policy values; validation-v0.4b.md; final-head CI and independent review before any merge |
 | Later V0.4 research (not authorized) | Regret minimization and convergence diagnostics | Equations, independent checks, resource limits and separately approved acceptance criteria |
 | V0.5 | Bounded NLHE abstraction and local self-play experiments | Documented abstraction error, resource limits, held-out evaluation; no claim of full-game equilibrium |
 | V0.6 | Offline hand-analysis API and authorized training client | Versioned serialization, validation, integration tests and authorization constraints |
@@ -328,3 +328,16 @@ Publicv0.3.1/source2f9666f remains deployed and is the latest regular release.
 V0.4B, registry publication and deployment changes are not authorized. Historical
 readiness stays LIMITED for bounded research, NOT EVALUATED / NOT READY for large-
 scale solving/training. Paid expenditure remains $0 CAD.
+
+
+## V0.4B candidate gate
+
+Owner authorizes feature/v0.4b-strategy-evaluation development/validation/push/PR,
+not merge, release preparation/tag/publication, deployment or V0.4C. Specification
+and proposed ADR0011 committed first. Exact bounded evaluation is implemented;
+1,094 local normal tests and retained exhaustive2598960/7462 pass. See
+[validation](validation-v0.4b.md) for independent64-policy enumeration/player,
+five fixtures,640 values, measurements and unchanged simulator/readiness limits.
+Package remains0.4.0a1; proposed next prereleasealpha.2/Python0.4.0a2 is not published.
+No CFR/training/optimization/NLHE strategy/browser changes. Stop after all eight
+final-head CI jobs for independent review. Paid expenditure $0 CAD.

@@ -200,3 +200,15 @@ annotatedv0.4.0-alpha.1; four tag jobs before an official GitHub prerelease. Pre
 all12 prior annotated tags/11 releases. v0.3.1 remains latest regular and deployed
 source2f9666f; no dispatch/environment/protection/inventory change, registry publication
 or V0.4B. Release record retains post-commit PR/merge/tag/CI IDs. Expenditure $0 CAD.
+
+
+## V0.4B authorized candidate workflow
+
+Baselinef8c739e / published annotatedv0.4.0-alpha.1 / Python0.4.0a1 verified with
+13 annotated tags/12 releases. Development, validation, feature branch push and PR
+are authorized. Commit specification/ADR0011 first, retain incremental history,
+all regressions and all eight final-head push/PR jobs. Record tested synthetic merge
+separately from feature head. Stop with PR open for independent review. No merge,
+release alignment/version bump/tag/publication, deployment, registry or V0.4C.
+Proposed futurealpha.2/Python0.4.0a2 remains gated. Preserve existing timeout and
+failed-attempt evidence; unchanged reruns are separate records. Cost $0 CAD.
