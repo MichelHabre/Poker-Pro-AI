@@ -340,3 +340,34 @@ def test_standalone_complete_strategy_validation() -> None:
     assert result['individual_policy_values_checked'] == 640
     assert result['exhaustive_maxima_checked'] == 10
     assert len(result['budget_rejections']) == 3 and result['failed_cases'] == []
+
+
+@pytest.mark.parametrize('chance,action', [(F(), 'T'), (F(1), 'H')])
+def test_explicit_zero_chance_paths_retained(chance: F, action: str) -> None:
+    game = coin_game(chance)
+    profile = coin_profile(game)
+    evaluated = evaluate_profile(game, profile)
+    assert len(evaluated.reaches) == 7 and evaluated.terminal_mass == 1
+    assert best_response(game, profile, 0).policy == (('guess', action),)
+    assert best_response(game, profile, 0).utility == 1
+
+
+@pytest.mark.parametrize('fault', ['utility', 'returned_policy'])
+def test_independent_validator_rejects_injected_evaluation_defects(
+        monkeypatch: pytest.MonkeyPatch, fault: str) -> None:
+    from dataclasses import replace
+    import poker_pro_ai.research.kuhn_strategy_validation as validation
+    original = validation.profile_metrics
+
+    def defective(*args: Any, **kwargs: Any) -> Any:
+        result = original(*args, **kwargs)
+        if fault == 'utility':
+            return replace(result, utilities=(result.utilities[0]+1, result.utilities[1]-1))
+        response = result.responses[0]
+        wrong = tuple((key, 'fold' if key.endswith('check,bet') else 'check')
+                      for key, _ in response.policy)
+        return replace(result, responses=(replace(response, policy=wrong), result.responses[1]))
+
+    monkeypatch.setattr(validation, 'profile_metrics', defective)
+    with pytest.raises(ValueError, match='independent'):
+        validation.validate_strategies()
