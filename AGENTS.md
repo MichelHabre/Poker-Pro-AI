@@ -1,24 +1,17 @@
 # Permanent engineering instructions
 
 ## Scope and integrity
-- Current authorization: final V0.4A publication, superseding earlier candidate-only
-  gates solely for this release. Approved PR24 head0d0d8ee merged asd02ee10 with
-  all eight commits preserved. Separate release-alignment PR may change only
-  Python0.4.0a1 metadata/assertions/smoke checks, alpha build-test compatibility,
-  current generated native reference and documentation. No domain/refactor/optimization.
-  Require eight successful exact-head jobs before its history-preserving merge,
-  four successful final-main jobs before annotatedv0.4.0-alpha.1, then four tag jobs
-  before official prerelease. This final approval authorizes those steps; no registry
-  publication, deployment, protection change or V0.4B. Preserve all12 historical tags/
-  11 releases and deployedv0.3.1/source2f9666f; alpha.1 adds its own immutable record.
-  Follow accepted ADR0010. Generic exact finite-game contracts/traversal belong in
-  core; concrete Kuhn/reference in research -> core only. No strategy utility,
-  best response, exploitability, CFR, self-play, training or NLHE abstraction.
-  Count histories separately; current-path cycles only; retain zero-weight chance
-  edges and exact nonnegative unique sum1 mass. Explicit budget/partition/recall
-  failures; independent reference rules/payoffs/recall. Never pass privileged Kuhn
-  states/tree records to selected-player boundaries. See docs/validation-v0.4a.md
-  and docs/release-validation-v0.4a.md. Paid expenditure $0 CAD.
+- Current authorization: V0.4B development, validation, feature branch push and PR
+  only. Baseline f8c739e / v0.4.0-alpha.1 / Python0.4.0a1 verified;13 annotated
+  tags/12 releases preserved. Follow proposed ADR0011 and strategy-evaluation-v1.md.
+  Generic exact profiles/reach/utility/information-set BR/metrics belong in core;
+  Kuhn fixtures and independent exhaustive oracle in research. Keep all histories,
+  including zero reach; never optimize using privileged per-history choices.
+  Commit specification before implementation. Require all eight final-head jobs,
+  then stop with PR open for independent review. No merge, release preparation,
+  version bump, tag, release, deployment, V0.4C, CFR, training, NLHE integration or
+  playground changes. Preserve deployedv0.3.1/source2f9666f, workflows/protections,
+  historical evidence and existing browser timeout. Paid expenditure $0 CAD.
 - V0.3F Visual Simulator Playground development/local validation/PR publication is
   completed as v0.3.1, Python0.3.1, from v0.3.0/e76610d. Final approval covers
   PR21 approved be7bdc2 merge c81438e, separate validated release preparation,

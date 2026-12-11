@@ -405,3 +405,22 @@ immutability/equality and pure terminating provider transitions are explicit por
 obligations. No game solving, strategy utility, best response, exploitability, CFR,
 self-play or abstraction. Future behavioral profile/reach requirements are specified
 in ADR0010 for separately approved V0.4B. No frontend, rules, locks or deployment change.
+
+
+## V0.4B candidate — exact evaluation, independent of NLHE
+
+`core.strategy_evaluation` consumes existing validated `FiniteGame` histories,
+binds immutable complete profiles to selected partitions and evaluates exact
+reach/utility. Reverse own-decision-depth information-set BR uses counterfactual
+prefix mass and continuation values without duplicate prefix factors; returned
+selected policies are re-evaluated from root. Privileged reach diagnostics remain
+separate. Metrics use NashConv=sum unilateral gains, exploitability=NashConv/2.
+
+`research.kuhn_profiles` translates supplied fixtures; `kuhn_strategy_reference`
+uses direct ledger enumeration without core evaluation imports; the research
+validator compares640 values/ten maxima/ten attained returned policies. No reverse
+core->research import, new dependency, NLHE integration or frontend behavior change.
+See [proposed ADR0011](decisions/0011-exact-strategy-evaluation.md),
+[specification](strategy-evaluation-v1.md), [validation](validation-v0.4b.md).
+Candidate only; published package0.4.0a1, deployedv0.3.1 unchanged. No solver/CFR/
+training/convergence/strategic-strength claim. Merge/publication require review.

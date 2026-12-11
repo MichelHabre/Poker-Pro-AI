@@ -68,8 +68,15 @@ def main() -> None:
                         'src/poker_pro_ai/research/kuhn.py',
                         'src/poker_pro_ai/research/kuhn_reference.py',
                         'src/poker_pro_ai/research/kuhn_validation.py',
+                        'src/poker_pro_ai/core/strategy_evaluation.py',
+                        'src/poker_pro_ai/research/kuhn_profiles.py',
+                        'src/poker_pro_ai/research/kuhn_strategy_reference.py',
+                        'src/poker_pro_ai/research/kuhn_strategy_validation.py',
                         'src/poker_pro_ai/py.typed', 'tests/test_kuhn.py',
-                        'docs/decisions/0010-finite-game-foundation.md']
+                        'tests/test_strategy_evaluation.py',
+                        'docs/decisions/0010-finite-game-foundation.md',
+                        'docs/decisions/0011-exact-strategy-evaluation.md',
+                        'docs/strategy-evaluation-v1.md']
             for path in required:
                 if not (project / path).is_file():
                     raise ValueError('source archive missing ' + path)
@@ -80,7 +87,7 @@ def main() -> None:
             wheel = next(wheels.glob('*.whl'))
             evidence['rebuilt_wheel_sha256'] = hashlib.sha256(wheel.read_bytes()).hexdigest()
             with zipfile.ZipFile(wheel) as package:
-                for path in required[:5]:
+                for path in (p for p in required if p.startswith('src/')):
                     if path.removeprefix('src/') not in package.namelist():
                         raise ValueError('wheel missing ' + path)
             environment = base / 'installed'

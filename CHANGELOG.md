@@ -4,6 +4,23 @@ Record every major milestone and development submilestone here. A proposed versi
 is not a published release. Published tags are immutable; preserve incremental
 commits and merge history. See [GitHub workflow](docs/github-workflow.md).
 
+## Unreleased — V0.4B exact strategy-evaluation candidate
+
+- Specification-first ADR0011; immutable complete rational behavioral profiles,
+  separate reach factors, exact terminal utility, information-set-consistent BR,
+  root re-evaluation, unilateral gains/NashConv/half-sum exploitability.
+- Independent five-fixture Kuhn ledger oracle:640 pure-policy root values,
+  ten exhaustive maxima and ten returned policies; three supplied equilibria,
+  uniform/asymmetric exact references, adversarial hidden/zero-reach/tie/budget cases.
+- 1,094 normal tests, retained exhaustive2598960/7462, strict typing, both
+  installed-wheel modes and source rebuild; measured workloads and limits in
+  [candidate report](docs/validation-v0.4b.md), new raw evidence paths only.
+- Preserve first candidate push-browser15-minute cancellation,32 passing cases,
+  companion51-case PR pass and full compressed original log/timing record;
+  evidence-only successor requires all eight final-head jobs, unchanged timeout.
+- Package stays0.4.0a1. No merge/release/deployment/V0.4C/CFR/training authorization.
+  Historical13 tags/12 releases and publicv0.3.1 preserved. Expenditure $0 CAD.
+
 ## v0.4.0-alpha.1 — Game-Theoretic Foundation (approved prerelease, 2026-12-10)
 
 - Independently reviewed PR #24 head `0d0d8ee` merged as
